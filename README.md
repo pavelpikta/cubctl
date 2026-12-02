@@ -361,19 +361,24 @@ twine upload dist/*
 # Username: __token__  Password: pypi-Ag... (API token)
 ```
 
-## Generic API access (v1.31 spec)
+## All endpoints as typed commands (v1.31 spec)
 
-`src/cubctl/api_spec.json` holds all 173 documented endpoints. Anything without a dedicated command:
+Every endpoint in `src/cubctl/api_spec.json` (173) is a command; flags, required options and `--help` come from the spec. Hand-written commands (bookmarks, collections, migrate, …) take precedence.
 
 ```bash
-cubctl endpoints --category friends
-cubctl api time now
-cubctl api history list --param page=1
-cubctl api shots card -p card_id=550 -p card_type=movie
+cubctl endpoints --category friends        # also: --public, --scope history, --search iptv
+cubctl describe history add                # params, errors, example response
+cubctl history add --card-id tv_1399 --watched-at now --dry-run
+cubctl top fire --type movie --all-pages --format table
+cubctl shots card --card-id 550 --card-type movie --select "results[0]"
+cubctl api time now -p foo=bar             # untyped escape hatch
 ```
 
-```python
-CubClient(token, profile).call("friends/list", {})
-```
+- `--dry-run` prints the request (token masked) without sending; destructive calls (`remove`, `clear`, `block`, …) ask for confirmation or `--yes`.
+- `--format json|ndjson|table`, `--select a.b[0].c`, `--retries N` (HTTP 429 + `Retry-After`).
+- `file` params take a path (multipart upload); `array` params take JSON or `1,2,3`.
+- Shell completion: `source <(cubctl completion bash)` (zsh: `source <(cubctl completion zsh)`).
+- Spec maintenance: `cubctl spec` diffs the bundled spec against the live docs, `cubctl spec --write` updates it.
+- Python: `CubClient(token, profile).call("friends/list", {})`.
 
-Refresh the spec: the docs page embeds it as `let data = [...]` in an inline script. Rate limit: 120/min anonymous, 300 with token (HTTP 429 + `Retry-After`).
+Rate limit: 120/min anonymous, 300 with token.

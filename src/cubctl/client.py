@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -35,7 +36,13 @@ class CubClient:
         base_url: str = DEFAULT_BASE_URL,
         session: requests.Session | None = None,
         timeout: float = 30.0,
+        bearer: bool = False,
+        retries: int = 2,
     ):
+        self.bearer = bearer  # send `Authorization: Bearer` (OAuth) instead of `token`
+        self.retries = retries  # extra attempts on HTTP 429
+        self.dry_run = False  # return the prepared request instead of sending it
+        self.rate_remaining: int | None = None
         self.token = token
         self.profile = str(profile) if profile is not None else None
         self.base_url = base_url if base_url.endswith("/") else base_url + "/"
@@ -53,9 +60,11 @@ class CubClient:
         if require_token:
             if not self.token:
                 raise CubApiError("Authentication required: set token or call device_add() first")
-            headers["token"] = self.token
-        elif self.token:
-            headers["token"] = self.token
+        if self.token:
+            if self.bearer:
+                headers["Authorization"] = f"Bearer {self.token}"
+            else:
+                headers["token"] = self.token
         if self.profile:
             headers["profile"] = self.profile
         return headers
@@ -69,17 +78,43 @@ class CubClient:
         query: dict[str, Any] | None = None,
         require_token: bool = True,
         raise_on_error: bool = True,
+        files: dict[str, str] | None = None,
     ) -> Any:
         url = self.base_url + path.lstrip("/")
         filtered_query = {k: v for k, v in (query or {}).items() if v is not None}
-        response = self.session.request(
-            method=method.upper(),
-            url=url,
-            headers=self._headers(require_token=require_token),
-            params=filtered_query or None,
-            json=body if method.upper() == "POST" else None,
-            timeout=self.timeout,
-        )
+        headers = self._headers(require_token=require_token)
+        kwargs: dict[str, Any] = {
+            "method": method.upper(),
+            "url": url,
+            "headers": headers,
+            "params": filtered_query or None,
+            "timeout": self.timeout,
+        }
+        if files:  # multipart: file paths + remaining body as form fields
+            headers.pop("Content-Type")
+            kwargs["data"] = {k: v for k, v in (body or {}).items() if v is not None}
+        else:
+            kwargs["json"] = body if method.upper() == "POST" else None
+        if self.dry_run:
+            masked = {k: ("***" if k.lower() in ("token", "authorization") else v) for k, v in headers.items()}
+            return {"method": kwargs["method"], "url": url, "params": kwargs["params"], "headers": masked,
+                    "body": body, "files": files}
+        handles = {k: open(v, "rb") for k, v in (files or {}).items()}
+        try:
+            if handles:
+                kwargs["files"] = handles
+            for attempt in range(self.retries + 1):
+                response = self.session.request(**kwargs)
+                if response.status_code != 429 or attempt == self.retries:
+                    break
+                for fh in handles.values():
+                    fh.seek(0)
+                time.sleep(min(float(response.headers.get("Retry-After", 1)), 30))
+        finally:
+            for fh in handles.values():
+                fh.close()
+        remaining = response.headers.get("X-RateLimit-Remaining") if isinstance(response.headers, dict) else None
+        self.rate_remaining = int(remaining) if remaining and str(remaining).isdigit() else None
         try:
             payload = response.json()
         except ValueError as exc:
@@ -99,8 +134,14 @@ class CubClient:
             )
         return payload
 
-    def call(self, url: str, params: dict[str, Any] | None = None) -> Any:
-        """Call any endpoint described in api_spec.json; `{x}` in url is filled from params."""
+    def call(
+        self,
+        url: str,
+        params: dict[str, Any] | None = None,
+        *,
+        files: dict[str, str] | None = None,
+    ) -> Any:
+        """Call any endpoint in api_spec.json; `{x}` in url is filled from params; files = {param: path}."""
         ep = load_spec().get(url)
         if ep is None:
             raise CubApiError(f"Unknown endpoint: {url}")
@@ -115,7 +156,9 @@ class CubClient:
             names = {q["name"] for q in ep.get("query", [])}
             query = {k: v for k, v in params.items() if k in names}
             body = {k: v for k, v in params.items() if k not in names}
-        return self._request(ep["method"], path, query=query, body=body, require_token=bool(ep.get("token")))
+        return self._request(
+            ep["method"], path, query=query, body=body, require_token=bool(ep.get("token")), files=files
+        )
 
     @staticmethod
     def _card_data(data: dict[str, Any] | str) -> str:

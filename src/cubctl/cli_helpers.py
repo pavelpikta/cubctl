@@ -119,7 +119,9 @@ def client_from_args(args: argparse.Namespace, *, require_auth: bool = False) ->
         or DEFAULT_BASE_URL
     )
     timeout = getattr(args, "timeout", 30.0)
-    return CubClient(token=token, profile=profile, base_url=base_url, timeout=timeout)
+    return CubClient(
+        token=token, profile=profile, base_url=base_url, timeout=timeout, retries=getattr(args, "retries", 2)
+    )
 
 
 def client_from_credentials(
@@ -135,7 +137,9 @@ def client_from_credentials(
         or DEFAULT_BASE_URL
     )
     timeout = getattr(args, "timeout", 30.0)
-    return CubClient(token=token, profile=profile, base_url=base_url, timeout=timeout)
+    return CubClient(
+        token=token, profile=profile, base_url=base_url, timeout=timeout, retries=getattr(args, "retries", 2)
+    )
 
 
 def pick_profile_by_name(profiles: list[dict[str, Any]], name: str, *, exact: bool = False) -> dict[str, Any]:

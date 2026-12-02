@@ -9,7 +9,8 @@ import os
 import sys
 from typing import Any, Callable
 
-from .client import DEFAULT_BASE_URL, CubClient
+from .client import DEFAULT_BASE_URL, CubClient, load_spec
+from .output import completion_script, render, select
 from .config import (
     ACCOUNT_CHOICES,
     CONFIG_FILE,
@@ -65,8 +66,8 @@ def _run(
     quiet: bool = False,
 ) -> int:
     client = client_from_args(args, require_auth=require_auth)
-    result = action(client)
-    print_json(result, compact=quiet)
+    result = select(action(client), getattr(args, "select", None))
+    render(result, getattr(args, "format", "json"), compact=quiet)
     return 0
 
 
@@ -74,6 +75,9 @@ def _build_common_parent() -> argparse.ArgumentParser:
     parent = argparse.ArgumentParser(add_help=False)
     parent.add_argument("--base-url", help=f"API base URL (default: {DEFAULT_BASE_URL})")
     parent.add_argument("--timeout", type=float, default=30.0, help="Request timeout seconds")
+    parent.add_argument("--retries", type=int, default=2, help="Retries on HTTP 429 (honors Retry-After)")
+    parent.add_argument("--format", choices=("json", "ndjson", "table"), default="json", help="Output format")
+    parent.add_argument("--select", metavar="PATH", help="Print only this path of the result, e.g. results[0].title")
     return parent
 
 
@@ -451,12 +455,18 @@ def _run_backup(args: argparse.Namespace) -> int:
     raise ValueError(f"Unknown backup action: {args.action}")
 
 
+def _find_endpoint(category: str, name: str) -> dict[str, Any]:
+    category = category.replace("-", "_")
+    for e in load_spec().values():
+        if (e["category"], e["name"]) == (category, name):
+            return e
+    raise ValueError(f"Unknown endpoint {category}/{name} (see `cubctl endpoints`)")
+
+
 def _run_api(args: argparse.Namespace) -> int:
     from .client import load_spec
 
-    ep = next((e for e in load_spec().values() if (e["category"], e["name"]) == (args.category, args.name)), None)
-    if ep is None:
-        raise ValueError(f"Unknown endpoint {args.category}/{args.name} (see `cubctl endpoints`)")
+    ep = _find_endpoint(args.category, args.name)
     params: dict[str, Any] = _load_json_arg(args.json_body) if args.json_body else {}
     for item in args.param:
         key, sep, val = item.partition("=")
@@ -872,6 +882,17 @@ def build_parser() -> argparse.ArgumentParser:
     # list endpoints / generic call
     ep = sub.add_parser("endpoints", help="List all supported API endpoints")
     ep.add_argument("--category", help="Only this category")
+    ep.add_argument("--scope", help="Only endpoints with this OAuth scope (prefix match)")
+    ep.add_argument("--public", action="store_true", help="Only endpoints that need no token")
+    ep.add_argument("--search", help="Substring of url/title/description")
+    desc = sub.add_parser("describe", help="Show params, errors and example response of an endpoint")
+    desc.add_argument("category")
+    desc.add_argument("name")
+    spec = sub.add_parser("spec", help="Compare/update the bundled API spec with the live docs")
+    spec.add_argument("--url", help="Docs page URL (default: cub.best/developer/)")
+    spec.add_argument("--write", action="store_true", help="Overwrite api_spec.json (default: diff only)")
+    comp = sub.add_parser("completion", help="Print shell completion script")
+    comp.add_argument("shell", choices=("bash", "zsh"))
 
     api = sub.add_parser("api", parents=[auth_parent], help="Call any spec endpoint: api <category> <name>")
     api.add_argument("category")
@@ -879,6 +900,9 @@ def build_parser() -> argparse.ArgumentParser:
     api.add_argument("--param", "-p", action="append", default=[], metavar="K=V", help="Repeatable; V parsed as JSON if valid")
     api.add_argument("--json-body", help="JSON object or @file merged into params")
 
+    from .spec_cli import register_spec_commands
+
+    register_spec_commands(sub, auth_parent)
     return parser
 
 
@@ -892,6 +916,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if getattr(args, "spec_url", None):
+        from .spec_cli import run_spec_command
+
+        require = bool(load_spec()[args.spec_url].get("token")) and not args.http_dry_run
+        return run_with_errors(lambda: _run(lambda c: run_spec_command(c, args), args, require_auth=require))
+
     if args.command == "endpoints":
         from pathlib import Path
 
@@ -901,8 +931,28 @@ def main(argv: list[str] | None = None) -> int:
         for item in spec:
             if args.category and item["category"] != args.category:
                 continue
+            if args.scope and not item.get("scope", "").startswith(args.scope):
+                continue
+            if args.public and item.get("token"):
+                continue
+            if args.search and args.search.lower() not in f"{item['url']} {item['title']} {item['descr']}".lower():
+                continue
             auth = " [token]" if item.get("token") else ""
             print(f"{item['method']:4} {item['url']:<45} # {item['category']}/{item['name']}{auth}")
+        return 0
+
+    if args.command == "describe":
+        ep = _find_endpoint(args.category, args.name)
+        print_json({k: ep.get(k) for k in ("method", "url", "title", "descr", "scope", "token", "params", "query", "errors", "responce")})
+        return 0
+
+    if args.command == "spec":
+        from .spec_tools import DOCS_URL, update_spec
+
+        return run_with_errors(lambda: print_json(update_spec(args.url or DOCS_URL, write=args.write)) or 0)
+
+    if args.command == "completion":
+        print(completion_script(parser, args.shell), end="")
         return 0
 
     if args.command == "api":
