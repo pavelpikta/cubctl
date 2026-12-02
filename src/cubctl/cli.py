@@ -10,6 +10,7 @@ import sys
 from typing import Any, Callable
 
 from .client import DEFAULT_BASE_URL, CubClient, load_spec
+from .migration import EXTRA_SECTIONS
 from .output import completion_script, render, select
 from .config import (
     ACCOUNT_CHOICES,
@@ -129,6 +130,11 @@ def _migration_include(args: argparse.Namespace) -> tuple[bool, bool, bool]:
         "timeline" in parts,
         "notifications" in parts,
     )
+
+
+def _extras(args: argparse.Namespace) -> list[str]:
+    parts = [p.strip() for p in (getattr(args, "include", None) or "").split(",")]
+    return [p for p in parts if p in EXTRA_SECTIONS]
 
 
 def _migration_progress(args: argparse.Namespace):
@@ -328,6 +334,7 @@ def _run_migration(args: argparse.Namespace) -> int:
             client,
             from_profile,
             include_notifications=include_notifications,
+            extras=_extras(args),
         )
         if args.output:
             save_export(args.output, payload)
@@ -365,6 +372,7 @@ def _run_migration(args: argparse.Namespace) -> int:
             include_bookmarks=include_bookmarks,
             include_timeline=include_timeline,
             include_notifications=include_notifications,
+            extras=_extras(args),
             on_progress=on_progress,
             delay_seconds=delay,
         )
@@ -393,6 +401,7 @@ def _run_migration(args: argparse.Namespace) -> int:
             include_bookmarks=include_bookmarks,
             include_timeline=include_timeline,
             include_notifications=include_notifications,
+            extras=_extras(args),
             dry_run=args.dry_run,
             merge=merge,
             cross_account=clients.cross_account,
@@ -425,6 +434,7 @@ def _run_backup(args: argparse.Namespace) -> int:
             client,
             profile,
             include_notifications=include_notifications,
+            extras=_extras(args),
         )
         output = args.output or default_backup_path(
             profile,
@@ -448,6 +458,7 @@ def _run_backup(args: argparse.Namespace) -> int:
             include_bookmarks=include_bookmarks,
             include_timeline=include_timeline,
             include_notifications=include_notifications,
+            extras=_extras(args),
         )
         print_json(result.to_dict())
         return 0
@@ -615,7 +626,7 @@ def build_parser() -> argparse.ArgumentParser:
         parser.add_argument(
             "--include",
             default="bookmarks,timeline",
-            help="Comma-separated: bookmarks,timeline,notifications",
+            help="Comma-separated: bookmarks,timeline,notifications,history,collections,person,plugins,iptv",
         )
         parser.add_argument(
             "--merge",
@@ -666,7 +677,7 @@ def build_parser() -> argparse.ArgumentParser:
         parser.add_argument(
             "--include",
             default="bookmarks,timeline,notifications",
-            help="Comma-separated: bookmarks,timeline,notifications",
+            help="Comma-separated: bookmarks,timeline,notifications,history,collections,person,plugins,iptv",
         )
         if restore:
             parser.add_argument("-i", "--input", required=True, help="Backup JSON file")

@@ -248,7 +248,7 @@ cubctl migrate import --to target --to-profile 796529 -i pavel.json --progress
 |------|-------------|
 | `--from` / `--to` | Account slot: `src` or `target` |
 | `--from-profile` / `--to-profile` | CUB profile ID within each slot |
-| `--include bookmarks,timeline,notifications` | What to migrate |
+| `--include bookmarks,timeline,notifications,history,collections,person,plugins,iptv` | What to migrate. `history` is per profile; `collections` (saved), `person`, `plugins`, `iptv` are account-wide and only added if missing on the target. `history` replays `history/add` (Premium may also mark timecodes at 98%) |
 | `--merge skip` | Skip existing items (default) |
 | `--merge overwrite` | Overwrite timeline entries |
 | `--dry-run` | Counts only, no writes |
