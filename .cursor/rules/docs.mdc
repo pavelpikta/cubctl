@@ -1,0 +1,9 @@
+---
+description: Documentation and changelog rules
+globs: docs/**,README.md,CHANGELOG.md
+alwaysApply: false
+---
+
+- `docs/commands.md` is generated: run `python scripts/gen_commands_doc.py`.
+- `CHANGELOG.md` follows Keep a Changelog; breaking changes first; version bump touches `pyproject.toml` and `src/cubctl/__init__.py`.
+- Never include tokens, device codes or private mirror hostnames in examples.

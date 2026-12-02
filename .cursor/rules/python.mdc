@@ -1,0 +1,10 @@
+---
+description: Python conventions for cubctl source and tests
+globs: src/**/*.py,tests/**/*.py,scripts/**/*.py
+alwaysApply: false
+---
+
+- Python 3.10+, ruff (F, E9, B), line length 120.
+- CLI group = `register(sub, auth_parent, common_parent)` + `run(args)` in `cli/commands/<name>.py`; see `.agents/skills/add-command/SKILL.md`.
+- No client-side token checks; the API decides.
+- New logic needs a test with a mocked session or fake client; no live network in unit tests.

@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pytest *)",
+      "Bash(python -m pytest *)",
+      "Bash(ruff check *)",
+      "Bash(python scripts/gen_commands_doc.py*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(gh pr view*)",
+      "Bash(gh pr checks*)"
+    ],
+    "deny": [
+      "Read(**/accounts.env)",
+      "Read(~/.cub/**)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git tag*)",
+      "Bash(gh release*)",
+      "Bash(twine *)",
+      "Bash(pytest -m integration*)",
+      "Bash(python -m pytest -m integration*)"
+    ]
+  }
+}
