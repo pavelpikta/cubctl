@@ -120,7 +120,7 @@ class TestConfigAccounts:
 class TestResolveCredentials:
     def test_account_target(self, tmp_path, monkeypatch):
         from cubctl import config
-        from cubctl.cli_helpers import resolve_credentials
+        from cubctl.cli.context import resolve_credentials
         import argparse
 
         monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
@@ -134,7 +134,7 @@ class TestResolveCredentials:
 
     def test_profile_override(self, tmp_path, monkeypatch):
         from cubctl import config
-        from cubctl.cli_helpers import resolve_credentials
+        from cubctl.cli.context import resolve_credentials
         import argparse
 
         monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
@@ -147,7 +147,7 @@ class TestResolveCredentials:
 
     def test_env_account(self, tmp_path, monkeypatch):
         from cubctl import config
-        from cubctl.cli_helpers import resolve_credentials
+        from cubctl.cli.context import resolve_credentials
         import argparse
 
         monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
@@ -161,7 +161,7 @@ class TestResolveCredentials:
 
     def test_profile_override_by_name(self, tmp_path, monkeypatch):
         from cubctl import config
-        from cubctl.cli_helpers import resolve_credentials
+        from cubctl.cli.context import resolve_credentials
         import argparse
 
         monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
@@ -175,7 +175,7 @@ class TestResolveCredentials:
 
     def test_fallback_to_account_src(self, tmp_path, monkeypatch):
         from cubctl import config
-        from cubctl.cli_helpers import resolve_credentials
+        from cubctl.cli.context import resolve_credentials
         import argparse
 
         monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
@@ -248,7 +248,7 @@ class TestSpecCommands:
 
         from cubctl.cli import build_parser, main
         from cubctl.spec import load_spec
-        from cubctl.spec_cli import _category_actions
+        from cubctl.cli.spec_commands import _category_actions
 
         top = _category_actions(build_parser())
         generated = {p.get_default("spec_url") for c in top.choices.values()
@@ -289,7 +289,7 @@ class TestSpecCommands:
         assert session.request.call_count == 2
 
     def test_select_and_render(self, capsys):
-        from cubctl.output import render, select
+        from cubctl.cli.output import render, select
 
         data = {"results": [{"id": 1, "t": "a"}, {"id": 2, "t": "b"}]}
         assert select(data, "results[1].t") == "b" and select(data, "nope.x") is None
@@ -298,7 +298,7 @@ class TestSpecCommands:
 
     def test_completion_and_spec_parse(self):
         from cubctl.cli import build_parser
-        from cubctl.output import completion_script
+        from cubctl.cli.output import completion_script
         from cubctl.spec import parse_docs
 
         assert '"friends ")' in completion_script(build_parser(), "bash")

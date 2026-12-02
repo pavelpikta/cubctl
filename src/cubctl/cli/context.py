@@ -8,14 +8,15 @@ import os
 import sys
 from typing import Any, Callable
 
-from .client import DEFAULT_BASE_URL, CubClient
-from .config import (
+from ..client import DEFAULT_BASE_URL, CubClient
+from ..config import (
+    ACCOUNT_CHOICES,
     default_account_slot,
     get_account,
     load_config,
     resolve_profile_for_account,
 )
-from .exceptions import CubApiError
+from ..exceptions import CubApiError
 
 # Commands that work without a token (matches client require_token=False paths).
 PUBLIC_COMMANDS = frozenset(
@@ -212,3 +213,35 @@ def run_with_errors(action: Callable[[], int]) -> int:
 
 def save_hint() -> None:
     print("Tip: use cubctl accounts setup for src + target slots", file=sys.stderr)
+
+
+def load_json_arg(value: str) -> Any:
+    path = value.lstrip("@")
+    if value.startswith("@") or (not value.strip().startswith("{") and not value.strip().startswith("[")):
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    return json.loads(value)
+
+
+def build_common_parent() -> argparse.ArgumentParser:
+    parent = argparse.ArgumentParser(add_help=False)
+    parent.add_argument("--base-url", help=f"API base URL (default: {DEFAULT_BASE_URL})")
+    parent.add_argument("--timeout", type=float, default=30.0, help="Request timeout seconds")
+    parent.add_argument("--retries", type=int, default=2, help="Retries on HTTP 429 (honors Retry-After)")
+    parent.add_argument("--format", choices=("json", "ndjson", "table"), default="json", help="Output format")
+    parent.add_argument("--select", metavar="PATH", help="Print only this path of the result, e.g. results[0].title")
+    return parent
+
+def add_auth_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--token", help="API token (overrides --account)")
+    parser.add_argument("--profile", help=PROFILE_HELP)
+    parser.add_argument(
+        "--account",
+        choices=list(ACCOUNT_CHOICES),
+        help=ACCOUNT_HELP,
+    )
+
+def build_auth_parent() -> argparse.ArgumentParser:
+    parent = build_common_parent()
+    add_auth_arguments(parent)
+    return parent

@@ -8,8 +8,10 @@ import re
 import sys
 from typing import Any
 
-from .client import CubClient
-from .spec import load_spec
+from ..client import CubClient
+from ..spec import load_spec
+from .context import run_with_errors
+from .runner import run_client_command
 
 # Flags already provided by the shared auth parent / this module.
 RESERVED = {"token", "profile", "account", "base-url", "timeout", "dry-run", "yes", "retries"}
@@ -89,7 +91,7 @@ def register_spec_commands(sub: argparse._SubParsersAction, auth_parent: argpars
         p.add_argument("--dry-run", action="store_true", dest="http_dry_run", help="Print the request, do not send")
         if DESTRUCTIVE.search(ep["name"]):
             p.add_argument("--yes", "-y", action="store_true", help="Skip the confirmation prompt")
-        p.set_defaults(spec_url=ep["url"])
+        p.set_defaults(spec_url=ep["url"], func=run)
 
 
 def run_spec_command(client: CubClient, args: argparse.Namespace) -> Any:
@@ -115,3 +117,8 @@ def run_spec_command(client: CubClient, args: argparse.Namespace) -> Any:
             merged["results"].extend(rows)
         return merged
     return client.call(ep["url"], params, files=files or None)
+
+
+def run(args: argparse.Namespace) -> int:
+    require = bool(load_spec()[args.spec_url].get("token")) and not args.http_dry_run
+    return run_with_errors(lambda: run_client_command(lambda c: run_spec_command(c, args), args, require_auth=require))

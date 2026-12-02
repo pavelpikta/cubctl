@@ -97,7 +97,7 @@ class TestCliSmoke:
         assert "config_file" in data
 
     def test_profiles_pick_unit(self, tmp_path, monkeypatch):
-        from cubctl.cli_helpers import pick_profile_by_name
+        from cubctl.cli.context import pick_profile_by_name
 
         profiles = [
             {"id": 1, "name": "Pavel"},
