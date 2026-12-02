@@ -26,5 +26,23 @@ jobs:
       - name: Lint
         run: ruff check src tests
 
+      - name: Generated docs are up to date
+        run: python scripts/gen_commands_doc.py --check
+
       - name: Run unit tests (no live API)
         run: pytest -m "not integration" --cov=cubctl --cov-report=term-missing
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build sdist and wheel
+        run: |
+          pip install build twine
+          python -m build
+          twine check dist/*

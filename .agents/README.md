@@ -14,3 +14,6 @@ Tool-neutral playbooks for AI assistants working on cubctl. Project rules are in
 - **Cursor / Copilot**: `.cursor/rules/` and `.github/copilot-instructions.md` point to `AGENTS.md`.
 
 Skill files start with frontmatter (`name`, `description`); roles also list `tools`. Keep them short and keep commands copy-exact.
+
+## MCP
+`.mcp.json` at the repo root is intentionally empty: the project needs no MCP server. Add servers there if needed; never put tokens in it (use environment variables).
