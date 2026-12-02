@@ -6,7 +6,7 @@ import argparse
 from typing import Any, Callable
 
 from ..client import CubClient
-from .context import DESTRUCTIVE, client_from_args, command_requires_auth, confirm_destructive, run_with_errors
+from .context import DESTRUCTIVE, client_from_args, confirm_destructive, run_with_errors
 from .output import render, select
 
 
@@ -52,7 +52,6 @@ def make_run(handlers: dict[str, Callable[[CubClient, argparse.Namespace], Any]]
             return run_client_command(
                 lambda client: handler(client, args),
                 args,
-                require_auth=command_requires_auth(args),
                 quiet=getattr(args, "quiet", False),
             )
 

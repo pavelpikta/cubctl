@@ -60,7 +60,7 @@ def _api(args: argparse.Namespace) -> int:
             params[key] = json.loads(val)
         except ValueError:
             params[key] = val
-    return run_client_command(lambda c: c.call(ep["url"], params), args, require_auth=bool(ep.get("token")))
+    return run_client_command(lambda c: c.call(ep["url"], params), args)
 
 
 def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentParser,

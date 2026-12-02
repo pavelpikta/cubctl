@@ -120,5 +120,4 @@ def run_spec_command(client: CubClient, args: argparse.Namespace) -> Any:
 
 
 def run(args: argparse.Namespace) -> int:
-    require = bool(load_spec()[args.spec_url].get("token")) and not args.http_dry_run
-    return run_with_errors(lambda: run_client_command(lambda c: run_spec_command(c, args), args, require_auth=require))
+    return run_with_errors(lambda: run_client_command(lambda c: run_spec_command(c, args), args))

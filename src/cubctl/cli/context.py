@@ -19,17 +19,6 @@ from ..config import (
 )
 from ..exceptions import CubApiError
 
-# Commands that work without a token (matches client require_token=False paths).
-PUBLIC_COMMANDS = frozenset(
-    {
-        ("collections", "top-collectors"),
-        ("collections", "view"),
-        ("reactions", "add"),
-        ("reactions", "get"),
-        ("users", "find"),
-    }
-)
-
 BOOKMARK_TYPE_CHOICES = (
     "book",
     "history",
@@ -81,16 +70,6 @@ def print_json(data: Any, *, compact: bool = False) -> None:
         print(json.dumps(data, ensure_ascii=False))
     else:
         print(json.dumps(data, indent=2, ensure_ascii=False))
-
-
-def command_requires_auth(args: argparse.Namespace) -> bool:
-    """Return True if the parsed command needs credentials before calling the API."""
-    key = (args.command, getattr(args, "action", None))
-    if key in PUBLIC_COMMANDS:
-        return False
-    if args.command == "collections" and args.action in ("list", "roll"):
-        return bool(getattr(args, "cid", None))
-    return True
 
 
 def resolve_credentials(args: argparse.Namespace) -> tuple[str | None, str | None]:
