@@ -2,7 +2,7 @@
 
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [2.0.3] - 2026-12-02
 
 ### Added
 - `SECURITY.md` (private vulnerability reporting), `CONTRIBUTING.md`, `.github/CODEOWNERS`, Dependabot (pip + GitHub Actions, weekly, grouped), `.pre-commit-config.yaml`, empty `.mcp.json`.
