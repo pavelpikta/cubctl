@@ -7,7 +7,6 @@ import os
 
 from ...client import DEFAULT_BASE_URL
 from ...config import (
-    ACCOUNT_CHOICES,
     default_token as get_default_token,
     load_config,
 )
@@ -198,14 +197,12 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
             parser.add_argument(
                 "--from",
                 dest="from_account",
-                choices=list(ACCOUNT_CHOICES),
                 metavar="SLOT",
                 help="Source account slot: src or target",
             )
             parser.add_argument(
                 "--to",
                 dest="to_account",
-                choices=list(ACCOUNT_CHOICES),
                 metavar="SLOT",
                 help="Target account slot: src or target",
             )
@@ -243,7 +240,6 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
     mig_export.add_argument(
         "--from",
         dest="from_account",
-        choices=list(ACCOUNT_CHOICES),
         metavar="SLOT",
         help="Source account slot: src or target",
     )
@@ -254,7 +250,6 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
     mig_import.add_argument(
         "--to",
         dest="to_account",
-        choices=list(ACCOUNT_CHOICES),
         metavar="SLOT",
         help="Target account slot: src or target",
     )

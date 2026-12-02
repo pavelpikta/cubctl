@@ -5,12 +5,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from typing import Any, Callable
 
 from ..client import DEFAULT_BASE_URL, CubClient
 from ..config import (
-    ACCOUNT_CHOICES,
     default_account_slot,
     get_account,
     load_config,
@@ -42,13 +42,26 @@ BOOKMARK_TYPE_CHOICES = (
 )
 
 ACCOUNT_HELP = (
-    "Saved account slot: src (source) or target. "
-    "Like AWS --profile, but fixed slots for migration workflows. Env: CUB_ACCOUNT"
+    "Saved account name (see: cubctl accounts list), e.g. src, target, work. "
+    "Like an AWS named profile. Env: CUB_ACCOUNT"
 )
 PROFILE_HELP = (
     "CUB profile ID or saved profile name from config (see: cubctl config profile list). "
     "Overrides the default profile for the account slot. Env: CUB_PROFILE"
 )
+
+
+DESTRUCTIVE = re.compile(r"remove|delete|clear|block|revoke|decline|cancel|forget|unsubscribe")
+
+
+def confirm_destructive(args: argparse.Namespace, what: str) -> None:
+    """Ask before a destructive call; `--yes` skips. Raises ValueError when declined/non-interactive."""
+    if getattr(args, "yes", False):
+        return
+    if getattr(args, "all_profiles", False):
+        raise ValueError("--all-profiles with a destructive command needs --yes")
+    if not sys.stdin.isatty() or input(f"About to {what}. Continue? [y/N] ").strip().lower() != "y":
+        raise ValueError("Aborted: destructive call needs confirmation (use --yes)")
 
 
 def print_json(data: Any, *, compact: bool = False) -> None:
@@ -73,7 +86,7 @@ def resolve_credentials(args: argparse.Namespace) -> tuple[str | None, str | Non
     Resolve token and CUB profile ID.
 
     Precedence:
-      1. --account src|target (+ optional --profile override)
+      1. --account NAME (+ optional --profile ID or saved label)
       2. --token (+ optional --profile)
       3. CUB_TOKEN / CUB_PROFILE env vars
       4. default account slot (CUB_ACCOUNT or account_src)
@@ -85,7 +98,14 @@ def resolve_credentials(args: argparse.Namespace) -> tuple[str | None, str | Non
         return credentials_from_saved_account(account, profile_override)
 
     token = getattr(args, "token", None) or os.environ.get("CUB_TOKEN")
+    if token == "-":  # keep the secret out of argv / shell history
+        token = sys.stdin.readline().strip()
     if token:
+        if profile_override is not None and not str(profile_override).isdigit():
+            raise ValueError(
+                f"Profile name {profile_override!r} can only be resolved for a saved account: "
+                "use --account NAME, or pass the numeric profile ID"
+            )
         return str(token), str(profile_override) if profile_override is not None else None
 
     default_slot = default_account_slot()
@@ -110,8 +130,8 @@ def client_from_args(args: argparse.Namespace, *, require_auth: bool = False) ->
     token, profile = resolve_credentials(args)
     if require_auth and not token:
         raise ValueError(
-            "Authentication required: use --account src|target, --token, "
-            "or run: cubctl accounts setup"
+            "Authentication required: use --account NAME, --token, "
+            "or run: cubctl accounts add NAME"
         )
     base_url = (
         getattr(args, "base_url", None)
@@ -237,11 +257,16 @@ def add_auth_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--profile", help=PROFILE_HELP)
     parser.add_argument(
         "--account",
-        choices=list(ACCOUNT_CHOICES),
+        metavar="NAME",
         help=ACCOUNT_HELP,
     )
 
 def build_auth_parent() -> argparse.ArgumentParser:
     parent = build_common_parent()
     add_auth_arguments(parent)
+    parent.add_argument(
+        "--all-profiles",
+        action="store_true",
+        help="Run the command once per profile of the account; result is {profile_id: result}",
+    )
     return parent

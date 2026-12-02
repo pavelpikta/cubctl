@@ -59,10 +59,11 @@ class TestConfigAccounts:
         from cubctl import config
 
         monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
-        assert config.normalize_account_key("src") == "account_src"
-        assert config.normalize_account_key("target") == "account_target"
-        with pytest.raises(ValueError, match="Unknown account"):
-            config.normalize_account_key("one")
+        assert config.normalize_account_key("src") == "src"
+        assert config.normalize_account_key("account_target") == "target"  # legacy key
+        assert config.normalize_account_key(" Work-2 ") == "work-2"
+        with pytest.raises(ValueError, match="Invalid account name"):
+            config.normalize_account_key("bad name!")
 
     def test_save_and_get_account(self, tmp_path, monkeypatch):
         from cubctl import config

@@ -5,17 +5,15 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sys
 from typing import Any
 
 from ..client import CubClient
 from ..spec import load_spec
-from .context import run_with_errors
+from .context import DESTRUCTIVE, confirm_destructive, run_with_errors
 from .runner import run_client_command
 
 # Flags already provided by the shared auth parent / this module.
 RESERVED = {"token", "profile", "account", "base-url", "timeout", "dry-run", "yes", "retries"}
-DESTRUCTIVE = re.compile(r"remove|delete|clear|block|revoke|decline|cancel|forget|unsubscribe")
 _PATH = re.compile(r"\{(\w+)\}")
 
 
@@ -96,9 +94,8 @@ def register_spec_commands(sub: argparse._SubParsersAction, auth_parent: argpars
 
 def run_spec_command(client: CubClient, args: argparse.Namespace) -> Any:
     ep = load_spec()[args.spec_url]
-    if DESTRUCTIVE.search(ep["name"]) and not getattr(args, "yes", False) and not args.http_dry_run:
-        if not sys.stdin.isatty() or input(f"{ep['method']} {ep['url']} is destructive. Continue? [y/N] ").lower() != "y":
-            raise ValueError("Aborted: destructive call needs confirmation (use --yes)")
+    if DESTRUCTIVE.search(ep["name"]) and not args.http_dry_run:
+        confirm_destructive(args, f"call {ep['method']} {ep['url']} (destructive)")
     params: dict[str, Any] = {}
     files: dict[str, str] = {}
     for prm in _all_params(ep):

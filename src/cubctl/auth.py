@@ -70,6 +70,7 @@ def login_device(
     code: str | int,
     *,
     save: bool = False,
+    save_as: str = "src",
 ) -> DeviceCredentials:
     """
     Exchange a 6-digit code from the /add page of your CUB site for API credentials.
@@ -81,10 +82,10 @@ def login_device(
     credentials = apply_account(client, result)
     if save:
         save_account(
-            "src",
+            save_as,
             token=credentials.token,
             profile=credentials.profile_id,
             email=credentials.email,
         )
-        update_config(base_url=client.base_url, default_account="src")
+        update_config(base_url=client.base_url, default_account=save_as)
     return credentials

@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 
 from ...config import (
-    ACCOUNT_CHOICES,
     CONFIG_FILE,
     default_account_slot,
     get_account,
@@ -112,12 +111,11 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
 
     cfg_set = cfg.add_parser("set", help="Update a config value")
     cfg_set.add_argument("setting", choices=["default-account"], help="Setting to change")
-    cfg_set.add_argument("value", choices=list(ACCOUNT_CHOICES), help="New value")
+    cfg_set.add_argument("value", help="Account name")
 
     cfg_profile = cfg.add_parser("profile", help="Saved CUB profile names (id aliases) in config")
     cfg_profile.add_argument(
         "--account",
-        choices=list(ACCOUNT_CHOICES),
         help="Account slot (defaults to default_account from config)",
     )
     prof = cfg_profile.add_subparsers(dest="profile_action", required=True)

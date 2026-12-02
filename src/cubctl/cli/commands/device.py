@@ -28,7 +28,7 @@ def _device_login(args: argparse.Namespace) -> int:
             print(file=sys.stderr)
             return 1
 
-    credentials = login_device(client, code, save=args.save)
+    credentials = login_device(client, code, save=args.save, save_as=args.save_as)
     print_json(
         {
             "token": credentials.token,
@@ -37,7 +37,7 @@ def _device_login(args: argparse.Namespace) -> int:
         }
     )
     if args.save:
-        print(f"Saved src account slot to {CONFIG_FILE}", file=sys.stderr)
+        print(f"Saved account {args.save_as!r} to {CONFIG_FILE}", file=sys.stderr)
         save_hint()
     return 0
 
@@ -63,7 +63,8 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
         nargs="?",
         help="6-digit code from the /add page of your CUB site (prompted if omitted)",
     )
-    dev_add.add_argument("--save", action="store_true", help="Save token/profile to src account slot in config")
+    dev_add.add_argument("--save", action="store_true", help="Save token/profile to an account in config (default name: src)")
+    dev_add.add_argument("--as", dest="save_as", default="src", metavar="NAME", help="Account name used with --save")
 
     auth = sub.add_parser("auth", parents=[common_parent], help="Alias for: device add")
     auth.add_argument(
@@ -71,7 +72,8 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
         nargs="?",
         help="6-digit code from the /add page of your CUB site (prompted if omitted)",
     )
-    auth.add_argument("--save", action="store_true", help="Save token/profile to src account slot in config")
+    auth.add_argument("--save", action="store_true", help="Save token/profile to an account in config (default name: src)")
+    auth.add_argument("--as", dest="save_as", default="src", metavar="NAME", help="Account name used with --save")
 
     device.set_defaults(func=run)
     auth.set_defaults(func=run)
