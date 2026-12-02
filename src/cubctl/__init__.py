@@ -1,6 +1,6 @@
 """CUB REST API Python client and CLI."""
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 
 from .auth import DEVICE_CODE_URL, DeviceCredentials, login_device, normalize_device_code
 from .client import CubClient, DEFAULT_BASE_URL

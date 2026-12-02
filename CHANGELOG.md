@@ -2,7 +2,16 @@
 
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [2.0.1] - 2026-12-02
+
+Re-release of 2.0.0 for PyPI. Same code as 2.0.0.
+
+### Changed
+- Publish workflow runs only when a GitHub release is published, and fails if the release tag differs from the package version. Manual runs (`workflow_dispatch`) are removed so a release cannot be published from a non-release ref.
+
 ## [2.0.0] - 2026-12-02
+
+> Published on GitHub only. The PyPI upload of this version was rejected (its filename is permanently reserved after a deletion); install **2.0.1** instead.
 
 Targets CUB API **v1.31** (173 endpoints) and the `cub.best` host. Upgrading from 1.0.0 needs attention to the **Breaking changes** below; commands and flags of 1.0.0 otherwise keep working (guarded by golden `--help` snapshots).
 
