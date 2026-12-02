@@ -1,0 +1,13 @@
+---
+description: cubctl project rules (always applied)
+alwaysApply: true
+---
+
+Read `AGENTS.md` first; it is the single source of project rules. Playbooks: `.agents/skills/*/SKILL.md`.
+
+Key rules:
+- `src/cubctl/api_spec.json` is the source of truth; refresh with `cubctl spec`.
+- Regenerate, never hand-edit: `docs/commands.md` (`python scripts/gen_commands_doc.py`), `tests/golden/help.json`.
+- Never read or print `~/.cub/config.json`, `accounts.env`, tokens or device codes. Use `cub.best` as the host; no private mirror hostnames.
+- Checks: `ruff check src tests` and `pytest -m "not integration"`.
+- No commit, push, tag, release or PyPI publish unless the user asks.

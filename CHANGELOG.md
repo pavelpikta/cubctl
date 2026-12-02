@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
+## [2.0.2] - 2026-12-02
+
+### Added
+- AI-tool configuration: `AGENTS.md` (single source of project rules), `CLAUDE.md`, `.agents/` (skills, agent roles, prompt templates), shared Claude Code permissions, Cursor rules, Copilot instructions, `.editorconfig`; `tests/test_agent_config.py` keeps them consistent.
+
 ## [2.0.1] - 2026-12-02
 
 Re-release of 2.0.0 for PyPI. Same code as 2.0.0.

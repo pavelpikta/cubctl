@@ -5,6 +5,7 @@ backups/
 *.json
 !src/cubctl/api_spec.json
 !tests/golden/help.json
+!.claude/settings.json
 
 # Python
 __pycache__/
@@ -12,3 +13,7 @@ __pycache__/
 .pytest_cache/
 dist/
 build/
+
+# Local AI tool overrides
+.claude/settings.local.json
+.cursor/*.local*
