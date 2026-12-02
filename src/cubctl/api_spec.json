@@ -1,5 +1,534 @@
 [
   {
+    "name": "generate-facts",
+    "method": "GET",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID карточки TMDB *r",
+        "value": "550"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип карточки `movie` `tv` *r",
+        "value": "movie"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "346",
+        "type": "",
+        "descr": "Не указаны параметры"
+      },
+      {
+        "name": "347",
+        "type": "",
+        "descr": "Не удалось сгенерировать факты"
+      },
+      {
+        "name": "600",
+        "type": "",
+        "descr": "Превышена квота AI-запросов"
+      }
+    ],
+    "category": "ai",
+    "codes": {},
+    "url": "ai/generate/facts/{id}/{type}",
+    "title": "Интересные факты",
+    "descr": "Генерирует с помощью AI интересные факты о фильме или сериале. Ответ в формате Markdown. Количество AI-запросов ограничено квотой (с CUB Premium лимит больше)",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"text\":\"# Бойцовский клуб\\n- Факт...\"}",
+    "scope": ""
+  },
+  {
+    "name": "generate-recommend",
+    "method": "GET",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID карточки TMDB *r",
+        "value": "550"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип карточки `movie` `tv` *r",
+        "value": "movie"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "346",
+        "type": "",
+        "descr": "Не указаны параметры"
+      },
+      {
+        "name": "347",
+        "type": "",
+        "descr": "Не удалось получить рекомендации"
+      },
+      {
+        "name": "600",
+        "type": "",
+        "descr": "Превышена квота AI-запросов"
+      }
+    ],
+    "category": "ai",
+    "codes": {},
+    "url": "ai/generate/recommend/{id}/{type}",
+    "title": "Похожие",
+    "descr": "Подбирает с помощью AI до `20` похожих фильмов или сериалов. Ответ в формате списка TMDB. Количество AI-запросов ограничено квотой",
+    "token": 1,
+    "responce": "{\"page\":1,\"results\":[{\"id\":807,\"title\":\"Семь\",\"poster_path\":\"/poster.jpg\",\"vote_average\":8.4}],\"total_pages\":1,\"total_results\":15}",
+    "scope": ""
+  },
+  {
+    "name": "metadata",
+    "method": "GET",
+    "params": [
+      {
+        "name": "card_id",
+        "type": "integer",
+        "descr": "ID карточки TMDB *r",
+        "value": "550"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип карточки `movie` `tv` *r",
+        "value": "movie"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "346",
+        "type": "",
+        "descr": "Неверные параметры"
+      },
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Метаданные не найдены"
+      }
+    ],
+    "category": "ai",
+    "codes": {},
+    "url": "ai/metadata/{card_id}/{type}",
+    "title": "Метаданные",
+    "descr": "Возвращает AI-метаданные карточки: настроение (`moods`), темы (`topics`) и теги для рекомендаций (`recommendation_tags`) с процентами. Для сериала — метаданные первого сезона и его серий",
+    "responce": "{\"secuses\":true,\"metadata\":{\"moods\":[{\"name\":\"Напряжённое\",\"percent\":100}],\"topics\":[{\"name\":\"Насилие\",\"percent\":100}],\"recommendation_tags\":[{\"name\":\"Психологический триллер\",\"percent\":100}]}}",
+    "scope": ""
+  },
+  {
+    "name": "search",
+    "method": "GET",
+    "params": [
+      {
+        "name": "query",
+        "type": "string",
+        "descr": "Текст запроса, до `100` символов *r",
+        "value": "фильм"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "345",
+        "type": "",
+        "descr": "Превышен лимит символов"
+      },
+      {
+        "name": "346",
+        "type": "",
+        "descr": "Не указаны параметры"
+      },
+      {
+        "name": "347",
+        "type": "",
+        "descr": "Не удалось найти подходящие варианты"
+      },
+      {
+        "name": "600",
+        "type": "",
+        "descr": "Превышена квота AI-запросов"
+      }
+    ],
+    "category": "ai",
+    "codes": {},
+    "url": "ai/search/{query}",
+    "title": "AI-поиск",
+    "descr": "Ищет фильмы и сериалы по описанию на естественном языке, например «фильм про путешествия во времени». Ответ в формате списка TMDB. Количество AI-запросов ограничено квотой",
+    "token": 1,
+    "responce": "{\"page\":1,\"results\":[{\"id\":157336,\"title\":\"Интерстеллар\",\"poster_path\":\"/poster.jpg\",\"media_type\":\"movie\"}],\"total_pages\":1,\"total_results\":10}",
+    "scope": ""
+  },
+  {
+    "name": "analysis",
+    "method": "GET",
+    "params": [
+      {
+        "name": "card_id",
+        "type": "integer",
+        "descr": "ID карточки TMDB *r",
+        "value": "550"
+      }
+    ],
+    "query": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип карточки `movie` `tv`, по умолчанию `movie`",
+        "value": "movie"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "descr": "Номер сезона (для сериала)",
+        "value": "0"
+      },
+      {
+        "name": "episode",
+        "type": "integer",
+        "descr": "Номер серии (для сериала)",
+        "value": "0"
+      }
+    ],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "ai_video",
+    "codes": {},
+    "url": "ai/video/{card_id}/analysis",
+    "title": "Анализ видео",
+    "descr": "Возвращает AI-анализ фильма или серии по субтитрам: краткий обзор, главы, темы, настроение, персонажи и оценки контента. `available_sections` — какие разделы есть смысл показывать. Если анализа ещё нет, он запускается автоматически (расходует AI-квоту), а в ответе вернётся `status`: `processing` — идёт анализ, `no_subtitles` — нет субтитров для анализа, `quota` — превышена квота",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"status\":\"completed\",\"overview\":\"Краткий обзор\",\"chapters\":[],\"topics\":[],\"moods\":[],\"characters\":[],\"content_scores\":{},\"available_sections\":{\"overview\":true,\"humor\":false,\"violence\":true,\"fear\":false,\"tension\":true,\"romance\":false,\"pace\":true,\"action\":true}}",
+    "scope": ""
+  },
+  {
+    "name": "metadata",
+    "method": "GET",
+    "params": [
+      {
+        "name": "card_id",
+        "type": "integer",
+        "descr": "ID карточки TMDB *r",
+        "value": "550"
+      }
+    ],
+    "query": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип карточки `movie` `tv`, по умолчанию `movie`",
+        "value": "movie"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "descr": "Номер сезона (для сериала)",
+        "value": "0"
+      },
+      {
+        "name": "episode",
+        "type": "integer",
+        "descr": "Номер серии (для сериала)",
+        "value": "0"
+      }
+    ],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "ai_video",
+    "codes": {},
+    "url": "ai/video/{card_id}/metadata",
+    "title": "Сводка",
+    "descr": "Возвращает сводку по видео: средние значения категорий по частям видео (`review`) и топ-10 настроений с процентами (`moods`). Если анализа ещё нет, он запускается автоматически (расходует AI-квоту), а в ответе вернётся `status`: `processing` — идёт анализ, `no_subtitles` — нет субтитров для анализа, `quota` — превышена квота",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"status\":\"completed\",\"review\":[{\"name\":\"tension\",\"values\":[2,5,7,4,8],\"avg\":5.2}],\"moods\":[{\"name\":\"Мрачное\",\"percent\":45}]}",
+    "scope": ""
+  },
+  {
+    "name": "moments",
+    "method": "GET",
+    "params": [
+      {
+        "name": "card_id",
+        "type": "integer",
+        "descr": "ID карточки TMDB *r",
+        "value": "550"
+      },
+      {
+        "name": "category",
+        "type": "string",
+        "descr": "Категория `humor` `violence` `fear` `tension` `romance` `sadness` `action` `pace` `importance` `sex` `profanity` *r",
+        "value": "action"
+      }
+    ],
+    "query": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип карточки `movie` `tv`, по умолчанию `movie`",
+        "value": "movie"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "descr": "Номер сезона (для сериала)",
+        "value": "0"
+      },
+      {
+        "name": "episode",
+        "type": "integer",
+        "descr": "Номер серии (для сериала)",
+        "value": "0"
+      },
+      {
+        "name": "min_score",
+        "type": "integer",
+        "descr": "Минимальная оценка момента, по умолчанию `1`"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "descr": "Количество моментов, по умолчанию `10`",
+        "value": "10"
+      }
+    ],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Ошибка в данных или неверная категория"
+      }
+    ],
+    "category": "ai_video",
+    "codes": {},
+    "url": "ai/video/{card_id}/moments/{category}",
+    "title": "Моменты",
+    "descr": "Возвращает лучшие моменты видео по категории, равномерно распределённые по длительности. Если анализа ещё нет, он запускается автоматически (расходует AI-квоту), а в ответе вернётся `status`: `processing` — идёт анализ, `no_subtitles` — нет субтитров для анализа, `quota` — превышена квота",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"status\":\"completed\",\"segments\":[{\"start_sec\":1820,\"end_sec\":1880,\"title\":\"Название момента\",\"description\":\"Описание\",\"score\":8}]}",
+    "scope": ""
+  },
+  {
+    "name": "timeline",
+    "method": "GET",
+    "params": [
+      {
+        "name": "card_id",
+        "type": "integer",
+        "descr": "ID карточки TMDB *r",
+        "value": "550"
+      }
+    ],
+    "query": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип карточки `movie` `tv`, по умолчанию `movie`",
+        "value": "movie"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "descr": "Номер сезона (для сериала)",
+        "value": "0"
+      },
+      {
+        "name": "episode",
+        "type": "integer",
+        "descr": "Номер серии (для сериала)",
+        "value": "0"
+      }
+    ],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "ai_video",
+    "codes": {},
+    "url": "ai/video/{card_id}/timeline",
+    "title": "Таймлайн",
+    "descr": "Возвращает поминутную разметку видео: для каждого сегмента описание и оценки по категориям. Время в секундах. Если анализа ещё нет, он запускается автоматически (расходует AI-квоту), а в ответе вернётся `status`: `processing` — идёт анализ, `no_subtitles` — нет субтитров для анализа, `quota` — превышена квота",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"status\":\"completed\",\"duration\":8160,\"step\":60,\"segments\":[{\"start_sec\":0,\"end_sec\":60,\"title\":\"Начало\",\"description\":\"Описание сегмента\",\"humor\":1,\"violence\":0,\"fear\":0,\"tension\":2,\"romance\":0,\"sadness\":0,\"pace\":3,\"importance\":4,\"action\":0,\"sex\":0,\"profanity\":0,\"moods\":[\"Мрачное\"]}]}",
+    "scope": ""
+  },
+  {
+    "name": "view-metadata",
+    "method": "GET",
+    "params": [
+      {
+        "name": "card_id",
+        "type": "integer",
+        "descr": "ID карточки TMDB *r",
+        "value": "550"
+      }
+    ],
+    "query": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип карточки `movie` `tv`, по умолчанию `movie`",
+        "value": "movie"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "descr": "Номер сезона (для сериала)",
+        "value": "0"
+      },
+      {
+        "name": "episode",
+        "type": "integer",
+        "descr": "Номер серии (для сериала)",
+        "value": "0"
+      }
+    ],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "ai_video",
+    "codes": {},
+    "url": "ai/video-view/{card_id}/metadata",
+    "title": "Сводка (просмотр)",
+    "descr": "То же, что `ai/video/{card_id}/metadata`. Только чтение: без авторизации и без запуска анализа. Если анализа нет — `status` = `empty`",
+    "responce": "{\"secuses\":true,\"status\":\"completed\",\"review\":[{\"name\":\"tension\",\"values\":[2,5,7,4,8],\"avg\":5.2}],\"moods\":[{\"name\":\"Мрачное\",\"percent\":45}]}",
+    "scope": ""
+  },
+  {
+    "name": "view-moments",
+    "method": "GET",
+    "params": [
+      {
+        "name": "card_id",
+        "type": "integer",
+        "descr": "ID карточки TMDB *r",
+        "value": "550"
+      },
+      {
+        "name": "category",
+        "type": "string",
+        "descr": "Категория `humor` `violence` `fear` `tension` `romance` `sadness` `action` `pace` `importance` `sex` `profanity` *r",
+        "value": "action"
+      }
+    ],
+    "query": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип карточки `movie` `tv`, по умолчанию `movie`",
+        "value": "movie"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "descr": "Номер сезона (для сериала)",
+        "value": "0"
+      },
+      {
+        "name": "episode",
+        "type": "integer",
+        "descr": "Номер серии (для сериала)",
+        "value": "0"
+      },
+      {
+        "name": "min_score",
+        "type": "integer",
+        "descr": "Минимальная оценка момента, по умолчанию `1`"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "descr": "Количество моментов, по умолчанию `10`",
+        "value": "10"
+      }
+    ],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Ошибка в данных или неверная категория"
+      }
+    ],
+    "category": "ai_video",
+    "codes": {},
+    "url": "ai/video-view/{card_id}/moments/{category}",
+    "title": "Моменты (просмотр)",
+    "descr": "То же, что `ai/video/{card_id}/moments/{category}`. Только чтение: без авторизации и без запуска анализа. Если анализа нет — `status` = `empty`",
+    "responce": "{\"secuses\":true,\"status\":\"completed\",\"segments\":[{\"start_sec\":1820,\"end_sec\":1880,\"title\":\"Название момента\",\"description\":\"Описание\",\"score\":8}]}",
+    "scope": ""
+  },
+  {
+    "name": "view-timeline",
+    "method": "GET",
+    "params": [
+      {
+        "name": "card_id",
+        "type": "integer",
+        "descr": "ID карточки TMDB *r",
+        "value": "550"
+      }
+    ],
+    "query": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип карточки `movie` `tv`, по умолчанию `movie`",
+        "value": "movie"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "descr": "Номер сезона (для сериала)",
+        "value": "0"
+      },
+      {
+        "name": "episode",
+        "type": "integer",
+        "descr": "Номер серии (для сериала)",
+        "value": "0"
+      }
+    ],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "ai_video",
+    "codes": {},
+    "url": "ai/video-view/{card_id}/timeline",
+    "title": "Таймлайн (просмотр)",
+    "descr": "То же, что `ai/video/{card_id}/timeline`. Только чтение: без авторизации и без запуска анализа. Если анализа нет — `status` = `empty`",
+    "responce": "{\"secuses\":true,\"status\":\"completed\",\"duration\":8160,\"step\":60,\"segments\":[{\"start_sec\":0,\"end_sec\":60,\"title\":\"Начало\",\"description\":\"Описание сегмента\",\"tension\":2,\"pace\":3,\"importance\":4,\"moods\":[\"Мрачное\"]}]}",
+    "scope": ""
+  },
+  {
     "name": "all",
     "method": "GET",
     "params": [],
@@ -29,7 +558,57 @@
     "url": "bookmarks/all",
     "title": "Все закладки",
     "descr": "Возвращает список закладок пользователя",
-    "token": 1
+    "token": 1,
+    "scope": "bookmarks:read"
+  },
+  {
+    "name": "changelog",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "since",
+        "type": "integer",
+        "descr": "Версия (timestamp, мс), начиная с которой вернуть изменения *r",
+        "value": "1743499000000"
+      }
+    ],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "bookmarks",
+    "codes": {},
+    "url": "bookmarks/changelog",
+    "title": "Изменения закладок",
+    "descr": "Возвращает изменения закладок после указанной версии. Используется для синхронизации между устройствами. Поле `action` — `add` `update` `remove` `clear`",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"changelog\":[{\"action\":\"add\",\"version\":1743500000000,\"entity_id\":23,\"id\":23,\"type\":\"book\",\"card_id\":56674,\"data\":\"{...}\",\"profile\":45643,\"time\":1743500000000}],\"version\":1743500000000}",
+    "scope": "bookmarks:read"
+  },
+  {
+    "name": "dump",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "bookmarks",
+    "codes": {},
+    "url": "bookmarks/dump",
+    "title": "Экспорт закладок",
+    "descr": "Возвращает все закладки профиля вместе с историей и текущей версией изменений. Используется для резервного копирования и первичной синхронизации",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"bookmarks\":[{\"id\":23,\"type\":\"book\",\"card_id\":56674,\"data\":\"{...}\",\"profile\":45643,\"time\":1738742866163}],\"version\":1743500000000}",
+    "scope": "bookmarks:read"
   },
   {
     "name": "add",
@@ -65,9 +644,44 @@
     "codes": {},
     "url": "bookmarks/add",
     "title": "Добавить",
-    "descr": "Добавить карточку в закладки",
+    "descr": "Добавить карточку в закладки. Тип `history` (запуск просмотра) также добавляет запись в историю просмотров — см. `history/list`",
     "token": 1,
-    "responce": "{\"secuses\":true,\"bookmark\":{\"id\":23,\"type\":\"book\",\"card_id\":56674,\"data\":\"{...}\",\"profile\":45643,\"time\":1738742866163}}"
+    "responce": "{\"secuses\":true,\"bookmark\":{\"id\":23,\"type\":\"book\",\"card_id\":56674,\"data\":\"{...}\",\"profile\":45643,\"time\":1738742866163}}",
+    "scope": "bookmarks:write"
+  },
+  {
+    "name": "clear",
+    "method": "POST",
+    "params": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "`group` очистить один тип закладок, `all` очистить все *r",
+        "value": "group"
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "descr": "Тип закладок для очистки `book` `history` `like` `wath` (вместе с `type` = `group`)",
+        "value": "history"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "bookmarks",
+    "codes": {},
+    "url": "bookmarks/clear",
+    "title": "Очистить",
+    "descr": "Удалить закладки профиля. При `type` = `group` удаляются только закладки указанного типа, при любом другом значении — все закладки профиля",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
   },
   {
     "name": "remove",
@@ -100,7 +714,79 @@
     "title": "Удалить",
     "descr": "Удалить карточку из закладок",
     "token": 1,
-    "responce": "{\"secuses\":true}"
+    "responce": "{\"secuses\":true}",
+    "scope": "bookmarks:write"
+  },
+  {
+    "name": "sync",
+    "method": "POST",
+    "params": [
+      {
+        "name": "file",
+        "type": "file",
+        "descr": "JSON файл вида `{\"card\":[{...}],\"book\":[id,...],\"like\":[id,...],\"wath\":[id,...]}` *r"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      },
+      {
+        "name": "600",
+        "type": "",
+        "descr": "Файл не загружен"
+      }
+    ],
+    "category": "bookmarks",
+    "codes": {},
+    "url": "bookmarks/sync",
+    "title": "Импорт",
+    "descr": "Импортировать закладки из файла (`multipart/form-data`). Добавляются только отсутствующие карточки. Лимит на тип: `500`, с CUB Premium `2000`",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": "bookmarks:write"
+  },
+  {
+    "name": "list",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "from",
+        "type": "string",
+        "descr": "Начало периода `YYYY-MM-DD`",
+        "value": "2026-10-19"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "descr": "Конец периода `YYYY-MM-DD`, включительно",
+        "value": "2026-11-29"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "`tv` или `movie`, без него — всё"
+      }
+    ],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных: нет даты, неверный формат, `to` раньше `from` или период больше 42 дней"
+      }
+    ],
+    "category": "calendar",
+    "codes": {},
+    "url": "calendar/list",
+    "title": "Календарь выхода",
+    "descr": "Серии и премьеры фильмов за период: карточки из закладок профиля — все типы, кроме `history` и `thrown` (`book`, `like`, `wath`, `look`, `viewed`, `scheduled`, `continued`). История просмотров карточки в календарь не добавляет, по ней только `watched` и бейдж `new`. Даты выхода собирает сервер из TMDB для всех пользователей сразу — новая закладка появляется в календаре через несколько минут. Серии одного сериала в один день — один элемент, в `episodes` по порядку. Период — не больше 42 дней. Поле `badge`: `premiere` — первая серия сериала, `season_premiere` — первая серия сезона, `finale` — финал сезона, `new` — уже вышло и не отмечено в истории, `movie` — премьера фильма (в России, если есть, иначе мировая), пусто — без бейджа. `watched` — все серии элемента (или фильм) есть в истории просмотров. Время выхода не известно — только дата. OAuth-приложению без права `history:read` `watched` всегда `false`",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"items\":[{\"date\":\"2026-10-28\",\"card\":{\"id\":2190,\"type\":\"tv\",\"name\":\"Южный Парк\",\"original_name\":\"South Park\",\"poster_path\":\"/1CGwZCFX3qerBbSOhQXwqBf3vYZ.jpg\"},\"season\":29,\"episodes\":[{\"episode\":4,\"name\":\"Эпизод 4\",\"episode_type\":\"standard\"}],\"watched\":false,\"badge\":\"\"},{\"date\":\"2026-10-29\",\"card\":{\"id\":1401459,\"type\":\"movie\",\"name\":\"Фьорд\",\"original_name\":\"Fjord\",\"poster_path\":\"/kDAwTzpCzL7mxBmpnU8WDiSAXrQ.jpg\"},\"season\":0,\"episodes\":[],\"watched\":false,\"badge\":\"movie\"}],\"total\":2,\"from\":\"2026-10-19\",\"to\":\"2026-11-29\"}",
+    "scope": "bookmarks:read"
   },
   {
     "name": "season",
@@ -132,7 +818,8 @@
     "url": "card/season",
     "title": "Сезон",
     "descr": "Получисть список серий из сезона",
-    "token": 1
+    "token": 1,
+    "scope": ""
   },
   {
     "name": "subscribed",
@@ -158,7 +845,8 @@
     "url": "card/subscribed",
     "title": "Подписка",
     "descr": "Проверить есть ли подписка на перевод",
-    "token": 1
+    "token": 1,
+    "scope": "subscriptions"
   },
   {
     "name": "translations",
@@ -184,7 +872,8 @@
     "url": "card/translations",
     "title": "Переводы",
     "descr": "Получить список переводов к сериалу",
-    "token": 1
+    "token": 1,
+    "scope": "subscriptions"
   },
   {
     "name": "unsubscribe",
@@ -210,7 +899,8 @@
     "url": "card/unsubscribe",
     "title": "Отписка",
     "descr": "Отписатся от перевода",
-    "token": 1
+    "token": 1,
+    "scope": "subscriptions"
   },
   {
     "name": "list",
@@ -242,7 +932,8 @@
     "title": "Список коллекций",
     "descr": "Возвращает публичный список коллекций или коллекции конкретного пользователя",
     "token": 1,
-    "responce": "{\"secuses\":true,\"results\":[],\"total\":20}"
+    "responce": "{\"secuses\":true,\"results\":[],\"total\":20}",
+    "scope": "collections:read"
   },
   {
     "name": "roll",
@@ -263,7 +954,52 @@
     "title": "Коллекции (roll)",
     "descr": "Возвращает 20 последних публичных коллекций. Если передан `cid` совпадающий с токеном — возвращает все коллекции пользователя",
     "token": 1,
-    "responce": "{\"secuses\":true,\"results\":[],\"total\":20}"
+    "responce": "{\"secuses\":true,\"results\":[],\"total\":20}",
+    "scope": "collections:read"
+  },
+  {
+    "name": "save-status",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID коллекции *r",
+        "value": "1"
+      }
+    ],
+    "errors": [],
+    "category": "collections",
+    "codes": {},
+    "url": "collections/save-status",
+    "title": "Статус сохранения",
+    "descr": "Проверить, сохранена ли коллекция у пользователя",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"saved\":false}",
+    "scope": "collections:read"
+  },
+  {
+    "name": "saved-list",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Номер страницы",
+        "value": "1"
+      }
+    ],
+    "errors": [],
+    "category": "collections",
+    "codes": {},
+    "url": "collections/saved-list",
+    "title": "Сохранённые коллекции",
+    "descr": "Возвращает коллекции, которые пользователь сохранил, по `20` на страницу",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"results\":[{\"id\":1,\"cid\":12,\"title\":\"Коллекция\",\"liked\":5,\"icon\":\"l_1\",\"username\":\"user\"}],\"total\":1}",
+    "scope": "collections:read"
   },
   {
     "name": "top-collectors",
@@ -276,7 +1012,8 @@
     "url": "collections/top-collectors",
     "title": "Топ коллекционеров",
     "descr": "Возвращает топ 10 пользователей с наибольшим количеством публичных коллекций, отсортированных по количеству коллекций и суммарным лайкам",
-    "responce": "{\"secuses\":true,\"results\":[{\"id\":1,\"icon\":\"\",\"collections_count\":15,\"total_liked\":320,\"total_views\":5000,\"total_items\":200,\"username\":\"user\"}]}"
+    "responce": "{\"secuses\":true,\"results\":[{\"id\":1,\"icon\":\"\",\"collections_count\":15,\"total_liked\":320,\"total_views\":5000,\"total_items\":200,\"username\":\"user\"}]}",
+    "scope": ""
   },
   {
     "name": "view",
@@ -309,7 +1046,8 @@
     "url": "collections/view/{id}",
     "title": "Просмотр коллекции",
     "descr": "Возвращает список карточек из коллекции с пагинацией",
-    "responce": "{\"secuses\":true,\"page\":1,\"results\":[],\"total_pages\":5}"
+    "responce": "{\"secuses\":true,\"page\":1,\"results\":[],\"total_pages\":5}",
+    "scope": ""
   },
   {
     "name": "add",
@@ -348,7 +1086,8 @@
     "title": "Добавить карточку",
     "descr": "Добавить карточку в коллекцию",
     "token": 1,
-    "responce": "{\"secuses\":true}"
+    "responce": "{\"secuses\":true}",
+    "scope": "collections:write"
   },
   {
     "name": "background",
@@ -381,7 +1120,8 @@
     "title": "Обложка коллекции",
     "descr": "Установить обложку (backdrop) для коллекции",
     "token": 1,
-    "responce": "{\"secuses\":true}"
+    "responce": "{\"secuses\":true}",
+    "scope": "collections:write"
   },
   {
     "name": "change",
@@ -420,7 +1160,8 @@
     "title": "Изменить коллекцию",
     "descr": "Изменить название и статус публикации коллекции",
     "token": 1,
-    "responce": "{\"secuses\":true}"
+    "responce": "{\"secuses\":true}",
+    "scope": "collections:write"
   },
   {
     "name": "create",
@@ -447,7 +1188,8 @@
     "title": "Создать коллекцию",
     "descr": "Создать новую коллекцию пользователя",
     "token": 1,
-    "responce": "{\"secuses\":true,\"collection\":{\"id\":1,\"title\":\"Моя коллекция\",\"hpu\":\"moya-kollekciya\",\"items_count\":0,\"views\":0,\"username\":\"user\",\"backdrop_path\":\"\",\"icon\":\"\"}}"
+    "responce": "{\"secuses\":true,\"collection\":{\"id\":1,\"title\":\"Моя коллекция\",\"hpu\":\"moya-kollekciya\",\"items_count\":0,\"views\":0,\"username\":\"user\",\"backdrop_path\":\"\",\"icon\":\"\"}}",
+    "scope": "collections:write"
   },
   {
     "name": "liked",
@@ -479,7 +1221,8 @@
     "url": "collections/liked",
     "title": "Лайк коллекции",
     "descr": "Поставить или убрать лайк коллекции. Ограничение: один голос с IP-адреса за 10 минут",
-    "responce": "{\"secuses\":true}"
+    "responce": "{\"secuses\":true}",
+    "scope": ""
   },
   {
     "name": "remove-card",
@@ -518,7 +1261,8 @@
     "title": "Удалить карточку из коллекции",
     "descr": "Удалить конкретную карточку из коллекции",
     "token": 1,
-    "responce": "{\"secuses\":true}"
+    "responce": "{\"secuses\":true}",
+    "scope": "collections:write"
   },
   {
     "name": "remove",
@@ -545,7 +1289,30 @@
     "title": "Удалить коллекцию",
     "descr": "Удалить коллекцию и все карточки из неё",
     "token": 1,
-    "responce": "{\"secuses\":true}"
+    "responce": "{\"secuses\":true}",
+    "scope": "collections:write"
+  },
+  {
+    "name": "save",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID коллекции *r",
+        "value": "1"
+      }
+    ],
+    "query": [],
+    "errors": [],
+    "category": "collections",
+    "codes": {},
+    "url": "collections/save",
+    "title": "Сохранить коллекцию",
+    "descr": "Добавить чужую коллекцию в сохранённые или убрать из сохранённых (переключатель). В ответе `saved` — текущее состояние",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"saved\":true}",
+    "scope": "collections:write"
   },
   {
     "name": "add",
@@ -564,7 +1331,1667 @@
     "codes": {},
     "url": "device/add",
     "title": "Авторизация",
-    "descr": "Запрос на получения токена для доступа к API."
+    "descr": "Запрос на получения токена для доступа к API. Метод для официальных клиентов (Lampa): токен даёт полный доступ к аккаунту. Сторонним приложениям — <a href=\"#oauth-authorize\" class=\"link\">вход через OAuth</a> с ограниченными правами.",
+    "scope": ""
+  },
+  {
+    "name": "code",
+    "method": "POST",
+    "params": [],
+    "query": [],
+    "errors": [
+      {
+        "name": "429",
+        "type": "",
+        "descr": "Слишком много запросов с IP (больше 30 в минуту)"
+      }
+    ],
+    "category": "device",
+    "codes": {},
+    "url": "device/code",
+    "title": "Код для входа на экране",
+    "descr": "Вход в официальный клиент (Lampa) без ввода кода с сайта: покажите пользователю `user_code` и адрес `{site}/activate` (или QR-код с `verification_uri_complete`). Пользователь подтверждает вход на сайте, а клиент раз в `interval` секунд вызывает <a href=\"#device-token\" class=\"link\">device/token</a>. Код живёт 10 минут. Токен даёт полный доступ к аккаунту, как <a href=\"#device-add\" class=\"link\">device/add</a>; сторонним приложениям — <a href=\"#oauth-device-code\" class=\"link\">oauth/device/code</a> с ограниченными правами.",
+    "responce": "{\"secuses\":true,\"device_code\":\"cub_dc_...\",\"user_code\":\"WDJB-MJHT\",\"verification_uri\":\"https://cub.best/activate\",\"verification_uri_complete\":\"https://cub.best/activate?code=WDJB-MJHT\",\"expires_in\":600,\"interval\":5}",
+    "scope": ""
+  },
+  {
+    "name": "token",
+    "method": "POST",
+    "params": [
+      {
+        "name": "device_code",
+        "type": "string",
+        "descr": "Код устройства из device/code *r",
+        "value": "cub_dc_..."
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "803",
+        "type": "",
+        "descr": "Пользователь отклонил вход"
+      },
+      {
+        "name": "804",
+        "type": "",
+        "descr": "Код не найден, истёк или уже использован — запросите новый"
+      }
+    ],
+    "category": "device",
+    "codes": {},
+    "url": "device/token",
+    "title": "Опрос входа на экране",
+    "descr": "Опрашивайте раз в `interval` секунд после <a href=\"#device-code\" class=\"link\">device/code</a>. Пока пользователь не подтвердил вход — `{\"secuses\": true, \"status\": \"pending\"}`; при слишком частом опросе — `status: \"slow_down\"` с новым `interval`. После подтверждения — `status: \"approved\"` и токен, как в <a href=\"#device-add\" class=\"link\">device/add</a>; код после этого больше не действует.",
+    "responce": "{\"secuses\":true,\"status\":\"approved\",\"email\":\"user@example.com\",\"id\":1,\"token\":\"...\",\"profile\":{\"id\":1,\"name\":\"Профиль\"}}",
+    "scope": ""
+  },
+  {
+    "name": "get",
+    "method": "GET",
+    "params": [
+      {
+        "name": "id",
+        "type": "string",
+        "descr": "Тип + id карточки, например `movie_id` | `tv_id` *r",
+        "value": "tv_125988"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Номер страницы *r",
+        "value": "1"
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "descr": "Язык комментариев `ru` `uk` `be` `en`, по умолчанию `ru`",
+        "value": "ru"
+      }
+    ],
+    "query": [
+      {
+        "name": "sort",
+        "type": "string",
+        "descr": "Сортировка `new` `old` `liked`, по умолчанию `new`",
+        "value": "new"
+      }
+    ],
+    "errors": [],
+    "category": "discuss",
+    "codes": {},
+    "url": "discuss/get/{id}/{page}/{lang}",
+    "title": "Комментарии",
+    "descr": "Возвращает комментарии к карточке по `40` на страницу, с ответами в поле `replies`. Скрытые комментарии (рейтинг ниже `-3`) не возвращаются. Токен необязателен: с ним в `user_count` вернётся количество комментариев пользователя",
+    "responce": "{\"secuses\":true,\"total\":12,\"total_pages\":1,\"user_count\":0,\"page\":1,\"result\":[{\"id\":101,\"cid\":12,\"card_id\":\"tv_125988\",\"comment\":\"Отличный сериал\",\"published\":1738742866163,\"liked\":4,\"lang\":\"ru\",\"email\":\"user\",\"icon\":\"l_1\",\"parent_id\":null,\"root_id\":null,\"replies\":[]}]}",
+    "scope": ""
+  },
+  {
+    "name": "add",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "string",
+        "descr": "Тип + id карточки, например `movie_id` | `tv_id` *r",
+        "value": "tv_125988"
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "descr": "Текст комментария *r",
+        "value": "Текст"
+      },
+      {
+        "name": "parent_id",
+        "type": "integer",
+        "descr": "ID комментария, на который отвечаете"
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "descr": "Язык комментария `ru` `uk` `be` `en`, по умолчанию `ru`",
+        "value": "ru"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "501",
+        "type": "",
+        "descr": "Такой комментарий уже добавлен"
+      },
+      {
+        "name": "502",
+        "type": "",
+        "descr": "Комментарий для ответа не найден"
+      },
+      {
+        "name": "503",
+        "type": "",
+        "descr": "Комментарий не прошёл модерацию, причина в `text`"
+      },
+      {
+        "name": "504",
+        "type": "",
+        "descr": "Ошибка в данных"
+      },
+      {
+        "name": "510",
+        "type": "",
+        "descr": "Слишком частое добавление комментариев"
+      }
+    ],
+    "category": "discuss",
+    "codes": {},
+    "url": "discuss/add",
+    "title": "Добавить комментарий",
+    "descr": "Добавить комментарий или ответ к карточке. Комментарий проходит автоматическую модерацию: длина от `20` до `1500` символов, оскорбления запрещены, нецензурная лексика и опечатки исправляются. Количество комментариев в час ограничено (с CUB Premium лимит больше)",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"result\":{\"id\":102,\"cid\":12,\"card_id\":\"tv_125988\",\"comment\":\"Текст комментария\",\"published\":1738742866163,\"email\":\"user\",\"liked\":0,\"lang\":\"ru\",\"parent_id\":null,\"root_id\":null}}",
+    "scope": "discuss:write"
+  },
+  {
+    "name": "remove",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID комментария *r",
+        "value": "101"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "discuss",
+    "codes": {},
+    "url": "discuss/remove",
+    "title": "Удалить комментарий",
+    "descr": "Удалить свой комментарий",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": "discuss:write"
+  },
+  {
+    "name": "voite",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID комментария *r",
+        "value": "101"
+      },
+      {
+        "name": "like",
+        "type": "integer",
+        "descr": "`1` плюс, `-1` минус *r",
+        "value": "1"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "429",
+        "type": "",
+        "descr": "Вы уже голосовали за этот комментарий"
+      },
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "discuss",
+    "codes": {},
+    "url": "discuss/voite",
+    "title": "Оценить комментарий",
+    "descr": "Поставить комментарию плюс или минус. Голосовать за комментарий можно один раз",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": "discuss:write"
+  },
+  {
+    "name": "list",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "extensions",
+    "codes": {},
+    "url": "extensions/list",
+    "title": "Магазин расширений",
+    "descr": "Возвращает прошедшие модерацию расширения, сгруппированные по разделам: `recomend` (рекомендуемые), `best` (популярные), затем категории в порядке, заданном на странице категорий (у такой группы `title` — название на русском, `lang` — переводы названия по кодам языков), и группа с пустым `hpu` — остальные расширения. `install` — количество подключений. `icon` — имя файла иконки, адрес: `https://{домен}/img/extensions/icons/{icon}` (пусто — без иконки). `color` — цвет фона карточки `#rrggbb` (пусто — по умолчанию). `price` — 0 бесплатно, 1 условно бесплатно, 2 платно. `region` — `all` или страны через запятую (`ru,ua,by,kz`). `lang` — переводы `name`, `descr`, `instruction` по кодам языков; русский текст — в основных полях",
+    "responce": "{\"secuses\":true,\"results\":[{\"title\":\"Видео\",\"hpu\":\"video\",\"lang\":{\"en\":\"Video\",\"uk\":\"Відео\"},\"results\":[{\"id\":7,\"name\":\"Расширение\",\"author\":\"author\",\"link\":\"https://example.com/plugin.js\",\"descr\":\"Описание\",\"instruction\":\"\",\"image\":\"https://example.com/image.jpg\",\"install\":1520,\"premium\":0,\"icon\":\"youtube.svg\",\"color\":\"#e53935\",\"price\":0,\"region\":\"all\",\"lang\":{\"en\":{\"name\":\"Extension\",\"descr\":\"Description\",\"instruction\":\"\"}}}]}]}",
+    "scope": ""
+  },
+  {
+    "name": "connected",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID расширения *r",
+        "value": "7"
+      }
+    ],
+    "query": [],
+    "errors": [],
+    "category": "extensions",
+    "codes": {},
+    "url": "extensions/connected",
+    "title": "Подключить / отключить",
+    "descr": "Подключить расширение из магазина или отключить уже подключённое (переключатель). Счётчик `install` расширения меняется соответственно",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "install",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID расширения *r",
+        "value": "7"
+      }
+    ],
+    "query": [],
+    "errors": [],
+    "category": "extensions",
+    "codes": {},
+    "url": "extensions/install",
+    "title": "Установка из магазина",
+    "descr": "Lampa сообщает, что расширение установлено из магазина. Счётчик `install` увеличивается на 1, но не чаще одного раза в сутки с одного IP для одного расширения (IPv6 — по подсети /64). `counted` — засчитана ли установка",
+    "responce": "{\"secuses\":true,\"counted\":true}",
+    "scope": ""
+  },
+  {
+    "name": "profiles",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID подключения *r",
+        "value": "7"
+      },
+      {
+        "name": "profile",
+        "type": "string",
+        "descr": "Список ID профилей, например `[12,13]`. Пустой список — во всех профилях *r",
+        "value": "[]"
+      }
+    ],
+    "query": [],
+    "errors": [],
+    "category": "extensions",
+    "codes": {},
+    "url": "extensions/profiles",
+    "title": "Профили",
+    "descr": "Указать, в каких профилях доступно подключённое расширение",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "status",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID подключения *r",
+        "value": "7"
+      },
+      {
+        "name": "status",
+        "type": "integer",
+        "descr": "`1` включено, `0` выключено *r",
+        "value": "1"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "extensions",
+    "codes": {},
+    "url": "extensions/status",
+    "title": "Включить / выключить",
+    "descr": "Изменить статус подключённого расширения",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "blocked",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/blocked",
+    "title": "Заблокированные",
+    "descr": "Пользователи, которых вы заблокировали, — новые сверху",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"blocked\":[{\"id\":15,\"user_id\":15,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"l_1\",\"time\":1793368585968}]}",
+    "scope": ""
+  },
+  {
+    "name": "bookmarks",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "friend_id",
+        "type": "integer",
+        "descr": "ID друга *r",
+        "value": "16"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип: `book`, `like`, `wath`, `look`, `viewed`, `scheduled`, `continued`, `thrown` (по умолчанию `book`)",
+        "value": "book"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Страница, с 1"
+      }
+    ],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Неверный тип закладок"
+      },
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Нет доступа — не друг или раздел закрыт"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/bookmarks",
+    "title": "Закладки друга",
+    "descr": "Закладки профиля, который друг открыл друзьям, новые сверху, по 50 на страницу. Нужно разрешение друга «Закладки» (`bookmarks`)",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"bookmarks\":[{\"id\":75,\"type\":\"book\",\"card_id\":\"550\",\"card_type\":\"movie\",\"time\":1793310000000,\"card\":{\"id\":550,\"title\":\"Бойцовский клуб\",\"poster_path\":\"/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg\",\"source\":\"tmdb\",\"release_date\":\"1999-10-15\"}}],\"total\":2,\"page\":1,\"total_pages\":1}",
+    "scope": ""
+  },
+  {
+    "name": "card",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "card_id",
+        "type": "string",
+        "descr": "Карточка: `movie_603`, `tv_1399` *r",
+        "value": "movie_550"
+      }
+    ],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Ошибка в данных — не карточка каталога"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/card",
+    "title": "Друзья и карточка",
+    "descr": "Кто из друзей смотрел карточку или добавил её в «Нравится» / «Позже» / «Смотрю» / «Брошено» за последние 90 дней — по тем же правилам, что лента (`friends/feed`): друг должен открыть вам ленту (`activity`), для просмотров — ещё и «Историю» (`history`), для закладок — «Закладки» (`bookmarks`). У каждого друга одно событие: просмотр, если был, иначе последняя закладка. До 20 друзей, новые сверху",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"friends\":[{\"id\":2,\"type\":\"watched\",\"time\":1793372402410,\"user\":{\"id\":21,\"user_id\":21,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"l_2\"},\"card_id\":\"movie_550\",\"season\":null,\"episode\":null,\"episodes\":[]}]}",
+    "scope": ""
+  },
+  {
+    "name": "feed",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "before",
+        "type": "string",
+        "descr": "Значение `next` предыдущей страницы"
+      },
+      {
+        "name": "friend_id",
+        "type": "integer",
+        "descr": "Только события этого друга (профиль друга), те же правила доступа; не друг или лента закрыта — пустая `feed`"
+      }
+    ],
+    "errors": [],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/feed",
+    "title": "Лента друзей",
+    "descr": "События друзей за последние 90 дней, новые сверху, по 50. Видны только друзья, открывшие вам ленту (`activity`), и только профиль, открытый друзьям: `watched` — досмотр или ручной просмотр (нужна ещё «История»; серии за вечер склеены в `episodes`), `bookmark` — «Нравится» / «Позже» / «Смотрю» / «Брошено» (`bookmark`, нужны ещё «Закладки»), `comment` — комментарий к карточке (`comment.text`), `collection` — опубликованная коллекция (`collection.url`). У фильма в `card.runtime` — длительность в минутах, если она была известна при событии. Следующая страница — `before` из `next`, пустой `next` — дальше нет",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"feed\":[{\"id\":1,\"type\":\"watched\",\"time\":1793372401000,\"user\":{\"id\":21,\"user_id\":21,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"l_2\"},\"card_id\":\"tv_1396\",\"card\":{\"id\":1396,\"source\":\"tmdb\",\"poster_path\":\"/gwB6E7Zi5L3J9WA2y0zLeKuc3ul.jpg\",\"name\":\"Во все тяжкие\",\"original_name\":\"Во все тяжкие\",\"first_air_date\":\"2008\"},\"season\":1,\"episode\":3,\"episodes\":[{\"season\":1,\"episode\":1},{\"season\":1,\"episode\":2},{\"season\":1,\"episode\":3}]},{\"id\":3,\"type\":\"bookmark\",\"time\":1793372406975,\"user\":{\"id\":21,\"user_id\":21,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"l_2\"},\"card_id\":\"movie_597\",\"card\":{\"id\":597,\"source\":\"tmdb\",\"poster_path\":\"/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg\",\"title\":\"Титаник\",\"original_title\":\"Титаник\",\"release_date\":\"1997\",\"runtime\":194},\"bookmark\":\"wath\"}],\"next\":\"1793300960000_40023\"}",
+    "scope": ""
+  },
+  {
+    "name": "history",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "friend_id",
+        "type": "integer",
+        "descr": "ID друга *r",
+        "value": "16"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Страница, с 1"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "`movie` или `tv`"
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "descr": "`day` или `card` — как в `history/list`"
+      }
+    ],
+    "errors": [
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Нет доступа — не друг или раздел закрыт"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/history",
+    "title": "История друга",
+    "descr": "История просмотров профиля, который друг открыл друзьям, в формате `history/list` (те же `page`, `type`, `group`, `tz`). Видны последние 1000 просмотров, даже если у друга CUB Premium. Нужно разрешение друга «История» (`history`)",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"history\":[{\"id\":4371,\"card_id\":\"movie_603\",\"card_type\":\"movie\",\"season\":null,\"episode\":null,\"watched_at\":1793368500000,\"source\":\"manual\",\"client\":\"\",\"card\":{\"id\":603,\"title\":\"Матрица\",\"source\":\"tmdb\"}}],\"total\":1000,\"page\":1,\"total_pages\":20,\"limit\":1000}",
+    "scope": ""
+  },
+  {
+    "name": "list",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/list",
+    "title": "Список друзей",
+    "descr": "Возвращает друзей пользователя, входящие (`incoming`) и исходящие (`outgoing`) запросы в друзья со статусом `pending`, лимит друзей (`limit`: 200, с CUB Premium — 1000) и какой профиль видят друзья (`settings.profile`). `p_*` у друга — что вы ему открыли, `accepts_recommendations` — друг разрешил вам присылать ему советы, `shares_book` — друг открыл вам закладки, `shares_activity` — друг открыл вам ленту. Email не возвращается: `name` — ник или `user{id}`, если ника нет. У друзей сам друг — `friend_id` (`user_id` — владелец строки), в запросах `user_id` — другая сторона запроса. Присутствие (для Lampa): `online` — 1, если друг сейчас подключён к сокету Lampa (с задержкой до 90 с); `last_seen` — когда друг последний раз отключился (unix ms, 0 — неизвестно); `watching` — что друг сейчас смотрит в Lampa (`method`, `id` TMDB, `title`, `img` — путь картинки TMDB), только если `shares_activity`, иначе `null`",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"friends\":[{\"user_id\":12,\"friend_id\":15,\"created_at\":1738742866163,\"p_book\":0,\"p_recommends\":1,\"p_history\":0,\"p_activity\":1,\"p_stats\":0,\"accepts_recommendations\":1,\"shares_book\":0,\"shares_activity\":1,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"l_1\",\"last_seen\":1738742866163,\"online\":1,\"watching\":{\"method\":\"movie\",\"id\":438631,\"title\":\"Дюна\",\"img\":\"/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg\"}}],\"incoming\":[{\"id\":7,\"from_user_id\":20,\"to_user_id\":12,\"status\":\"pending\",\"created_at\":1738742866163,\"responded_at\":0,\"user_id\":20,\"name\":\"user20\",\"nickname\":\"\",\"icon\":\"l_2\"}],\"outgoing\":[],\"limit\":200,\"settings\":{\"profile\":{\"id\":31,\"name\":\"Основной\"}}}",
+    "scope": ""
+  },
+  {
+    "name": "match",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "friend_id",
+        "type": "integer",
+        "descr": "ID друга *r",
+        "value": "27"
+      }
+    ],
+    "errors": [
+      {
+        "name": "402",
+        "type": "",
+        "descr": "Доступно с CUB Premium"
+      },
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Нет доступа — не друг"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/match",
+    "title": "Совпадение вкусов",
+    "descr": "Только с CUB Premium у того, кто смотрит. Процент совпадения вкусов с другом: 60% — совпадение карточек (взвешенный Жаккар: просмотр — 1, «Нравится» — 2, «Нравится» у одного и «Брошено» у другого — минус), 40% — совпадение жанров (косинус). Данные друга — по его разрешениям: `basis` `all` — история и закладки, `history` / `bookmarks` — только одно (ваше берётся так же), `closed` — сравнить не с чем. Меньше 10 карточек у кого-то — `little`, `percent` = `null`. `both_liked` — до 12 карточек, понравившихся обоим, `genres` — до 3 общих любимых жанров. Кэш на сутки, сбрасывается при смене разрешений",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"match\":{\"percent\":79,\"little\":false,\"basis\":\"all\",\"items\":0.48,\"genres_score\":0.947,\"both_liked\":[{\"card_id\":\"movie_1114513\",\"card\":{\"id\":1114513,\"title\":\"Не говори никому\",\"poster_path\":\"/poster.jpg\",\"source\":\"tmdb\"}}],\"genres\":[{\"id\":28,\"name\":\"Боевик\"},{\"id\":12,\"name\":\"Приключения\"},{\"id\":18,\"name\":\"Драма\"}]}}",
+    "scope": ""
+  },
+  {
+    "name": "recommendations-count",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/recommendations/count",
+    "title": "Новые советы",
+    "descr": "Сколько непросмотренных советов друзей — для счётчика в меню",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"new\":2}",
+    "scope": ""
+  },
+  {
+    "name": "recommendations",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "status",
+        "type": "string",
+        "descr": "`active` — новые и просмотренные (по умолчанию), `new`, `seen`, `added` — добавленные в «Позже», `dismissed` — скрытые, `all`",
+        "value": "active"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Страница, с 1"
+      }
+    ],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Неверный статус"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/recommendations",
+    "title": "Вам советуют",
+    "descr": "Входящие советы друзей, новые сверху, по 50 на страницу. `new` — сколько непросмотренных. Советы от бывших друзей остаются, от заблокированных (в любую сторону) — не показываются. `comment` — текст пользователя, показывать как текст",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"recommendations\":[{\"id\":5,\"card_id\":\"movie_550\",\"card_type\":\"movie\",\"card\":{\"id\":550,\"title\":\"Бойцовский клуб\",\"poster_path\":\"/66RvLrRJTm4J8l3uHXWF09AICol.jpg\",\"release_date\":\"1999-10-15\",\"source\":\"tmdb\"},\"comment\":\"Классика!\",\"status\":\"new\",\"time\":1793371500000,\"from\":{\"id\":18,\"user_id\":18,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"f_3\"}}],\"total\":1,\"new\":1,\"page\":1,\"total_pages\":1}",
+    "scope": ""
+  },
+  {
+    "name": "stats",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "friend_id",
+        "type": "integer",
+        "descr": "ID друга *r",
+        "value": "16"
+      }
+    ],
+    "errors": [
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Нет доступа — не друг или раздел закрыт"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/stats",
+    "title": "Статистика друга",
+    "descr": "Статистика просмотров друга, как `history/stats`, по последним 1000 просмотрам. Нужно разрешение друга «Статистика» (`stats`)",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"stats\":{\"total\":1000,\"limit\":1000,\"movies\":1,\"tv\":1,\"episodes\":999,\"duplicates\":0}}",
+    "scope": ""
+  },
+  {
+    "name": "together-ai",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "friend_ids",
+        "type": "string",
+        "descr": "ID друзей через запятую, до 5 *r",
+        "value": "41,42"
+      }
+    ],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Выберите друзей / Не больше 5 друзей"
+      },
+      {
+        "name": "402",
+        "type": "",
+        "descr": "Доступно с CUB Premium"
+      },
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Нет доступа — не друг"
+      },
+      {
+        "name": "347",
+        "type": "",
+        "descr": "AI не смог подобрать фильмы, попробуйте ещё раз"
+      },
+      {
+        "name": "600",
+        "type": "",
+        "descr": "Лимит AI-запросов исчерпан, попробуйте через минуту"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/together/ai",
+    "title": "AI-подбор на компанию",
+    "descr": "Только с CUB Premium у того, кто смотрит. До 10 фильмов и сериалов, которые подойдут всей компании, у каждого — `reason`, одна строка «почему подходит всем». Модели передаются только названия и годы 25 последних «Нравится» и 25 последних просмотров каждого участника — без ников и email. Учитываются друзья, открывшие закладки (`p_book`) или историю (`p_history`); не открывшие ничего — в `no_access`. Каждая карточка проверяется в TMDB; убирается то, что участники уже смотрели или отметили «Просмотрено», «Брошено», «Нравится» — по открытым разделам; друзья с закрытой историей — в `no_history`, их просмотренное может попасться. У меньше чем двух участников меньше 3 карточек — `little`, лимит не тратится. Лимит — общий AI-лимит Premium (10 запросов в минуту), кэш на сутки по набору друзей, сбрасывается, если друг меняет разрешения (повторный запрос из кэша лимит не тратит, `cached`)",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"participants\":[{\"id\":1,\"user_id\":1,\"name\":\"korner\",\"nickname\":\"korner\",\"icon\":\"l_5\",\"me\":true},{\"id\":41,\"user_id\":41,\"name\":\"ftest_beta\",\"nickname\":\"ftest_beta\",\"icon\":\"l_2\"}],\"no_access\":[],\"no_history\":[],\"cards\":[{\"card_id\":\"movie_329865\",\"card\":{\"id\":329865,\"title\":\"Прибытие\",\"original_title\":\"Arrival\",\"poster_path\":\"/poster.jpg\",\"release_date\":\"2016-11-10\",\"vote_average\":7.6,\"source\":\"tmdb\"},\"reason\":\"Интеллектуальная фантастика о первом контакте для любителей «Интерстеллара».\"}]}",
+    "scope": ""
+  },
+  {
+    "name": "together",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "friend_ids",
+        "type": "string",
+        "descr": "ID друзей через запятую, до 5 *r",
+        "value": "23,24"
+      }
+    ],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Не выбраны друзья или больше 5"
+      },
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Нет доступа — кто-то из выбранных не в друзьях"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/together",
+    "title": "Что посмотреть вместе",
+    "descr": "Фильмы и сериалы из «Позже» или «Нравится», которые есть у вас (профиль из заголовка `profile`) и у всех выбранных друзей, минус то, что кто-то из вас уже смотрел (история, «Просмотрено»). Закладки друга участвуют, только если он открыл вам «Закладки», его история — если открыл «Историю» (последние 1000 просмотров); друзья без закладок — в `no_access`. Сортировка: у скольких в «Позже» (`want`), у скольких в «Нравится» (`like`), рейтинг TMDB. Если общих нет и участников от трёх — `almost`: есть у всех, кроме одного (`missing`). До 60 карточек, «почти общих» — до 30",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"participants\":[{\"id\":1,\"user_id\":1,\"name\":\"me\",\"nickname\":\"me\",\"icon\":\"f_15\",\"me\":true},{\"id\":23,\"user_id\":23,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"l_2\"}],\"no_access\":[{\"id\":25,\"user_id\":25,\"name\":\"anna\",\"nickname\":\"anna\",\"icon\":\"f_6\"}],\"cards\":[{\"card_id\":\"movie_1236153\",\"card\":{\"id\":1236153,\"title\":\"Милосердие\",\"poster_path\":\"/poster.jpg\",\"release_date\":\"2026-01-21\",\"vote_average\":7.1,\"source\":\"tmdb\"},\"want\":2,\"like\":1}],\"almost\":[]}",
+    "scope": ""
+  },
+  {
+    "name": "top",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "period",
+        "type": "string",
+        "descr": "`month` (по умолчанию) или `year`",
+        "value": "month"
+      }
+    ],
+    "errors": [
+      {
+        "name": "402",
+        "type": "",
+        "descr": "Доступно с CUB Premium"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/top",
+    "title": "Кто больше смотрит",
+    "descr": "Только с CUB Premium. Рейтинг вас и друзей, открывших вам статистику (до 50), по часам просмотра за месяц или год. Часы — оценка: фильм — 2 часа, серия — 45 минут (длительности в истории нет); у всех считаются последние 1000 просмотров. Одинаковые часы — одно место. Кэш на сутки",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"period\":\"month\",\"top\":[{\"user\":{\"id\":27,\"user_id\":27,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"l_2\"},\"id\":27,\"movies\":14,\"episodes\":2,\"hours\":30,\"place\":1},{\"user\":{\"id\":1,\"user_id\":1,\"name\":\"me\",\"nickname\":\"me\",\"icon\":\"f_15\",\"me\":true},\"id\":1,\"movies\":7,\"episodes\":3,\"hours\":16,\"place\":2}]}",
+    "scope": ""
+  },
+  {
+    "name": "user",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "friend_id",
+        "type": "integer",
+        "descr": "ID друга *r",
+        "value": "16"
+      }
+    ],
+    "errors": [
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Нет доступа — не друг"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/user",
+    "title": "Друг",
+    "descr": "Шапка страницы друга: имя, иконка, с какого времени друзья (`since`), какие разделы он вам открыл (`sections`: `feed` — лента событий, остальные — данные профиля, открытого друзьям) и сколько в них записей (`counts`: закладки по типам, история — не больше 1000). То же по адресу `friends/user/{id}`",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"user\":{\"id\":16,\"user_id\":16,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"f_3\",\"since\":1793370350291},\"sections\":{\"bookmarks\":true,\"history\":true,\"stats\":false,\"feed\":true},\"counts\":{\"bookmarks\":{\"book\":2,\"like\":1,\"wath\":0,\"look\":0,\"viewed\":0,\"scheduled\":0,\"continued\":0,\"thrown\":1},\"history\":1000}}",
+    "scope": ""
+  },
+  {
+    "name": "accept",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID запроса из `incoming` *r",
+        "value": "7"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Не передан запрос или запрос уже обработан"
+      },
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Запрос не найден или достигнут лимит друзей"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/accept",
+    "title": "Принять запрос",
+    "descr": "Принять входящий запрос в друзья. Отправитель получит уведомление",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"message\":\"Запрос принят\",\"friend\":{\"id\":20,\"user_id\":20,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"l_1\",\"status\":\"friend\"}}",
+    "scope": ""
+  },
+  {
+    "name": "block",
+    "method": "POST",
+    "params": [
+      {
+        "name": "user_id",
+        "type": "integer",
+        "descr": "ID пользователя *r",
+        "value": "15"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Не передан пользователь или нельзя заблокировать себя"
+      },
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Пользователь не найден"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/block",
+    "title": "Заблокировать",
+    "descr": "Блокирует пользователя: дружба и запросы в обе стороны удаляются, вы перестаёте находить друг друга в поиске, нельзя отправить запрос или принять приглашение. Заблокированный не узнаёт о блокировке — для него вы «не найдены»",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"message\":\"Пользователь заблокирован\"}",
+    "scope": ""
+  },
+  {
+    "name": "cancel",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID запроса из `outgoing` *r",
+        "value": "7"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Не передан запрос или запрос уже обработан"
+      },
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Запрос не найден"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/cancel",
+    "title": "Отменить запрос",
+    "descr": "Отменить свой исходящий запрос в друзья",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"message\":\"Запрос отменён\"}",
+    "scope": ""
+  },
+  {
+    "name": "decline",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID запроса из `incoming` *r",
+        "value": "7"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Не передан запрос или запрос уже обработан"
+      },
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Запрос не найден"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/decline",
+    "title": "Отклонить запрос",
+    "descr": "Отклонить входящий запрос в друзья",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"message\":\"Запрос отклонён\"}",
+    "scope": ""
+  },
+  {
+    "name": "forget",
+    "method": "POST",
+    "params": [
+      {
+        "name": "friend_id",
+        "type": "integer",
+        "descr": "ID друга *r",
+        "value": "15"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Не передан пользователь"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/forget",
+    "title": "Удалить из друзей",
+    "descr": "Удалить пользователя из друзей у обоих пользователей вместе с запросами",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"message\":\"Друг удалён из списка.\"}",
+    "scope": ""
+  },
+  {
+    "name": "invite-accept",
+    "method": "POST",
+    "params": [
+      {
+        "name": "code",
+        "type": "string",
+        "descr": "Код из ссылки `/friends/invite/{code}` *r",
+        "value": "ZpvkMxxI7UQqb8U8"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Это ваша ссылка-приглашение"
+      },
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Достигнут лимит друзей"
+      },
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Приглашение не найдено, отозвано, истекло или больше не действует"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/invite/accept",
+    "title": "Принять приглашение",
+    "descr": "Принять приглашение по коду из ссылки — вы сразу становитесь друзьями, автор ссылки получит уведомление",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"message\":\"Вы теперь друзья\",\"friend\":{\"id\":14,\"user_id\":14,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"f_3\",\"status\":\"friend\"}}",
+    "scope": ""
+  },
+  {
+    "name": "invite-revoke",
+    "method": "POST",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/invite/revoke",
+    "title": "Отозвать приглашения",
+    "descr": "Отзывает все ваши ссылки-приглашения — по ним больше нельзя добавиться",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"message\":\"Ссылки-приглашения отозваны\",\"revoked\":2}",
+    "scope": ""
+  },
+  {
+    "name": "invite",
+    "method": "POST",
+    "params": [],
+    "query": [],
+    "errors": [
+      {
+        "name": "429",
+        "type": "",
+        "descr": "Слишком много ссылок за сутки"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/invite",
+    "title": "Создать приглашение",
+    "descr": "Создаёт ссылку-приглашение `/friends/invite/{code}`: кто её откроет и нажмёт «Принять», сразу станет другом, без запроса. Ссылка действует 7 дней, по ней можно добавиться до 20 раз. Код показывается один раз — на сервере хранится только хэш. Активных ссылок не больше 5 (старые удаляются), новых — не больше 20 в сутки",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"code\":\"ZpvkMxxI7UQqb8U8\",\"url\":\"https://cub.best/friends/invite/ZpvkMxxI7UQqb8U8\",\"expires\":1793973678489,\"max_uses\":20}",
+    "scope": ""
+  },
+  {
+    "name": "permissions-update",
+    "method": "POST",
+    "params": [
+      {
+        "name": "friend_id",
+        "type": "integer",
+        "descr": "ID друга *r",
+        "value": "15"
+      },
+      {
+        "name": "bookmarks",
+        "type": "integer",
+        "descr": "Закладки `1` `0`",
+        "value": "1"
+      },
+      {
+        "name": "history",
+        "type": "integer",
+        "descr": "История просмотров `1` `0`",
+        "value": "0"
+      },
+      {
+        "name": "stats",
+        "type": "integer",
+        "descr": "Статистика просмотров `1` `0`"
+      },
+      {
+        "name": "activity",
+        "type": "integer",
+        "descr": "События в ленте друзей `1` `0`"
+      },
+      {
+        "name": "recommendations",
+        "type": "integer",
+        "descr": "Друг может присылать вам советы `1` `0`"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Не передан пользователь"
+      },
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Друг не найден"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/permissions/update",
+    "title": "Изменить разрешения",
+    "descr": "Изменить, что другу разрешено видеть. Значение `1` разрешает, любое другое — запрещает; параметр, который не передан, не меняется. Друг видит изменения сразу",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"message\":\"Разрешения сохранены\"}",
+    "scope": ""
+  },
+  {
+    "name": "permissions",
+    "method": "POST",
+    "params": [
+      {
+        "name": "friend_id",
+        "type": "integer",
+        "descr": "ID друга *r",
+        "value": "15"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Не передан пользователь"
+      },
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Друг не найден"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/permissions",
+    "title": "Разрешения",
+    "descr": "Возвращает, что вы открыли другу: `bookmarks` — закладки, `history` — история просмотров, `stats` — статистика, `activity` — ваши события в ленте друзей, `recommendations` — друг может присылать вам советы. У новой дружбы по умолчанию открыты только `activity` и `recommendations`",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"permissions\":{\"bookmarks\":0,\"recommendations\":1,\"history\":0,\"activity\":1,\"stats\":0}}",
+    "scope": ""
+  },
+  {
+    "name": "recommend",
+    "method": "POST",
+    "params": [
+      {
+        "name": "card_id",
+        "type": "string",
+        "descr": "Карточка: `movie_603`, `tv_1399` *r",
+        "value": "movie_603"
+      },
+      {
+        "name": "friend_ids",
+        "type": "string",
+        "descr": "ID друзей через запятую (или массив `friend_ids[]`) *r",
+        "value": "18"
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "descr": "Комментарий, до `300` символов",
+        "value": "Обязательно"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Не та карточка, не выбраны друзья или больше 20 друзей"
+      },
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Никому не отправлено — причины в `skipped`"
+      },
+      {
+        "name": "429",
+        "type": "",
+        "descr": "Не больше 30 советов в сутки"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/recommend",
+    "title": "Посоветовать",
+    "descr": "Посоветовать друзьям фильм или сериал (только из каталога — `movie_{id}` / `tv_{id}`). Совет получают только друзья, которые разрешили вам советы (`accepts_recommendations` в `friends/list`); остальные — в `skipped` с причиной: `disabled` — не принимает советы, `repeat` — уже получал эту карточку от вас за 30 дней, `not_friend` — не в друзьях. Если не отправлено никому — ошибка `403` с теми же `skipped`. Получатель видит совет в уведомлениях (`friend_recommend`) и на странице «Вам советуют». Не больше 20 друзей за раз и 30 советов в сутки",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"message\":\"Совет отправлен\",\"sent\":[{\"user_id\":18,\"name\":\"alex\"}],\"skipped\":[{\"user_id\":19,\"name\":\"user19\",\"reason\":\"disabled\"}]}",
+    "scope": ""
+  },
+  {
+    "name": "recommendations-status",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID совета из `friends/recommendations` *r",
+        "value": "5"
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "descr": "`seen`, `added` или `dismissed` *r",
+        "value": "added"
+      },
+      {
+        "name": "all",
+        "type": "integer",
+        "descr": "`1` — все новые (только для `seen`)"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Неверный статус"
+      },
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Совет не найден"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/recommendations/status",
+    "title": "Статус совета",
+    "descr": "`seen` — просмотрен, `added` — добавить карточку в «Позже» текущего профиля (заголовок `profile`) и отметить, `dismissed` — скрыть. С `all=1` и `seen` — отметить просмотренными все новые советы",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"status\":\"added\",\"bookmark\":{\"id\":83,\"type\":\"wath\",\"card_id\":1396,\"card_type\":\"tv\",\"card_title\":\"Во все тяжкие\"}}",
+    "scope": ""
+  },
+  {
+    "name": "request",
+    "method": "POST",
+    "params": [
+      {
+        "name": "user_id",
+        "type": "integer",
+        "descr": "ID пользователя из поиска *r",
+        "value": "15"
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "descr": "Email пользователя — вместо `user_id`, для старых клиентов"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Не указан пользователь или нельзя добавить себя"
+      },
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Достигнут лимит друзей"
+      },
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Пользователь не найден"
+      },
+      {
+        "name": "429",
+        "type": "",
+        "descr": "Запрос отклонён, повторите позднее, или слишком много запросов за сутки"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/request",
+    "title": "Отправить запрос",
+    "descr": "Отправить запрос в друзья — пользователь получит уведомление. Если он уже отправил вам запрос, запрос принимается автоматически. После отклонения повторный запрос можно отправить через сутки. Не больше 50 запросов в сутки; у обоих не должен быть исчерпан лимит друзей. Заблокированный пользователь отвечает как несуществующий",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"message\":\"Запрос на добавление отправлен.\",\"friend\":{\"id\":15,\"user_id\":15,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"l_1\",\"status\":\"pending\"}}",
+    "scope": ""
+  },
+  {
+    "name": "search",
+    "method": "POST",
+    "params": [
+      {
+        "name": "query",
+        "type": "string",
+        "descr": "Ник, начало ника или email *r",
+        "value": "alex"
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "descr": "Устаревший параметр, работает как `query`"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Укажите ник или email"
+      },
+      {
+        "name": "429",
+        "type": "",
+        "descr": "Слишком много поисков, повторите через час"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/search",
+    "title": "Найти пользователя",
+    "descr": "Найти пользователя, чтобы добавить в друзья: по точному нику, по началу ника от 3 символов, по `user{id}` (у кого нет ника) или по точному email. До 10 результатов, email в ответе нет. Себя, заблокированных и удаляемые аккаунты не находит. `status`: `friend` — уже друг, `outgoing` — вы отправили запрос, `incoming` — он отправил вам запрос, `none` — нет связи. Не больше 30 поисков в час",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"results\":[{\"id\":15,\"user_id\":15,\"name\":\"alex\",\"nickname\":\"alex\",\"icon\":\"l_1\",\"status\":\"none\"}]}",
+    "scope": ""
+  },
+  {
+    "name": "settings",
+    "method": "POST",
+    "params": [
+      {
+        "name": "profile",
+        "type": "integer",
+        "descr": "ID своего профиля или `0` — основной *r",
+        "value": "0"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Этот профиль нельзя показать друзьям"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/settings",
+    "title": "Профиль для друзей",
+    "descr": "Какой профиль видят друзья (закладки, история, статистика — по разрешениям каждого друга). `0` — основной профиль. Детский профиль выбрать нельзя; если выбранный профиль удалят или сделают детским, друзья видят основной. Текущий профиль — в `settings.profile` ответа `friends/list`",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"message\":\"Сохранено\",\"profile\":{\"id\":31,\"name\":\"Основной\"}}",
+    "scope": ""
+  },
+  {
+    "name": "unblock",
+    "method": "POST",
+    "params": [
+      {
+        "name": "user_id",
+        "type": "integer",
+        "descr": "ID пользователя *r",
+        "value": "15"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Не передан пользователь"
+      }
+    ],
+    "category": "friends",
+    "codes": {},
+    "url": "friends/unblock",
+    "title": "Разблокировать",
+    "descr": "Снимает блокировку. Дружба не восстанавливается — нужно снова отправить запрос",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"message\":\"Пользователь разблокирован\"}",
+    "scope": ""
+  },
+  {
+    "name": "card",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "card_id",
+        "type": "string",
+        "descr": "Ключ карточки `movie_603` или `tv_1399` *r",
+        "value": "tv_1399"
+      }
+    ],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "history",
+    "codes": {},
+    "url": "history/card",
+    "title": "Просмотры карточки",
+    "descr": "Все просмотры одной карточки, новые первыми — сколько раз и когда смотрели",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"history\":[{\"id\":19,\"season\":2,\"episode\":1,\"watched_at\":1792762158824,\"source\":\"manual\"},{\"id\":5,\"season\":1,\"episode\":3,\"watched_at\":1792762140686,\"source\":\"finish\"}],\"total\":2}",
+    "scope": "history:read"
+  },
+  {
+    "name": "list",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Номер страницы, с 1",
+        "value": "1"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "`movie` или `tv`",
+        "value": "tv"
+      },
+      {
+        "name": "card_id",
+        "type": "string",
+        "descr": "Только просмотры карточки, например `tv_1399`"
+      },
+      {
+        "name": "from",
+        "type": "integer",
+        "descr": "С даты, мс"
+      },
+      {
+        "name": "to",
+        "type": "integer",
+        "descr": "По дату, мс"
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "descr": "`day` — просмотры одной карточки за день одной записью: `watched_at` — последний за день, `episodes` — все серии за день (`[{season, episode}]`), `views` — число просмотров; страницы по группам. `card` — одна запись на карточку, по последнему просмотру: `watched_at` / `first_at` — последний и первый просмотр, `views` — число просмотров, `days` — в сколько дней смотрели, `episodes` — все просмотренные серии без повторов, `last` — последняя просмотренная серия `{season, episode, watched_at}`; страницы по карточкам"
+      },
+      {
+        "name": "tz",
+        "type": "integer",
+        "descr": "Для `group=day` и `group=card`: часовой пояс клиента, `Date.getTimezoneOffset()` в минутах (МСК: `-180`)"
+      }
+    ],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "history",
+    "codes": {},
+    "url": "history/list",
+    "title": "Список просмотров",
+    "descr": "История просмотров: каждый просмотр — отдельная запись с датой, новые первыми, по 50 на страницу. Название и обложка у всех просмотров карточки — как у её последней записи. Повторные просмотры и серии — отдельными записями. Записи появляются при запуске в Lampa (`bookmarks/add` с типом `history`), при досмотре по тайм-коду (`timeline/update`, процент от 90 и привязка `card`) и при ручном добавлении. Без CUB Premium доступны последние 1000 просмотров (`limit` в ответе, 0 — без ограничения). Поле `source`: `start` — запуск в Lampa, `finish` — досмотр, `manual` — вручную, `import` — перенесено из старой истории",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"history\":[{\"id\":19,\"card_id\":\"tv_1399\",\"card_type\":\"tv\",\"season\":2,\"episode\":1,\"watched_at\":1792762158824,\"source\":\"manual\",\"card\":{\"id\":1399,\"name\":\"Игра престолов\",\"original_name\":\"Game of Thrones\",\"poster_path\":\"/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg\",\"first_air_date\":\"2011-04-17\",\"source\":\"tmdb\"}}],\"total\":16,\"page\":1,\"total_pages\":1,\"limit\":0}",
+    "scope": "history:read"
+  },
+  {
+    "name": "stats",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "history",
+    "codes": {},
+    "url": "history/stats",
+    "title": "Статистика истории",
+    "descr": "Сколько просмотров в истории профиля и сколько ещё поместится (limit — лимит записей, без CUB Premium меньше), разные фильмы и сериалы, разные серии и повторные просмотры той же серии или фильма (duplicates)",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"stats\":{\"total\":3412,\"limit\":100000,\"movies\":1402,\"tv\":645,\"episodes\":789,\"duplicates\":56}}",
+    "scope": "history:read"
+  },
+  {
+    "name": "trash",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "history",
+    "codes": {},
+    "url": "history/trash",
+    "title": "Корзина истории",
+    "descr": "Что лежит в корзине после очистки истории профиля (на сайте или в Lampa): сколько просмотров (history) и закладок «История» Lampa (bookmarks), когда очищено (cleared_at) и до какого времени можно восстановить всё (expires), мс. Пустая корзина — нули. Недоступно OAuth-приложениям",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"trash\":{\"history\":16,\"bookmarks\":12,\"cleared_at\":1764400000000,\"expires\":1766992000000,\"days\":30}}",
+    "scope": ""
+  },
+  {
+    "name": "add",
+    "method": "POST",
+    "params": [
+      {
+        "name": "card_id",
+        "type": "string",
+        "descr": "Ключ карточки `movie_603` или `tv_1399` *r",
+        "value": "tv_1399"
+      },
+      {
+        "name": "watched_at",
+        "type": "string",
+        "descr": "Когда смотрели: время в мс, `now` — сейчас или `release` — дата выхода фильма/серии *r",
+        "value": "release"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "descr": "Номер сезона (сериал)",
+        "value": "1"
+      },
+      {
+        "name": "episode",
+        "type": "integer",
+        "descr": "Номер серии (сериал), без него — весь сезон"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      },
+      {
+        "name": "301",
+        "type": "",
+        "descr": "Неверная дата просмотра"
+      },
+      {
+        "name": "302",
+        "type": "",
+        "descr": "Сезон не найден / В сезоне нет вышедших серий"
+      },
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Не удалось загрузить данные"
+      }
+    ],
+    "category": "history",
+    "codes": {},
+    "url": "history/add",
+    "title": "Добавить просмотр",
+    "descr": "Добавить просмотр вручную (только карточки TMDB/CUB). Для сериала — серия (`season` + `episode`) или весь сезон (только `season`: все вышедшие серии, до 200). Тот же просмотр, отправленный повторно в течение минуты, не дублируется (`added: 0`). С CUB Premium тайм-коды фильма или серий отмечаются на 98%, если тайм-кода нет или он меньше и возвращаются в `timelines`; OAuth-приложению — только с правом `timeline:write`",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"added\":1,\"ids\":[1038],\"timelines\":[{\"hash\":\"1951839055\",\"data\":{\"hash\":\"1951839055\",\"percent\":98,\"duration\":3180,\"profile\":4,\"card\":\"tv_1399\",\"time\":3116,\"season\":2,\"episode\":3}}]}",
+    "scope": "history:write"
+  },
+  {
+    "name": "clear",
+    "method": "POST",
+    "params": [],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "history",
+    "codes": {},
+    "url": "history/clear",
+    "title": "Очистить историю",
+    "descr": "Убрать все просмотры текущего профиля в корзину: восстановить их можно через history/restore в течение days дней. Недоступно OAuth-приложениям",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"removed\":16,\"days\":30}",
+    "scope": ""
+  },
+  {
+    "name": "edit",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID записи *r",
+        "value": "6"
+      },
+      {
+        "name": "watched_at",
+        "type": "integer",
+        "descr": "Новая дата в мс, не в будущем *r",
+        "value": "1500000000000"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      },
+      {
+        "name": "301",
+        "type": "",
+        "descr": "Неверная дата просмотра"
+      },
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Запись не найдена"
+      }
+    ],
+    "category": "history",
+    "codes": {},
+    "url": "history/edit",
+    "title": "Изменить дату",
+    "descr": "Изменить дату просмотра",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": "history:write"
+  },
+  {
+    "name": "remove",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID записи"
+      },
+      {
+        "name": "list",
+        "type": "array",
+        "descr": "Или список id записей [7,8]",
+        "value": "[7,8]"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "history",
+    "codes": {},
+    "url": "history/remove",
+    "title": "Удалить просмотры",
+    "descr": "Удалить записи из истории просмотров. Закладки и тайм-коды не меняются",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"removed\":2}",
+    "scope": "history:write"
+  },
+  {
+    "name": "restore",
+    "method": "POST",
+    "params": [],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "history",
+    "codes": {},
+    "url": "history/restore",
+    "title": "Восстановить историю",
+    "descr": "Вернуть из корзины просмотры (restored) и закладки «История» Lampa (bookmarks). Просмотры, которые уже есть в истории, и карточки, снова добавленные в закладки, не дублируются; без CUB Premium действует обычный лимит. Lampa получает закладки через bookmarks/changelog. Недоступно OAuth-приложениям",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"restored\":16,\"bookmarks\":12}",
+    "scope": ""
+  },
+  {
+    "name": "unmark",
+    "method": "POST",
+    "params": [
+      {
+        "name": "card_id",
+        "type": "string",
+        "descr": "Ключ карточки `movie_603` или `tv_1399` *r",
+        "value": "movie_603"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "history",
+    "codes": {},
+    "url": "history/unmark",
+    "title": "Убрать карточку из истории",
+    "descr": "Удалить все просмотры фильма или сериала в текущем профиле. С CUB Premium тайм-коды фильма или серий из этих просмотров (и тайм-коды с привязкой `card` к этой карточке) сбрасываются на 0% и возвращаются в `timelines`; OAuth-приложению — только с правом `timeline:write`",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"removed\":2,\"timelines\":[{\"hash\":\"2055809392\",\"data\":{\"hash\":\"2055809392\",\"percent\":0,\"duration\":8160,\"profile\":4,\"card\":\"movie_603\",\"time\":0}}]}",
+    "scope": "history:write"
   },
   {
     "name": "all",
@@ -572,12 +2999,388 @@
     "params": [],
     "query": [],
     "errors": [],
+    "category": "iptv",
+    "codes": {},
+    "url": "iptv/all",
+    "title": "Все плейлисты",
+    "descr": "Возвращает все IPTV плейлисты пользователя без фильтрации по профилю и статусу",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"iptv\":[{\"id\":3,\"cid\":12,\"url\":\"https://example.com/playlist.m3u\",\"status\":1,\"name\":\"Мой плейлист\",\"profile\":0,\"profiles\":\"[]\"}]}",
+    "scope": ""
+  },
+  {
+    "name": "list",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "iptv",
+    "codes": {},
+    "url": "iptv/list",
+    "title": "Плейлисты профиля",
+    "descr": "Возвращает включённые IPTV плейлисты, доступные для текущего профиля (заголовок `profile`)",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"list\":[{\"id\":3,\"cid\":12,\"url\":\"https://example.com/playlist.m3u\",\"status\":1,\"name\":\"Мой плейлист\",\"profile\":0,\"profiles\":\"[]\"}]}",
+    "scope": ""
+  },
+  {
+    "name": "playlist",
+    "method": "GET",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID плейлиста *r",
+        "value": "3"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка разбора плейлиста"
+      },
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных или плейлист недоступен"
+      }
+    ],
+    "category": "iptv",
+    "codes": {},
+    "url": "iptv/playlist/{id}",
+    "title": "Загрузить плейлист",
+    "descr": "Скачивает плейлист пользователя (до `5 МБ`), разбирает его и сопоставляет каналы с телепрограммой. `channels[].id` — ID канала для запроса программы, `similar` — канал найден по похожему названию. `menu` — группы каналов с количеством",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"name\":\"Мой плейлист\",\"playlist\":{\"menu\":[{\"name\":\"\",\"count\":2},{\"name\":\"Новости\",\"count\":2}],\"channels\":[{\"id\":1024,\"name\":\"Канал HD\",\"logo\":\"https://example.com/logo.png\",\"group\":\"Новости\",\"url\":\"https://example.com/stream.m3u8\",\"catchup\":{},\"timeshift\":\"\",\"tvg\":{}}]}}",
+    "scope": ""
+  },
+  {
+    "name": "program",
+    "method": "GET",
+    "params": [
+      {
+        "name": "channel_id",
+        "type": "integer",
+        "descr": "ID канала из `iptv/playlist` *r",
+        "value": "1024"
+      },
+      {
+        "name": "time",
+        "type": "integer",
+        "descr": "Timestamp (мс), от которого искать передачи *r",
+        "value": "1738742866163"
+      }
+    ],
+    "query": [
+      {
+        "name": "full",
+        "type": "integer",
+        "descr": "`1` — вернуть всю программу канала"
+      }
+    ],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Программа не найдена"
+      }
+    ],
+    "category": "iptv",
+    "codes": {},
+    "url": "iptv/program/{channel_id}/{time}",
+    "title": "Телепрограмма",
+    "descr": "Возвращает ближайшие `6` передач канала, которые не закончились к моменту `time`. Время `start` и `stop` в мс",
+    "responce": "{\"secuses\":true,\"program\":[{\"start\":1738742400000,\"stop\":1738746000000,\"title\":\"Новости\",\"desc\":\"Описание передачи\",\"icon\":\"\"}]}",
+    "scope": ""
+  },
+  {
+    "name": "time",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "iptv",
+    "codes": {},
+    "url": "iptv/time",
+    "title": "Время сервера",
+    "descr": "Возвращает текущее время сервера в мс",
+    "responce": "{\"secuses\":true,\"time\":1738742866163}",
+    "scope": ""
+  },
+  {
+    "name": "create",
+    "method": "POST",
+    "params": [
+      {
+        "name": "url",
+        "type": "string",
+        "descr": "Ссылка на плейлист `m3u`, до `255` символов *r",
+        "value": "https://example.com/playlist.m3u"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "descr": "Название плейлиста",
+        "value": "Мой"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Укажите адрес листа"
+      },
+      {
+        "name": "345",
+        "type": "",
+        "descr": "Слишком длинный адрес листа"
+      }
+    ],
+    "category": "iptv",
+    "codes": {},
+    "url": "iptv/create",
+    "title": "Добавить",
+    "descr": "Добавить IPTV плейлист по ссылке. Плейлист создаётся включённым",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"iptv\":{\"id\":3,\"cid\":12,\"url\":\"https://example.com/playlist.m3u\",\"status\":1,\"name\":\"Мой плейлист\"}}",
+    "scope": ""
+  },
+  {
+    "name": "lampa",
+    "method": "POST",
+    "params": [
+      {
+        "name": "file",
+        "type": "file",
+        "descr": "Файл плейлиста `m3u` *r"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка разбора плейлиста"
+      },
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Файл пустой"
+      },
+      {
+        "name": "600",
+        "type": "",
+        "descr": "Файл не загружен"
+      }
+    ],
+    "category": "iptv",
+    "codes": {},
+    "url": "iptv/lampa",
+    "title": "Разобрать файл",
+    "descr": "Разобрать плейлист из загруженного файла (`multipart/form-data`). Ответ такой же, как у `iptv/playlist`",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"name\":\"\",\"playlist\":{\"menu\":[{\"name\":\"\",\"count\":1}],\"channels\":[{\"id\":1024,\"name\":\"Канал HD\",\"logo\":null,\"group\":\"Новости\",\"url\":\"https://example.com/stream.m3u8\"}]}}",
+    "scope": ""
+  },
+  {
+    "name": "name",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID плейлиста *r",
+        "value": "3"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "descr": "Новое название *r",
+        "value": "Мой"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "iptv",
+    "codes": {},
+    "url": "iptv/name",
+    "title": "Переименовать",
+    "descr": "Изменить название плейлиста",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "profile",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID плейлиста *r",
+        "value": "3"
+      },
+      {
+        "name": "profile",
+        "type": "integer",
+        "descr": "ID профиля *r",
+        "value": "12"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "iptv",
+    "codes": {},
+    "url": "iptv/profile",
+    "title": "Привязать к профилю",
+    "descr": "Привязать плейлист к одному профилю пользователя",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "remove",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID плейлиста *r",
+        "value": "3"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "iptv",
+    "codes": {},
+    "url": "iptv/remove",
+    "title": "Удалить",
+    "descr": "Удалить плейлист пользователя",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "status",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID плейлиста *r",
+        "value": "3"
+      },
+      {
+        "name": "status",
+        "type": "integer",
+        "descr": "`1` включён, `0` выключен *r",
+        "value": "1"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "iptv",
+    "codes": {},
+    "url": "iptv/status",
+    "title": "Включить / выключить",
+    "descr": "Изменить статус плейлиста",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "update",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID плейлиста *r",
+        "value": "3"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "descr": "Название плейлиста *r",
+        "value": "Мой"
+      },
+      {
+        "name": "url",
+        "type": "string",
+        "descr": "Ссылка на плейлист *r",
+        "value": "https://example.com/playlist.m3u"
+      },
+      {
+        "name": "profile",
+        "type": "string",
+        "descr": "Список ID профилей, в которых плейлист доступен, например `[12,13]`. Пустой список — во всех профилях",
+        "value": "[]"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "iptv",
+    "codes": {},
+    "url": "iptv/update",
+    "title": "Изменить",
+    "descr": "Изменить название, ссылку и профили плейлиста",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "all",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "with",
+        "type": "string",
+        "descr": "Какие новые типы клиент умеет показывать, через запятую: `friend_recommend`"
+      }
+    ],
+    "errors": [],
     "category": "notice",
     "codes": {},
     "url": "notice/all",
     "title": "Получить",
-    "descr": "Возвращает список уведомлений",
-    "token": 1
+    "descr": "Возвращает последние `20` уведомлений профиля (заголовок `profile`, иначе основной профиль). Поле `data` — JSON-строка, тип уведомления в `data.type`: `new_episode` и `new_quality` — новая серия или качество, в `data.card` карточка; `discuss_reply` — ответ на комментарий пользователя: `data.card` (может содержать только `id`), `data.method` `movie` | `tv`, `data.discuss_id` id ответа, `data.parent_id` id комментария, на который ответили, `data.parent_comment` текст этого комментария, `data.comment` текст ответа, `data.from` ник ответившего, `data.icon` иконка его профиля (`/img/profiles/{icon}.png`). Тексты обрезаны до `200` символов. `friend_recommend` — друг советует карточку (приходит только с `with=friend_recommend`, иначе пропускается — старые клиенты показали бы его как новое качество): `data.card`, `data.method` `movie` | `tv`, `data.recommend_id` id совета (`friends/recommendations`), `data.comment` комментарий (до `300` символов, показывать как текст), `data.from` имя друга, `data.from_id`, `data.icon` иконка его профиля",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"notice\":[{\"id\":501,\"cid\":12,\"card_id\":969681,\"date\":\"2026-10-05\",\"method\":\"discuss-reply\",\"data\":\"{\\\"type\\\":\\\"discuss_reply\\\",\\\"discuss_id\\\":102,\\\"parent_id\\\":101,\\\"method\\\":\\\"movie\\\",\\\"card\\\":{\\\"id\\\":969681,\\\"title\\\":\\\"Человек-паук: Новый день\\\",\\\"original_title\\\":\\\"Spider-Man: Brand New Day\\\",\\\"poster_path\\\":\\\"/poster.jpg\\\",\\\"release_date\\\":\\\"2026-07-29\\\"},\\\"parent_comment\\\":\\\"Я думаю фильм так себе, мне не зашло ваше это.\\\",\\\"comment\\\":\\\"Ты ничего не понимаешь в искусстве, это шедевр всех времен!\\\",\\\"from\\\":\\\"yumata\\\",\\\"icon\\\":\\\"l_1\\\"}\",\"time\":1759651200000,\"viewed\":0,\"profile\":7}]}",
+    "scope": "subscriptions"
   },
   {
     "name": "clear",
@@ -590,7 +3393,8 @@
     "url": "notice/clear",
     "title": "Очисить",
     "descr": "Пометить все уведомления как прочитанны.",
-    "token": 1
+    "token": 1,
+    "scope": ""
   },
   {
     "name": "all",
@@ -603,7 +3407,8 @@
     "url": "notifications/all",
     "title": "Получить",
     "descr": "Возвращает список карточек с переводами на который вы <a href=\"{site}/notifications\" class=\"link\" target=\"_blank\">подписались</a>",
-    "token": 1
+    "token": 1,
+    "scope": ""
   },
   {
     "name": "add",
@@ -648,7 +3453,8 @@
     "url": "notifications/add",
     "title": "Добавить",
     "descr": "Добавить карточку для получения уведомлений о выходе перевода.",
-    "token": 1
+    "token": 1,
+    "scope": ""
   },
   {
     "name": "remove",
@@ -668,7 +3474,8 @@
     "url": "notifications/remove",
     "title": "Удалить",
     "descr": "Удалить уведомление",
-    "token": 1
+    "token": 1,
+    "scope": ""
   },
   {
     "name": "status",
@@ -694,7 +3501,627 @@
     "url": "notifications/status",
     "title": "Статус",
     "descr": "Установить статус на получения уведомления",
-    "token": 1
+    "token": 1,
+    "scope": ""
+  },
+  {
+    "name": "authorize",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "response_type",
+        "type": "string",
+        "descr": "Всегда `code` *r"
+      },
+      {
+        "name": "client_id",
+        "type": "string",
+        "descr": "ID приложения со страницы приложений *r"
+      },
+      {
+        "name": "redirect_uri",
+        "type": "string",
+        "descr": "Адрес возврата — точно как в настройках приложения *r"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "descr": "Права через пробел, например `profile bookmarks:read`. Пусто — все права приложения"
+      },
+      {
+        "name": "state",
+        "type": "string",
+        "descr": "Случайная строка от приложения, вернётся без изменений — сверьте её, чтобы защититься от CSRF"
+      },
+      {
+        "name": "code_challenge",
+        "type": "string",
+        "descr": "`base64url(sha256(code_verifier))`, 43 символа. Обязателен для приложений без секрета (мобильные, ТВ, плагины)"
+      },
+      {
+        "name": "code_challenge_method",
+        "type": "string",
+        "descr": "Только `S256`"
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "descr": "`consent` — показать экран согласия, даже если права уже выданы"
+      }
+    ],
+    "errors": [
+      {
+        "name": "invalid_scope",
+        "type": "",
+        "descr": "Запрошены права, которых нет в настройках приложения (вернётся в redirect_uri)"
+      },
+      {
+        "name": "invalid_request",
+        "type": "",
+        "descr": "Нет code_challenge или метод не S256 (вернётся в redirect_uri)"
+      },
+      {
+        "name": "access_denied",
+        "type": "",
+        "descr": "Пользователь нажал «Отклонить»"
+      }
+    ],
+    "category": "oauth",
+    "codes": {},
+    "url": "oauth/authorize",
+    "title": "Вход через CUB (страница)",
+    "descr": "Страница согласия, а не метод API: откройте в браузере пользователя `{site}/oauth/authorize?...` с параметрами ниже. Пользователь входит в CUB, видит название приложения и права и нажимает «Разрешить» — браузер вернётся на `redirect_uri?code=...&state=...`, при отказе — `redirect_uri?error=access_denied&state=...`. Код живёт 10 минут и обменивается один раз через <a href=\"#oauth-token\" class=\"link\">oauth/token</a>. Если пользователь уже разрешил эти права, страница сразу вернёт код. Страницу нельзя встроить во `iframe`. Приложение регистрируется на странице <a href=\"{site}/oauth-apps\" target=\"_blank\" class=\"link\">{site}/oauth-apps</a>.",
+    "scope": ""
+  },
+  {
+    "name": "device-code",
+    "method": "POST",
+    "params": [
+      {
+        "name": "client_id",
+        "type": "string",
+        "descr": "ID приложения *r",
+        "value": "client_id"
+      },
+      {
+        "name": "client_secret",
+        "type": "string",
+        "descr": "Секрет — только для приложений типа «Веб-сайт»"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "descr": "Права через пробел. Пусто — все права приложения",
+        "value": "profile"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "invalid_client",
+        "type": "",
+        "descr": "Приложение не найдено или заблокировано (HTTP 401)"
+      },
+      {
+        "name": "invalid_scope",
+        "type": "",
+        "descr": "Запрошены права, которых нет в настройках приложения"
+      },
+      {
+        "name": "too_many_requests",
+        "type": "",
+        "descr": "Больше 30 запросов в минуту (HTTP 429)"
+      }
+    ],
+    "category": "oauth",
+    "codes": {},
+    "url": "oauth/device/code",
+    "title": "Код для входа на устройстве",
+    "descr": "Device Flow (RFC 8628) — для телевизоров, приставок, Kodi и плагинов без браузера. Покажите пользователю `user_code` и адрес `verification_uri` (или QR-код с `verification_uri_complete`). Пока пользователь подтверждает вход на сайте, раз в `interval` секунд вызывайте <a href=\"#oauth-token\" class=\"link\">oauth/token</a> с `grant_type=urn:ietf:params:oauth:grant-type:device_code`. Код живёт 10 минут. Ответ и ошибки — в формате OAuth 2.0.",
+    "responce": "{\"device_code\":\"cub_dc_...\",\"user_code\":\"WDJB-MJHT\",\"verification_uri\":\"https://cub.best/activate\",\"verification_uri_complete\":\"https://cub.best/activate?code=WDJB-MJHT\",\"expires_in\":600,\"interval\":5}",
+    "scope": ""
+  },
+  {
+    "name": "revoke",
+    "method": "POST",
+    "params": [
+      {
+        "name": "token",
+        "type": "string",
+        "descr": "Access- или refresh-токен *r",
+        "value": "cub_at_..."
+      },
+      {
+        "name": "client_id",
+        "type": "string",
+        "descr": "ID приложения *r",
+        "value": "client_id"
+      },
+      {
+        "name": "client_secret",
+        "type": "string",
+        "descr": "Секрет — только для приложений типа «Веб-сайт»"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "invalid_client",
+        "type": "",
+        "descr": "Приложение не найдено или неверный client_secret (HTTP 401)"
+      },
+      {
+        "name": "invalid_request",
+        "type": "",
+        "descr": "Не передан token"
+      }
+    ],
+    "category": "oauth",
+    "codes": {},
+    "url": "oauth/revoke",
+    "title": "Отозвать токен",
+    "descr": "Выход из приложения (RFC 7009): отзывает `access_token` или `refresh_token` — вместе с ним перестаёт работать вся пара. Отвечает HTTP 200 и для неизвестного токена. Пользователь может отключить приложение и сам — на странице <a href=\"{site}/account-apps\" target=\"_blank\" class=\"link\">{site}/account-apps</a>.",
+    "responce": "{}",
+    "scope": ""
+  },
+  {
+    "name": "token",
+    "method": "POST",
+    "params": [
+      {
+        "name": "grant_type",
+        "type": "string",
+        "descr": "`authorization_code`, `refresh_token` или `urn:ietf:params:oauth:grant-type:device_code` *r",
+        "value": "refresh_token"
+      },
+      {
+        "name": "client_id",
+        "type": "string",
+        "descr": "ID приложения *r",
+        "value": "client_id"
+      },
+      {
+        "name": "client_secret",
+        "type": "string",
+        "descr": "Секрет — только для приложений типа «Веб-сайт»"
+      },
+      {
+        "name": "code",
+        "type": "string",
+        "descr": "Код из redirect_uri (для authorization_code)"
+      },
+      {
+        "name": "redirect_uri",
+        "type": "string",
+        "descr": "Тот же адрес, что был в запросе oauth/authorize (для authorization_code)"
+      },
+      {
+        "name": "code_verifier",
+        "type": "string",
+        "descr": "Исходная строка PKCE, 43–128 символов (для authorization_code)"
+      },
+      {
+        "name": "refresh_token",
+        "type": "string",
+        "descr": "Refresh-токен (для refresh_token)",
+        "value": "cub_rt_..."
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "descr": "Сузить права при обновлении (для refresh_token), необязательно"
+      },
+      {
+        "name": "device_code",
+        "type": "string",
+        "descr": "Код устройства из oauth/device/code (для device_code)"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "invalid_client",
+        "type": "",
+        "descr": "Приложение не найдено, заблокировано или неверный client_secret (HTTP 401)"
+      },
+      {
+        "name": "invalid_grant",
+        "type": "",
+        "descr": "Код или refresh-токен не найден, истёк, уже использован, неверный code_verifier или redirect_uri"
+      },
+      {
+        "name": "invalid_scope",
+        "type": "",
+        "descr": "При обновлении запрошены права шире исходных"
+      },
+      {
+        "name": "unsupported_grant_type",
+        "type": "",
+        "descr": "Неизвестный grant_type"
+      },
+      {
+        "name": "authorization_pending",
+        "type": "",
+        "descr": "Device Flow: пользователь ещё не подтвердил вход — повторите через interval секунд"
+      },
+      {
+        "name": "slow_down",
+        "type": "",
+        "descr": "Device Flow: опрос слишком частый — увеличьте интервал на 5 секунд"
+      },
+      {
+        "name": "access_denied",
+        "type": "",
+        "descr": "Device Flow: пользователь отклонил запрос"
+      },
+      {
+        "name": "expired_token",
+        "type": "",
+        "descr": "Device Flow: код устройства истёк — запросите новый"
+      },
+      {
+        "name": "too_many_requests",
+        "type": "",
+        "descr": "Больше 30 запросов в минуту (HTTP 429)"
+      }
+    ],
+    "category": "oauth",
+    "codes": {},
+    "url": "oauth/token",
+    "title": "Получить токен",
+    "descr": "Выдаёт `access_token` (24 часа) и `refresh_token` (90 дней). Ответ и ошибки — в формате OAuth 2.0 (RFC 6749): при ошибке HTTP 400/401 и `{\"error\": \"...\", \"error_description\": \"...\"}`. Параметры — `application/x-www-form-urlencoded` или JSON. Клиент с секретом передаёт `client_secret` в теле или через HTTP Basic (`client_id:client_secret`). Полученный токен передавайте в заголовке `Authorization: Bearer cub_at_...` (или `token`). При обновлении старый refresh-токен перестаёт работать; повторное использование старого refresh-токена или кода отзывает все токены приложения у этого пользователя. Не больше 30 запросов в минуту на client_id и IP.",
+    "responce": "{\"access_token\":\"cub_at_...\",\"token_type\":\"Bearer\",\"expires_in\":86400,\"refresh_token\":\"cub_rt_...\",\"scope\":\"profile bookmarks:read\",\"created_at\":1792744198}",
+    "scope": ""
+  },
+  {
+    "name": "list",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "person",
+    "codes": {},
+    "url": "person/list",
+    "title": "Подписки на персоны",
+    "descr": "Возвращает список персон, на которые подписан пользователь",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"results\":[{\"id\":3,\"cid\":12,\"person_id\":287,\"person\":{\"id\":287,\"name\":\"Brad Pitt\",\"profile_path\":\"/cckcYc2v0yh1tc9QjRelptcOBko.jpg\"}}]}",
+    "scope": "subscriptions"
+  },
+  {
+    "name": "subscribe",
+    "method": "POST",
+    "params": [
+      {
+        "name": "person",
+        "type": "string",
+        "descr": "JSON персоны из TMDB, обязательно поле `id` *r",
+        "value": "{\"id\":287,\"name\":\"Brad"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "344",
+        "type": "",
+        "descr": "Ошибка в данных"
+      },
+      {
+        "name": "555",
+        "type": "",
+        "descr": "Нет премиум доступа"
+      }
+    ],
+    "category": "person",
+    "codes": {},
+    "url": "person/subscribe",
+    "title": "Подписаться на персону",
+    "descr": "Подписаться на уведомления о новых работах актёра или режиссёра. Требует CUB Premium. `added` = `true`, если подписка уже была",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"added\":false}",
+    "scope": "subscriptions"
+  },
+  {
+    "name": "unsubscribe",
+    "method": "POST",
+    "params": [
+      {
+        "name": "person",
+        "type": "string",
+        "descr": "JSON персоны, обязательно поле `id` *r",
+        "value": "{\"id\":287}"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "344",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "person",
+    "codes": {},
+    "url": "person/unsubscribe",
+    "title": "Отписаться от персоны",
+    "descr": "Отписаться от уведомлений о персоне",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": "subscriptions"
+  },
+  {
+    "name": "all",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "plugins",
+    "codes": {},
+    "url": "plugins/all",
+    "title": "Плагины профиля",
+    "descr": "Возвращает плагины пользователя, доступные для текущего профиля (заголовок `profile`)",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"plugins\":[{\"id\":5,\"cid\":12,\"url\":\"https://example.com/plugin.js\",\"status\":1,\"name\":\"Мой плагин\",\"profile\":0,\"profiles\":\"[]\"}]}",
+    "scope": ""
+  },
+  {
+    "name": "blacklist",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "plugins",
+    "codes": {},
+    "url": "plugins/blacklist",
+    "title": "Чёрный список",
+    "descr": "Возвращает массив заблокированных плагинов. Ссылки указаны без `http://` / `https://`",
+    "responce": "[{\"id\":1,\"url\":\"example.com/bad.js\",\"blocked\":1,\"scaned\":0,\"added\":1738742866163}]",
+    "scope": ""
+  },
+  {
+    "name": "installs",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "plugins",
+    "codes": {},
+    "url": "plugins/installs",
+    "title": "Популярные",
+    "descr": "Возвращает 15 самых устанавливаемых плагинов, `count` — количество установок",
+    "responce": "{\"secuses\":true,\"plugins\":[{\"url\":\"https://example.com/plugin.js\",\"name\":\"Плагин\",\"count\":1520}]}",
+    "scope": ""
+  },
+  {
+    "name": "list",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "plugins",
+    "codes": {},
+    "url": "plugins/list",
+    "title": "Все плагины",
+    "descr": "Возвращает все плагины пользователя без фильтрации по профилю",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"plugins\":[{\"id\":5,\"cid\":12,\"url\":\"https://example.com/plugin.js\",\"status\":1,\"name\":\"Мой плагин\",\"profile\":0,\"profiles\":\"[]\"}]}",
+    "scope": ""
+  },
+  {
+    "name": "create",
+    "method": "POST",
+    "params": [
+      {
+        "name": "url",
+        "type": "string",
+        "descr": "Ссылка на плагин, до `200` символов *r",
+        "value": "https://example.com/plugin.js"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "descr": "Название плагина",
+        "value": "Мой"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Укажите адрес плагина"
+      },
+      {
+        "name": "301",
+        "type": "",
+        "descr": "Слишком длинный адрес плагина"
+      }
+    ],
+    "category": "plugins",
+    "codes": {},
+    "url": "plugins/create",
+    "title": "Добавить",
+    "descr": "Добавить плагин по ссылке. Плагин создаётся включённым",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"plugin\":{\"id\":5,\"cid\":12,\"url\":\"https://example.com/plugin.js\",\"status\":1,\"name\":\"Мой плагин\"}}",
+    "scope": ""
+  },
+  {
+    "name": "name",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID плагина *r",
+        "value": "5"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "descr": "Новое название *r",
+        "value": "Мой"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "plugins",
+    "codes": {},
+    "url": "plugins/name",
+    "title": "Переименовать",
+    "descr": "Изменить название плагина",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "profile",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID плагина *r",
+        "value": "5"
+      },
+      {
+        "name": "profile",
+        "type": "integer",
+        "descr": "ID профиля *r",
+        "value": "12"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "plugins",
+    "codes": {},
+    "url": "plugins/profile",
+    "title": "Привязать к профилю",
+    "descr": "Привязать плагин к одному профилю пользователя",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "remove",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID плагина *r",
+        "value": "5"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "plugins",
+    "codes": {},
+    "url": "plugins/remove",
+    "title": "Удалить",
+    "descr": "Удалить плагин пользователя",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "status",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID плагина *r",
+        "value": "5"
+      },
+      {
+        "name": "status",
+        "type": "integer",
+        "descr": "`1` включён, `0` выключен *r",
+        "value": "1"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "plugins",
+    "codes": {},
+    "url": "plugins/status",
+    "title": "Включить / выключить",
+    "descr": "Изменить статус плагина",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "update",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID плагина *r",
+        "value": "5"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "descr": "Название плагина *r",
+        "value": "Мой"
+      },
+      {
+        "name": "url",
+        "type": "string",
+        "descr": "Ссылка на плагин *r",
+        "value": "https://example.com/plugin.js"
+      },
+      {
+        "name": "profile",
+        "type": "string",
+        "descr": "Список ID профилей, в которых плагин доступен, например `[12,13]`. Пустой список — во всех профилях",
+        "value": "[]"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "plugins",
+    "codes": {},
+    "url": "plugins/update",
+    "title": "Изменить",
+    "descr": "Изменить название, ссылку и профили плагина",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
   },
   {
     "name": "all",
@@ -707,7 +4134,64 @@
     "url": "profiles/all",
     "title": "Все профили",
     "descr": "Возвращает список профилей пользователя",
-    "token": 1
+    "token": 1,
+    "scope": "profile"
+  },
+  {
+    "name": "active",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID профиля *r",
+        "value": "0"
+      }
+    ],
+    "query": [],
+    "errors": [],
+    "category": "profiles",
+    "codes": {},
+    "url": "profiles/active",
+    "title": "Сделать активным",
+    "descr": "Сохранить профиль, который будет выбран по умолчанию",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "age",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID профиля *r",
+        "value": "0"
+      },
+      {
+        "name": "age",
+        "type": "integer",
+        "descr": "Возраст, `0` без ограничений *r",
+        "value": "12"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "profiles",
+    "codes": {},
+    "url": "profiles/age",
+    "title": "Возраст",
+    "descr": "Установить возрастное ограничение для профиля",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"profile\":{\"id\":12,\"age\":12}}",
+    "scope": ""
   },
   {
     "name": "change",
@@ -731,7 +4215,7 @@
       {
         "name": "300",
         "type": "",
-        "descr": "Ошибка в данных"
+        "descr": "Ошибка в данных или название является email-адресом"
       }
     ],
     "category": "profiles",
@@ -739,7 +4223,42 @@
     "url": "profiles/change",
     "title": "Изменить",
     "descr": "Изменить название в профиле",
-    "token": 1
+    "token": 1,
+    "scope": ""
+  },
+  {
+    "name": "child",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID профиля *r",
+        "value": "0"
+      },
+      {
+        "name": "child",
+        "type": "integer",
+        "descr": "`1` детский профиль, `0` обычный *r",
+        "value": "1"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "profiles",
+    "codes": {},
+    "url": "profiles/child",
+    "title": "Детский профиль",
+    "descr": "Включить или выключить режим детского профиля",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"profile\":{\"id\":12,\"child\":1}}",
+    "scope": ""
   },
   {
     "name": "create",
@@ -757,7 +4276,7 @@
       {
         "name": "300",
         "type": "",
-        "descr": "Ошибка в данных"
+        "descr": "Ошибка в данных или название является email-адресом"
       },
       {
         "name": "200",
@@ -770,7 +4289,76 @@
     "url": "profiles/create",
     "title": "Создать",
     "descr": "Создать новый профиль для пользователя",
-    "token": 1
+    "token": 1,
+    "scope": ""
+  },
+  {
+    "name": "icon",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID профиля *r",
+        "value": "0"
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "descr": "Название или ссылка на иконку профиля *r",
+        "value": "l_1"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "profiles",
+    "codes": {},
+    "url": "profiles/icon",
+    "title": "Иконка",
+    "descr": "Изменить иконку профиля",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"profile\":{\"id\":12,\"icon\":\"l_1\"}}",
+    "scope": ""
+  },
+  {
+    "name": "pincode",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID профиля *r",
+        "value": "0"
+      },
+      {
+        "name": "pincode",
+        "type": "string",
+        "descr": "PIN-код из `4` цифр",
+        "value": "1234"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных или PIN-код не из 4 цифр"
+      }
+    ],
+    "category": "profiles",
+    "codes": {},
+    "url": "profiles/pincode",
+    "title": "PIN-код",
+    "descr": "Установить PIN-код на профиль. Пустое значение снимает PIN-код",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"profile\":{\"id\":12,\"pincode\":\"1234\"}}",
+    "scope": ""
   },
   {
     "name": "remove",
@@ -796,7 +4384,47 @@
     "url": "profiles/remove",
     "title": "Удалить",
     "descr": "Удалить профиль и все закладки с профиля",
-    "token": 1
+    "token": 1,
+    "scope": ""
+  },
+  {
+    "name": "get",
+    "method": "GET",
+    "params": [
+      {
+        "name": "quality",
+        "type": "string",
+        "descr": "Качество `ts` `camrip` `webdl` `dvdrip` `hdtv` `hdrip` `bd` `4k` или `update` — все последние обновления *r",
+        "value": "webdl"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Номер страницы *r",
+        "value": "1"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      },
+      {
+        "name": "400",
+        "type": "",
+        "descr": "У вас нет премиум доступа"
+      }
+    ],
+    "category": "quality",
+    "codes": {},
+    "url": "quality/{quality}/{page}",
+    "title": "Вышли в качестве",
+    "descr": "Возвращает карточки, которые недавно вышли в указанном качестве, по `20` на страницу. Требует CUB Premium",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"page\":1,\"total_pages\":10,\"results\":[{\"id\":550,\"title\":\"Бойцовский клуб\",\"original_title\":\"Fight Club\",\"poster_path\":\"/poster.jpg\",\"quality\":\"webdl\"}]}",
+    "scope": ""
   },
   {
     "name": "add",
@@ -833,7 +4461,8 @@
     "url": "reactions/add/{id}/{type}",
     "title": "Отметить",
     "descr": "Отметить карточку реакцией",
-    "responce": "{\"secuses\":true}"
+    "responce": "{\"secuses\":true}",
+    "scope": ""
   },
   {
     "name": "get",
@@ -853,7 +4482,976 @@
     "url": "reactions/get/{id}",
     "title": "Получить",
     "descr": "Получить реакции карточки",
-    "responce": "{\"secuses\":true,\"result\":[{\"card_id\":\"movie_539972\",\"type\":\"fire\",\"counter\":1963},{\"card_id\":\"movie_539972\",\"type\":\"think\",\"counter\":1075},{\"card_id\":\"movie_539972\",\"type\":\"nice\",\"counter\":1423},{\"card_id\":\"movie_539972\",\"type\":\"shit\",\"counter\":1322},{\"card_id\":\"movie_539972\",\"type\":\"bore\",\"counter\":704}]}"
+    "responce": "{\"secuses\":true,\"result\":[{\"card_id\":\"movie_539972\",\"type\":\"fire\",\"counter\":1963},{\"card_id\":\"movie_539972\",\"type\":\"think\",\"counter\":1075},{\"card_id\":\"movie_539972\",\"type\":\"nice\",\"counter\":1423},{\"card_id\":\"movie_539972\",\"type\":\"shit\",\"counter\":1322},{\"card_id\":\"movie_539972\",\"type\":\"bore\",\"counter\":704}]}",
+    "scope": ""
+  },
+  {
+    "name": "all",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "relises",
+    "codes": {},
+    "url": "relises/all",
+    "title": "Релизы",
+    "descr": "Возвращает до `200` последних цифровых релизов фильмов и сериалов. Список кешируется на 3 часа",
+    "responce": "{\"secuses\":true,\"relises\":[{\"id\":550,\"title\":\"Бойцовский клуб\",\"original_title\":\"Fight Club\",\"poster_path\":\"/poster.jpg\",\"release_quality\":\"WEB-DL\",\"vote_average\":8.4}]}",
+    "scope": ""
+  },
+  {
+    "name": "accept",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "code",
+        "type": "integer",
+        "descr": "Код доступа, полученный через registration *r",
+        "value": "48271"
+      }
+    ],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Укажите код доступа"
+      }
+    ],
+    "category": "remote_configuration",
+    "codes": {},
+    "url": "remote-configuration/accept",
+    "title": "Получить конфигурацию",
+    "descr": "Вызывает приложение, которое показало код: возвращает все пакеты, отправленные через <a href=\"#remote_configuration-deliver\" class=\"link\">deliver</a>, в порядке отправки и удаляет их, поэтому каждый пакет приходит один раз. Нет новых пакетов (или код не существует) — пустой `delivery`. Lampa опрашивает метод раз в 10 секунд, пока действует код (5 минут). Невостребованные пакеты хранятся 2 дня.",
+    "responce": "{\"success\":true,\"delivery\":[{\"data\":[{\"type\":\"storage\",\"name\":\"interface_size\",\"value\":\"small\"},{\"type\":\"reload\"}],\"time\":1728220800000}]}",
+    "scope": ""
+  },
+  {
+    "name": "registration",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "remote_configuration",
+    "codes": {},
+    "url": "remote-configuration/registration",
+    "title": "Регистрация",
+    "descr": "Удалённая настройка приложения (в Lampa — «Настройки → Удалённая конфигурация → Открыть доступ»). Приложение, которое нужно настроить, получает 5-значный код и показывает его пользователю. Другое приложение отправляет по этому коду пакет через <a href=\"#remote_configuration-deliver\" class=\"link\">deliver</a>, а настраиваемое приложение забирает его через <a href=\"#remote_configuration-accept\" class=\"link\">accept</a>. Код принимает пакеты 5 минут. Авторизация не нужна.",
+    "responce": "{\"secuses\":true,\"code\":\"48271\"}",
+    "scope": ""
+  },
+  {
+    "name": "deliver",
+    "method": "POST",
+    "params": [
+      {
+        "name": "code",
+        "type": "integer",
+        "descr": "Код доступа, полученный через registration *r",
+        "value": "48271"
+      },
+      {
+        "name": "package",
+        "type": "string",
+        "descr": "JSON-строка с массивом действий (от 1 до 50) *r `[{\"type\":\"extension\",\"url\":\"https://example.com/plugin.js\",\"name\":\"Plugin\"},{\"type\":\"storage\",\"name\":\"interface_size\",\"value\":\"small\"},{\"type\":\"reload\"}]`",
+        "value": "[{\"type\":\"extension\",\"url\":\"https://example.com/plugin.js\",\"name\":\"Plugin\"},{\"type\":\"storage\",\"name\":\"interface_size\",\"value\":\"small\"},{\"type\":\"reload\"}]"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Укажите код доступа"
+      },
+      {
+        "name": "301",
+        "type": "",
+        "descr": "Код доступа не найден"
+      },
+      {
+        "name": "302",
+        "type": "",
+        "descr": "Срок действия кода истек"
+      },
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Неверный формат данных (package не массив) / Слишком много данных для отправки, максимум 50 / Нет данных для отправки (package пустой, не передан или не JSON-строка)"
+      }
+    ],
+    "category": "remote_configuration",
+    "codes": {},
+    "url": "remote-configuration/deliver",
+    "title": "Отправить конфигурацию",
+    "descr": "Отправляет пакет по коду из <a href=\"#remote_configuration-registration\" class=\"link\">registration</a>. Код принимает пакеты 5 минут с момента получения, по одному коду можно отправить несколько пакетов. Пакет — JSON-строка с массивом до 50 действий. Lampa выполняет действия по полю `type`: `extension` — установить плагин (`url` обязателен, необязательные `name`, `author` — по умолчанию `@lampa`, `status` — 1 включён, 0 выключен; плагин с уже установленным `url` пропускается), `storage` — записать настройку в хранилище (`name` — ключ, `value` — значение), `reload` — перезагрузить приложение через секунду. Элементы с другим `type` Lampa пропускает. Сервер содержимое элементов не проверяет.",
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "pause",
+    "method": "POST",
+    "params": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "`movie` или `episode` *r",
+        "value": "movie"
+      },
+      {
+        "name": "tmdb",
+        "type": "integer",
+        "descr": "TMDB id фильма (для серии — не используется)",
+        "value": "603"
+      },
+      {
+        "name": "imdb",
+        "type": "string",
+        "descr": "IMDb id фильма или серии, `tt0133093`"
+      },
+      {
+        "name": "tvdb",
+        "type": "integer",
+        "descr": "TVDB id серии"
+      },
+      {
+        "name": "show_tmdb",
+        "type": "integer",
+        "descr": "TMDB id сериала"
+      },
+      {
+        "name": "show_tvdb",
+        "type": "integer",
+        "descr": "TVDB id сериала"
+      },
+      {
+        "name": "show_imdb",
+        "type": "string",
+        "descr": "IMDb id сериала"
+      },
+      {
+        "name": "show_title",
+        "type": "string",
+        "descr": "Название сериала — если ids нет"
+      },
+      {
+        "name": "show_year",
+        "type": "integer",
+        "descr": "Год начала сериала"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "descr": "Название фильма — если ids нет"
+      },
+      {
+        "name": "year",
+        "type": "integer",
+        "descr": "Год фильма"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "descr": "Номер сезона (серия)"
+      },
+      {
+        "name": "episode",
+        "type": "integer",
+        "descr": "Номер серии (серия)"
+      },
+      {
+        "name": "progress",
+        "type": "number",
+        "descr": "Прогресс, проценты 0–100",
+        "value": "40"
+      },
+      {
+        "name": "duration",
+        "type": "integer",
+        "descr": "Длительность, секунды",
+        "value": "8160"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Фильм или серия не найдены в TMDB"
+      },
+      {
+        "name": "301",
+        "type": "",
+        "descr": "Укажите type: movie или episode"
+      }
+    ],
+    "category": "scrobble",
+    "codes": {},
+    "url": "scrobble/pause",
+    "title": "Пауза",
+    "descr": "Плеер поставил просмотр на паузу. В историю ничего не пишется; с CUB Premium тайм-код ставится на `progress`, чтобы Lampa и сайт продолжили с этого места. Поля и опознание — как у `scrobble/start`. Профиль — заголовок `profile`, без него — основной",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"action\":\"progress\",\"card_id\":\"movie_603\",\"season\":null,\"episode\":null,\"progress\":40,\"history_id\":0,\"timeline\":{\"hash\":\"2055809392\",\"time\":3264,\"duration\":8160,\"percent\":40,\"profile\":21,\"card\":\"movie_603\"}}",
+    "scope": "scrobble"
+  },
+  {
+    "name": "start",
+    "method": "POST",
+    "params": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "`movie` или `episode` *r",
+        "value": "movie"
+      },
+      {
+        "name": "tmdb",
+        "type": "integer",
+        "descr": "TMDB id фильма (для серии — не используется)",
+        "value": "603"
+      },
+      {
+        "name": "imdb",
+        "type": "string",
+        "descr": "IMDb id фильма или серии, `tt0133093`"
+      },
+      {
+        "name": "tvdb",
+        "type": "integer",
+        "descr": "TVDB id серии"
+      },
+      {
+        "name": "show_tmdb",
+        "type": "integer",
+        "descr": "TMDB id сериала"
+      },
+      {
+        "name": "show_tvdb",
+        "type": "integer",
+        "descr": "TVDB id сериала"
+      },
+      {
+        "name": "show_imdb",
+        "type": "string",
+        "descr": "IMDb id сериала"
+      },
+      {
+        "name": "show_title",
+        "type": "string",
+        "descr": "Название сериала — если ids нет"
+      },
+      {
+        "name": "show_year",
+        "type": "integer",
+        "descr": "Год начала сериала"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "descr": "Название фильма — если ids нет"
+      },
+      {
+        "name": "year",
+        "type": "integer",
+        "descr": "Год фильма"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "descr": "Номер сезона (серия)"
+      },
+      {
+        "name": "episode",
+        "type": "integer",
+        "descr": "Номер серии (серия)"
+      },
+      {
+        "name": "progress",
+        "type": "number",
+        "descr": "Прогресс, проценты 0–100",
+        "value": "40"
+      },
+      {
+        "name": "duration",
+        "type": "integer",
+        "descr": "Длительность, секунды",
+        "value": "8160"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Фильм или серия не найдены в TMDB"
+      },
+      {
+        "name": "301",
+        "type": "",
+        "descr": "Укажите type: movie или episode"
+      }
+    ],
+    "category": "scrobble",
+    "codes": {},
+    "url": "scrobble/start",
+    "title": "Начать просмотр",
+    "descr": "Автоотметки, как scrobble в Trakt: плеер сообщает, что начал или продолжил (после паузы) воспроизведение. Отправляйте и раз в несколько минут во время просмотра. В историю ничего не пишется; с CUB Premium тайм-код ставится на `progress`, чтобы Lampa и сайт продолжили с этого места. Фильм или серия опознаются по ids: фильм — `tmdb`, иначе `imdb`, иначе название + год; серия — `show_tmdb`, иначе `tvdb` / `imdb` сериала или серии, иначе название сериала + год. Поля можно передать и объектами, как в Trakt: `{\"ids\": {\"tmdb\": 603}}`, `{\"show\": {\"ids\": {\"tmdb\": 1399}, \"title\": \"...\", \"year\": 2011}}`. Профиль — заголовок `profile`, без него — основной",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"action\":\"progress\",\"card_id\":\"movie_603\",\"season\":null,\"episode\":null,\"progress\":40,\"history_id\":0,\"timeline\":{\"hash\":\"2055809392\",\"time\":3264,\"duration\":8160,\"percent\":40,\"profile\":21,\"card\":\"movie_603\"}}",
+    "scope": "scrobble"
+  },
+  {
+    "name": "stop",
+    "method": "POST",
+    "params": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "`movie` или `episode` *r",
+        "value": "episode"
+      },
+      {
+        "name": "tmdb",
+        "type": "integer",
+        "descr": "TMDB id фильма (для серии — не используется)"
+      },
+      {
+        "name": "imdb",
+        "type": "string",
+        "descr": "IMDb id фильма или серии, `tt0133093`"
+      },
+      {
+        "name": "tvdb",
+        "type": "integer",
+        "descr": "TVDB id серии"
+      },
+      {
+        "name": "show_tmdb",
+        "type": "integer",
+        "descr": "TMDB id сериала",
+        "value": "1399"
+      },
+      {
+        "name": "show_tvdb",
+        "type": "integer",
+        "descr": "TVDB id сериала"
+      },
+      {
+        "name": "show_imdb",
+        "type": "string",
+        "descr": "IMDb id сериала"
+      },
+      {
+        "name": "show_title",
+        "type": "string",
+        "descr": "Название сериала — если ids нет"
+      },
+      {
+        "name": "show_year",
+        "type": "integer",
+        "descr": "Год начала сериала"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "descr": "Название фильма — если ids нет"
+      },
+      {
+        "name": "year",
+        "type": "integer",
+        "descr": "Год фильма"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "descr": "Номер сезона (серия)",
+        "value": "1"
+      },
+      {
+        "name": "episode",
+        "type": "integer",
+        "descr": "Номер серии (серия)",
+        "value": "1"
+      },
+      {
+        "name": "progress",
+        "type": "number",
+        "descr": "Прогресс, проценты 0–100",
+        "value": "92"
+      },
+      {
+        "name": "duration",
+        "type": "integer",
+        "descr": "Длительность, секунды",
+        "value": "3600"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Фильм или серия не найдены в TMDB"
+      },
+      {
+        "name": "301",
+        "type": "",
+        "descr": "Укажите type: movie или episode"
+      }
+    ],
+    "category": "scrobble",
+    "codes": {},
+    "url": "scrobble/stop",
+    "title": "Закончить просмотр",
+    "descr": "Плеер остановил или досмотрел воспроизведение. Если `progress` ≥ 90 — просмотр записывается в историю (`action: history`; тот же фильм или серия в течение 6 часов не дублируется — `action: skip`), иначе — только прогресс. С CUB Premium тайм-код ставится на `progress` (при досмотре не уменьшается). Поля и опознание — как у `scrobble/start`. Профиль — заголовок `profile`, без него — основной",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"action\":\"history\",\"card_id\":\"tv_1399\",\"season\":1,\"episode\":1,\"progress\":92,\"history_id\":4355,\"timeline\":{\"hash\":\"1619597712\",\"time\":3312,\"duration\":3600,\"percent\":92,\"profile\":21,\"card\":\"tv_1399\",\"season\":1,\"episode\":1}}",
+    "scope": "scrobble"
+  },
+  {
+    "name": "card",
+    "method": "GET",
+    "params": [
+      {
+        "name": "card_id",
+        "type": "integer",
+        "descr": "ID карточки TMDB *r",
+        "value": "95396"
+      },
+      {
+        "name": "card_type",
+        "type": "string",
+        "descr": "Тип карточки `movie` `tv` *r",
+        "value": "tv"
+      }
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Номер страницы, `-1` — вернуть все",
+        "value": "1"
+      }
+    ],
+    "errors": [],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/card/{card_id}/{card_type}",
+    "title": "Shots карточки",
+    "descr": "Возвращает готовые Shots для карточки по `50` на страницу. Для сериалов видео упорядочены по сезонам, сериям и времени начала",
+    "responce": "{\"secuses\":true,\"results\":[{\"id\":501,\"cid\":12,\"profile\":45,\"status\":\"ready\",\"card_id\":95396,\"card_type\":\"tv\",\"card_title\":\"Разделение\",\"card_poster\":\"/poster.jpg\",\"card_year\":\"2022\",\"season\":1,\"episode\":3,\"start_point\":120,\"end_point\":180,\"voice_name\":\"Оригинал\",\"file\":\"https://example.com/501.mp4\",\"screen\":\"https://example.com/501.jpg\",\"liked\":12,\"viewed\":340,\"saved\":5,\"created_at\":1738742866163,\"email\":\"user\",\"icon\":\"l_1\",\"tags\":[{\"slug\":\"humor\",\"title\":\"Юмор\"}]}],\"page\":1,\"total\":1,\"total_pages\":1}",
+    "scope": ""
+  },
+  {
+    "name": "channel",
+    "method": "GET",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID пользователя *r",
+        "value": "12"
+      }
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Номер страницы",
+        "value": "1"
+      }
+    ],
+    "errors": [],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/channel/{id}",
+    "title": "Канал автора",
+    "descr": "Возвращает готовые Shots пользователя с пагинацией",
+    "responce": "{\"secuses\":true,\"results\":[{\"id\":501,\"cid\":12,\"profile\":45,\"status\":\"ready\",\"card_id\":95396,\"card_type\":\"tv\",\"card_title\":\"Разделение\",\"card_poster\":\"/poster.jpg\",\"card_year\":\"2022\",\"season\":1,\"episode\":3,\"start_point\":120,\"end_point\":180,\"voice_name\":\"Оригинал\",\"file\":\"https://example.com/501.mp4\",\"screen\":\"https://example.com/501.jpg\",\"liked\":12,\"viewed\":340,\"saved\":5,\"created_at\":1738742866163,\"email\":\"user\",\"icon\":\"l_1\",\"tags\":[{\"slug\":\"humor\",\"title\":\"Юмор\"}]}],\"page\":1,\"total\":1,\"total_pages\":1}",
+    "scope": ""
+  },
+  {
+    "name": "lenta",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "sort",
+        "type": "string",
+        "descr": "Сортировка `new` `old` `liked` `viewed` `saved` `popular` `from_id`",
+        "value": "new"
+      },
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID видео, от которого продолжить ленту (для `from_id`)"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Номер страницы",
+        "value": "1"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "descr": "Количество на страницу, от `20` до `100`, по умолчанию `50`"
+      },
+      {
+        "name": "tags",
+        "type": "string",
+        "descr": "Слаги тегов через запятую, до `10`"
+      },
+      {
+        "name": "tags_mode",
+        "type": "string",
+        "descr": "`any` — любой из тегов (по умолчанию), `all` — все теги"
+      },
+      {
+        "name": "with_viewed",
+        "type": "integer",
+        "descr": "`1` — не исключать уже просмотренные видео"
+      },
+      {
+        "name": "uid",
+        "type": "string",
+        "descr": "Идентификатор устройства без авторизации, до `10` символов `A-Z a-z 0-9`"
+      }
+    ],
+    "errors": [],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/lenta",
+    "title": "Лента",
+    "descr": "Возвращает ленту готовых Shots. Уже просмотренные видео исключаются: для авторизованного пользователя — по профилю, без токена — по параметру `uid`. Чтобы получить их тоже, передайте `with_viewed=1`. Поле `last` — ID последнего видео для сортировки `from_id`",
+    "responce": "{\"secuses\":true,\"results\":[{\"id\":501,\"cid\":12,\"profile\":45,\"status\":\"ready\",\"card_id\":95396,\"card_type\":\"tv\",\"card_title\":\"Разделение\",\"card_poster\":\"/poster.jpg\",\"card_year\":\"2022\",\"season\":1,\"episode\":3,\"start_point\":120,\"end_point\":180,\"voice_name\":\"Оригинал\",\"file\":\"https://example.com/501.mp4\",\"screen\":\"https://example.com/501.jpg\",\"liked\":12,\"viewed\":340,\"saved\":5,\"created_at\":1738742866163,\"email\":\"user\",\"icon\":\"l_1\",\"tags\":[{\"slug\":\"humor\",\"title\":\"Юмор\"}]}],\"page\":1,\"last\":501}",
+    "scope": ""
+  },
+  {
+    "name": "list-created",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Номер страницы",
+        "value": "1"
+      }
+    ],
+    "errors": [],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/list/created",
+    "title": "Мои Shots",
+    "descr": "Возвращает Shots, созданные текущим профилем, по `20` на страницу, в любом статусе",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"total\":1,\"total_pages\":1,\"results\":[{\"id\":501,\"cid\":12,\"profile\":45,\"status\":\"ready\",\"card_id\":95396,\"card_type\":\"tv\",\"card_title\":\"Разделение\",\"card_poster\":\"/poster.jpg\",\"card_year\":\"2022\",\"season\":1,\"episode\":3,\"start_point\":120,\"end_point\":180,\"voice_name\":\"Оригинал\",\"file\":\"https://example.com/501.mp4\",\"screen\":\"https://example.com/501.jpg\",\"liked\":12,\"viewed\":340,\"saved\":5,\"created_at\":1738742866163,\"email\":\"user\",\"icon\":\"l_1\",\"tags\":[{\"slug\":\"humor\",\"title\":\"Юмор\"}]}],\"page\":1}",
+    "scope": ""
+  },
+  {
+    "name": "list-favorite",
+    "method": "GET",
+    "params": [],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Номер страницы",
+        "value": "1"
+      }
+    ],
+    "errors": [],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/list/favorite",
+    "title": "Избранные Shots",
+    "descr": "Возвращает избранные Shots текущего профиля по `20` на страницу",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"total\":1,\"total_pages\":1,\"results\":[{\"id\":501,\"cid\":12,\"profile\":45,\"status\":\"ready\",\"card_id\":95396,\"card_type\":\"tv\",\"card_title\":\"Разделение\",\"card_poster\":\"/poster.jpg\",\"card_year\":\"2022\",\"season\":1,\"episode\":3,\"start_point\":120,\"end_point\":180,\"voice_name\":\"Оригинал\",\"file\":\"https://example.com/501.mp4\",\"screen\":\"https://example.com/501.jpg\",\"liked\":12,\"viewed\":340,\"saved\":5,\"created_at\":1738742866163,\"email\":\"user\",\"icon\":\"l_1\",\"tags\":[{\"slug\":\"humor\",\"title\":\"Юмор\"}]}],\"page\":1}",
+    "scope": ""
+  },
+  {
+    "name": "list-map",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/list/map",
+    "title": "ID избранного",
+    "descr": "Возвращает массив ID Shots, добавленных в избранное текущим профилем. Удобно для быстрой проверки, в избранном ли видео",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"results\":[501,498,320]}",
+    "scope": ""
+  },
+  {
+    "name": "list-tags",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/list/tags",
+    "title": "Теги",
+    "descr": "Возвращает все доступные теги Shots",
+    "responce": "{\"secuses\":true,\"results\":[{\"id\":1,\"slug\":\"humor\",\"title\":\"Юмор\"}]}",
+    "scope": ""
+  },
+  {
+    "name": "upload-status",
+    "method": "GET",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID видео *r",
+        "value": "501"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Видео не найдено"
+      }
+    ],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/upload-status/{id}",
+    "title": "Статус обработки",
+    "descr": "Возвращает статус обработки видео: `processing` `ready` `blocked` и др. Ссылки `file` и `screen` заполняются после обработки",
+    "responce": "{\"secuses\":true,\"id\":501,\"status\":\"ready\",\"file\":\"https://example.com/501.mp4\",\"screen\":\"https://example.com/501.jpg\"}",
+    "scope": ""
+  },
+  {
+    "name": "video",
+    "method": "GET",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID видео *r",
+        "value": "501"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Видео не найдено"
+      }
+    ],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/video/{id}",
+    "title": "Видео",
+    "descr": "Возвращает полную информацию о Shots",
+    "responce": "{\"secuses\":true,\"video\":{\"id\":501,\"cid\":12,\"profile\":45,\"status\":\"ready\",\"card_id\":95396,\"card_type\":\"tv\",\"card_title\":\"Разделение\",\"card_poster\":\"/poster.jpg\",\"card_year\":\"2022\",\"season\":1,\"episode\":3,\"start_point\":120,\"end_point\":180,\"voice_name\":\"Оригинал\",\"file\":\"https://example.com/501.mp4\",\"screen\":\"https://example.com/501.jpg\",\"liked\":12,\"viewed\":340,\"saved\":5,\"created_at\":1738742866163,\"email\":\"user\",\"icon\":\"l_1\",\"tags\":[{\"slug\":\"humor\",\"title\":\"Юмор\"}]}}",
+    "scope": ""
+  },
+  {
+    "name": "delete",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID видео *r",
+        "value": "501"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Видео не найдено"
+      }
+    ],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/delete",
+    "title": "Удалить",
+    "descr": "Удалить свой Shots",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "favorite",
+    "method": "POST",
+    "params": [
+      {
+        "name": "sid",
+        "type": "integer",
+        "descr": "ID видео *r",
+        "value": "501"
+      },
+      {
+        "name": "action",
+        "type": "string",
+        "descr": "`add` или `remove` *r",
+        "value": "add"
+      },
+      {
+        "name": "card_title",
+        "type": "string",
+        "descr": "Название карточки"
+      },
+      {
+        "name": "card_poster",
+        "type": "string",
+        "descr": "Постер карточки"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Видео не найдено"
+      },
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/favorite",
+    "title": "Избранное",
+    "descr": "Добавить видео в избранное текущего профиля или удалить из него",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"id\":77}",
+    "scope": ""
+  },
+  {
+    "name": "liked",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID видео *r",
+        "value": "501"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "`like` или `unlike` *r",
+        "value": "like"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/liked",
+    "title": "Лайк",
+    "descr": "Поставить или убрать лайк. Без токена нужен параметр `uid` в query",
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "report",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID видео *r",
+        "value": "501"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "404",
+        "type": "",
+        "descr": "Видео не найдено"
+      }
+    ],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/report",
+    "title": "Пожаловаться",
+    "descr": "Пожаловаться на видео. После `10` жалоб видео блокируется",
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "viewed",
+    "method": "POST",
+    "params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "descr": "ID видео *r",
+        "value": "501"
+      },
+      {
+        "name": "skip",
+        "type": "integer",
+        "descr": "`1` — видео пролистнули: в ленту оно больше не попадёт, счётчик просмотров не увеличивается"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "500",
+        "type": "",
+        "descr": "Ошибка в данных"
+      }
+    ],
+    "category": "shots",
+    "codes": {},
+    "url": "shots/viewed",
+    "title": "Просмотр",
+    "descr": "Отметить видео просмотренным, оно больше не попадёт в ленту. Без токена нужен параметр `uid` в query",
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "data",
+    "method": "GET",
+    "params": [
+      {
+        "name": "name",
+        "type": "string",
+        "descr": "Название хранилища, например `online_view` `timetable` *r",
+        "value": "online_view"
+      },
+      {
+        "name": "class_type",
+        "type": "string",
+        "descr": "Формат ответа:\\n`array_string` — массив строк\\n`array_object` — массив объектов вида `{\"id\":{...}}`\\n`array_object_id` — массив объектов с полем `id`\\n`object_object` — объект `{\"id\":{...}}`\\n`object_string` — объект `{\"id\":\"string\"}` *r",
+        "value": "array_string"
+      }
+    ],
+    "query": [
+      {
+        "name": "full",
+        "type": "integer",
+        "descr": "`1` — вернуть до `3000` записей вместо `50`",
+        "value": "0"
+      }
+    ],
+    "errors": [
+      {
+        "name": "200",
+        "type": "",
+        "descr": "Класс не найден или ошибка базы данных"
+      }
+    ],
+    "category": "storage",
+    "codes": {},
+    "url": "storage/data/{name}/{class_type}",
+    "title": "Получить данные",
+    "descr": "Возвращает данные из облачного хранилища профиля. По умолчанию последние `50` записей",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"data\":[\"10039398386\",\"10039398387\"]}",
+    "scope": ""
+  },
+  {
+    "name": "update",
+    "method": "POST",
+    "params": [
+      {
+        "name": "name",
+        "type": "string",
+        "descr": "Название хранилища *r",
+        "value": "online_view"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "descr": "ID записи. Если не указан, запись ищется по `value`"
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "descr": "Значение записи, строка или JSON объект",
+        "value": "10039398386"
+      },
+      {
+        "name": "remove",
+        "type": "boolean",
+        "descr": "`true` — удалить запись"
+      },
+      {
+        "name": "clean",
+        "type": "boolean",
+        "descr": "`true` — очистить всё хранилище `name`"
+      },
+      {
+        "name": "json",
+        "type": "string",
+        "descr": "Все параметры одной JSON строкой, вместо отдельных полей"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Требуется CUB Premium для использования хранилища"
+      }
+    ],
+    "category": "storage",
+    "codes": {},
+    "url": "storage/update",
+    "title": "Записать данные",
+    "descr": "Добавить, обновить или удалить запись в облачном хранилище профиля. Запись выполняется асинхронно. Требует CUB Premium",
+    "token": 1,
+    "responce": "{\"secuses\":true}",
+    "scope": ""
+  },
+  {
+    "name": "now",
+    "method": "GET",
+    "params": [],
+    "query": [],
+    "errors": [],
+    "category": "time",
+    "codes": {},
+    "url": "time/now",
+    "title": "Текущее время",
+    "descr": "Возвращает текущее время сервера в мс. Удобно для синхронизации часов клиента",
+    "responce": "{\"secuses\":true,\"time\":1738742866163}",
+    "scope": ""
+  },
+  {
+    "name": "to",
+    "method": "GET",
+    "params": [
+      {
+        "name": "time",
+        "type": "string",
+        "descr": "Дата в любом формате, который понимает `new Date()`, например `2025-02-05T08:00:00Z` *r",
+        "value": "2025-02-05T08:00:00Z"
+      }
+    ],
+    "query": [],
+    "errors": [],
+    "category": "time",
+    "codes": {},
+    "url": "time/to/{time}",
+    "title": "Конвертировать дату",
+    "descr": "Преобразует дату в timestamp (мс) и ISO формат, дополнительно возвращает текущее время сервера `now`",
+    "responce": "{\"secuses\":true,\"now\":1738742866163,\"time\":1738742400000,\"date\":\"2025-02-05T08:00:00.000Z\"}",
+    "scope": ""
   },
   {
     "name": "all",
@@ -874,7 +5472,8 @@
     "title": "Получить тайм-коды",
     "descr": "Возвращает тайм-коды текущего профиля. По умолчанию последние 50 записей. Требует CUB Premium — без него возвращает пустой объект",
     "token": 1,
-    "responce": "{\"secuses\":true,\"timelines\":{\"hash\":{\"time\":3920,\"duration\":8160,\"percent\":48,\"hash\":\"hash\"},\"hash\":{\"time\":1540,\"duration\":2700,\"percent\":57,\"hash\":\"hash\"}}}"
+    "responce": "{\"secuses\":true,\"timelines\":{\"hash\":{\"time\":3920,\"duration\":8160,\"percent\":48,\"hash\":\"hash\"},\"hash\":{\"time\":1540,\"duration\":2700,\"percent\":57,\"hash\":\"hash\"}}}",
+    "scope": "timeline:read"
   },
   {
     "name": "changelog",
@@ -895,7 +5494,8 @@
     "title": "Изменения тайм-кодов",
     "descr": "Возвращает тайм-коды изменённые после указанного момента времени. Используется для синхронизации между устройствами. Требует CUB Premium — без него возвращает пустой объект",
     "token": 1,
-    "responce": "{\"secuses\":true,\"version\":1743500000000,\"timelines\":{\"hash\":{\"time\":3920,\"duration\":8160,\"percent\":48,\"hash\":\"hash\"}}}"
+    "responce": "{\"secuses\":true,\"version\":1743500000000,\"timelines\":{\"hash\":{\"time\":3920,\"duration\":8160,\"percent\":48,\"hash\":\"hash\"}}}",
+    "scope": "timeline:read"
   },
   {
     "name": "dump",
@@ -909,7 +5509,50 @@
     "title": "Экспорт тайм-кодов",
     "descr": "Возвращает полный список всех тайм-кодов профиля включая поле `version` (timestamp последнего изменения). Используется для резервного копирования. Требует CUB Premium — без него возвращает пустой объект",
     "token": 1,
-    "responce": "{\"secuses\":true,\"version\":1743500000000,\"timelines\":{\"hash\":{\"time\":3920,\"duration\":8160,\"percent\":48,\"hash\":\"hash\"},\"hash\":{\"time\":1540,\"duration\":2700,\"percent\":57,\"hash\":\"hash\"}}}"
+    "responce": "{\"secuses\":true,\"version\":1743500000000,\"timelines\":{\"hash\":{\"time\":3920,\"duration\":8160,\"percent\":48,\"hash\":\"hash\"},\"hash\":{\"time\":1540,\"duration\":2700,\"percent\":57,\"hash\":\"hash\"}}}",
+    "scope": "timeline:read"
+  },
+  {
+    "name": "import",
+    "method": "POST",
+    "params": [
+      {
+        "name": "file",
+        "type": "file",
+        "descr": "JSON-файл с тайм-кодами *r"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      },
+      {
+        "name": "400",
+        "type": "",
+        "descr": "Профиль не найден"
+      },
+      {
+        "name": "403",
+        "type": "",
+        "descr": "Требуется CUB Premium для использования тайм-кодов"
+      },
+      {
+        "name": "600",
+        "type": "",
+        "descr": "Файл не загружен"
+      }
+    ],
+    "category": "timeline",
+    "codes": {},
+    "url": "timeline/import",
+    "title": "Перенести тайм-коды с устройства",
+    "descr": "Загрузить все тайм-коды устройства в профиль одним файлом (кнопка «Синхронизировать тайм-коды» в Lampa). Файл — JSON вида {hash: {time, duration, percent, updated, card, season, episode}}, как file_view в localStorage Lampa. Слияние по хешу: если на сервере записи нет — добавляется, если локальная свежее (updated больше времени серверной) — заменяется, иначе остаётся серверная. Профиль — из заголовка profile. Требует CUB Premium",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"total\":120,\"added\":100,\"updated\":5,\"skipped\":15}",
+    "scope": ""
   },
   {
     "name": "update",
@@ -944,6 +5587,24 @@
         "type": "integer",
         "descr": "ID профиля *r",
         "value": "12"
+      },
+      {
+        "name": "card",
+        "type": "string",
+        "descr": "Ключ карточки, например tv_1399 или movie_550. Нужен, чтобы найти тайм-код, если у карточки сменится оригинальное название",
+        "value": "tv_1399"
+      },
+      {
+        "name": "season",
+        "type": "integer",
+        "descr": "Номер сезона (вместе с card)",
+        "value": "1"
+      },
+      {
+        "name": "episode",
+        "type": "integer",
+        "descr": "Номер серии (вместе с card)",
+        "value": "3"
       }
     ],
     "query": [],
@@ -967,7 +5628,136 @@
     "title": "Сохранить тайм-код",
     "descr": "Сохранить или обновить тайм-код для карточки. Требует CUB Premium",
     "token": 1,
-    "responce": "{\"secuses\":true}"
+    "responce": "{\"secuses\":true}",
+    "scope": "timeline:write"
+  },
+  {
+    "name": "fire",
+    "method": "GET",
+    "params": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип карточек `movie` `tv` *r",
+        "value": "movie"
+      }
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Номер страницы от `1` до `5`",
+        "value": "1"
+      }
+    ],
+    "errors": [],
+    "category": "top",
+    "codes": {},
+    "url": "top/fire/{type}",
+    "title": "Топ огонь",
+    "descr": "Возвращает топ 100 карточек по количеству реакций «огонь», по `20` на страницу (максимум `5` страниц). Значение в поле `cub_hundred_fire`",
+    "responce": "{\"secuses\":true,\"page\":1,\"total_pages\":5,\"results\":[{\"id\":550,\"title\":\"Бойцовский клуб\",\"poster_path\":\"/poster.jpg\",\"cub_hundred_fire\":1963}]}",
+    "scope": ""
+  },
+  {
+    "name": "hundred",
+    "method": "GET",
+    "params": [
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Тип карточек `movie` `tv` *r",
+        "value": "movie"
+      }
+    ],
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Номер страницы от `1` до `5`",
+        "value": "1"
+      }
+    ],
+    "errors": [],
+    "category": "top",
+    "codes": {},
+    "url": "top/hundred/{type}",
+    "title": "Топ 100",
+    "descr": "Возвращает топ 100 карточек по рейтингу реакций CUB, по `20` на страницу (максимум `5` страниц). Рейтинг в поле `cub_hundred_rating`",
+    "responce": "{\"secuses\":true,\"page\":1,\"total_pages\":5,\"results\":[{\"id\":550,\"title\":\"Бойцовский клуб\",\"poster_path\":\"/poster.jpg\",\"cub_hundred_rating\":9.1}]}",
+    "scope": ""
+  },
+  {
+    "name": "get",
+    "method": "GET",
+    "params": [
+      {
+        "name": "source",
+        "type": "string",
+        "descr": "Источник, например `trailers` *r",
+        "value": "trailers"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Подборка `trending` `anticipated` `popular` `added` *r",
+        "value": "trending"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "descr": "Номер страницы *r",
+        "value": "1"
+      }
+    ],
+    "query": [],
+    "errors": [
+      {
+        "name": "300",
+        "type": "",
+        "descr": "Ошибка в данных"
+      },
+      {
+        "name": "400",
+        "type": "",
+        "descr": "У вас нет премиум доступа"
+      }
+    ],
+    "category": "trailers",
+    "codes": {},
+    "url": "trailers/get/{source}/{type}/{page}",
+    "title": "Трейлеры",
+    "descr": "Возвращает трейлеры по `20` на страницу. Требует CUB Premium",
+    "token": 1,
+    "responce": "{\"secuses\":true,\"page\":1,\"total_pages\":5,\"results\":[{\"id\":\"dQw4w9WgXcQ\",\"name\":\"Трейлер\",\"card_id\":550}]}",
+    "scope": ""
+  },
+  {
+    "name": "short",
+    "method": "GET",
+    "params": [
+      {
+        "name": "source",
+        "type": "string",
+        "descr": "Источник, например `trailers` *r",
+        "value": "trailers"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "descr": "Подборка `trending` `anticipated` `popular` `added` *r",
+        "value": "trending"
+      }
+    ],
+    "query": [],
+    "errors": [],
+    "category": "trailers",
+    "codes": {},
+    "url": "trailers/short/{source}/{type}",
+    "title": "Последние трейлеры",
+    "descr": "Возвращает `10` последних трейлеров подборки без авторизации",
+    "responce": "{\"secuses\":true,\"results\":[{\"id\":\"dQw4w9WgXcQ\",\"name\":\"Трейлер\",\"card_id\":550}]}",
+    "scope": ""
   },
   {
     "name": "find",
@@ -986,7 +5776,8 @@
     "codes": {},
     "url": "users/find",
     "title": "Найти пользователя",
-    "descr": "Найти данные пользователя по email"
+    "descr": "Найти данные пользователя по email",
+    "scope": ""
   },
   {
     "name": "get",
@@ -999,7 +5790,8 @@
     "url": "users/get",
     "title": "Получить информацию",
     "descr": "Возвращает данные авторизованного пользователя",
-    "token": 1
+    "token": 1,
+    "scope": "profile"
   },
   {
     "name": "give",
@@ -1057,6 +5849,7 @@
     "url": "users/give",
     "title": "Подарить CUB Premium",
     "descr": "Подарить от себя CUB Premium другому пользователю",
-    "token": 1
+    "token": 1,
+    "scope": ""
   }
 ]

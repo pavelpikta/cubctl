@@ -6,7 +6,6 @@ import json
 
 import pytest
 
-from cubctl.exceptions import CubApiError
 from cubctl.migration import (
     MIGRATION_VERSION,
     import_bookmarks,

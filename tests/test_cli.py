@@ -43,15 +43,15 @@ class TestPublicCommands:
 
 
 class TestAuthRequired:
-    def test_bookmarks_requires_auth(self):
+    def test_bookmarks_without_token_is_rejected_by_api(self):
         proc = _run_cub("bookmarks", "all", "--type", "book")
         assert proc.returncode == 1
-        assert "Authentication required" in proc.stderr
+        assert "Hint: 700" in proc.stderr
 
 
 class TestCliValidation:
     def test_bookmarks_remove_requires_id_or_list(self):
-        proc = _run_cub("bookmarks", "remove", "--token", "x", "--profile", "1")
+        proc = _run_cub("bookmarks", "remove", "--token", "x", "--profile", "1", "--yes")
         assert proc.returncode == 1
         assert "Provide --id or --list" in proc.stderr
 
@@ -80,6 +80,11 @@ class TestCliSmoke:
         assert proc.returncode == 0
         assert "device/add" in proc.stdout
 
+    def test_endpoints_category_and_api_unknown(self):
+        proc = _run_cub("endpoints", "--category", "friends")
+        assert proc.returncode == 0 and "friends/list" in proc.stdout and "device/add" not in proc.stdout
+        assert _run_cub("api", "nope", "x").returncode == 1
+
     def test_config_path(self):
         proc = _run_cub("config", "path")
         assert proc.returncode == 0
@@ -92,7 +97,7 @@ class TestCliSmoke:
         assert "config_file" in data
 
     def test_profiles_pick_unit(self, tmp_path, monkeypatch):
-        from cubctl.cli_helpers import pick_profile_by_name
+        from cubctl.cli.context import pick_profile_by_name
 
         profiles = [
             {"id": 1, "name": "Pavel"},

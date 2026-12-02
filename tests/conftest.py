@@ -8,7 +8,6 @@ import pytest
 
 from cubctl import CubClient
 from cubctl.auth import login_device
-from cubctl.exceptions import CubApiError
 
 
 def _has_auth_env() -> bool:
@@ -30,7 +29,7 @@ def pytest_configure(config):
 
 @pytest.fixture(scope="session")
 def base_url() -> str:
-    return os.environ.get("CUB_BASE_URL", "https://cub.rip/api/")
+    return os.environ.get("CUB_BASE_URL", "https://cub.best/api/")
 
 
 @pytest.fixture(scope="session")

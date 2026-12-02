@@ -1,300 +1,158 @@
 # cubctl
 
-CLI and Python library for the [CUB REST API](https://cub.rip/developer/) (cub.rip).
+CLI and Python library for the [CUB REST API](https://cub.best/developer/) (spec v1.31; default host `cub.best`, alternative mirror `cub.black`).
+Covers all 173 documented endpoints, several named accounts with several profiles each, profile backup and migration.
 
 ## Quick start
 
 ```bash
 pip install cubctl
+cubctl accounts add home          # asks for the 6-digit code from https://cub.best/add
+cubctl profiles all
+cubctl bookmarks counts
 cubctl --help
 ```
 
-Development install from this repo:
+From a checkout: `pip install -e ".[dev]"` (or `PYTHONPATH=src python -m cubctl`).
+
+## Accounts and profiles
+
+| Term | Flag | Env | Stored in `~/.cub/config.json` |
+|------|------|-----|------|
+| **Account** — a CUB login (token) with a default profile | `--account NAME` | `CUB_ACCOUNT` | `accounts.NAME` |
+| **Profile** — a user profile inside an account (Pavel, Kids, …) | `--profile ID\|LABEL` | `CUB_PROFILE` | `accounts.NAME.profile` and `.profiles` (labels) |
+
+Account names are free (`a-z 0-9 - _`, up to 32); `src` and `target` are just the conventional names used by `migrate`.
+
+Credential chain, highest priority first:
+
+1. `--account NAME` (+ optional `--profile`)
+2. `--token TOKEN` (`-` reads it from stdin) or `CUB_TOKEN` — profile must then be numeric
+3. the default account: `CUB_ACCOUNT`, else `default_account` from the config, else `src`, else the only account
 
 ```bash
-pip install -e ".[dev]"
-cubctl --help
-# or: python -m cubctl --help
+cubctl accounts add work 123456 --default   # one account at a time
+cubctl accounts list                        # no tokens printed
+cubctl accounts use home
+cubctl accounts rename work office
+cubctl accounts remove office --yes
+cubctl config profile sync --account home   # fetch profile names -> labels
+cubctl history list --account home --profile Kids
+cubctl history stats --account home --all-profiles   # once per profile -> {profile_id: result}
 ```
 
-The package lives under `src/cubctl/`. From the repo root, `cubctl` is available after `pip install -e .` (or `PYTHONPATH=src python -m cubctl`).
+Full guide, config format and migration from the old two-slot config: [docs/accounts.md](docs/accounts.md).
 
-## Concepts (AWS-style)
+## Commands
 
-| Term | CLI flag | Config | Description |
-|------|----------|--------|-------------|
-| **Account slot** | `--account src\|target` | `account_src` / `account_target` | Saved API token + default profile ID (like AWS named profiles, fixed as `src` and `target` for migrations) |
-| **CUB profile** | `--profile ID` | per-slot `profile` field | User profile within an account (Pavel, DEVOPS, …). Many commands need an explicit profile ID |
-
-Credential chain (highest priority first):
-
-1. `--account src|target` (+ optional `--profile` override)
-2. `--token` (+ optional `--profile`)
-3. `CUB_TOKEN` / `CUB_PROFILE` environment variables
-4. Default slot: `CUB_ACCOUNT` env or `account_src`
-
-Global flags (before or after the subcommand):
+- Hand-written: `accounts`, `config`, `device`, `migrate`, `backup`, `bookmarks`, `card`, `collections`, `notice`, `notifications`, `profiles`, `reactions`, `timeline`, `users`.
+- **Every other endpoint is generated from `api_spec.json`** as `cubctl <category> <action> --flag …` (friends, history, iptv, plugins, shots, ai, …).
+- Reference of all commands and flags: [docs/commands.md](docs/commands.md) (generated). In the terminal:
 
 ```bash
-cubctl --account src --profile 311483 bookmarks all --type book
-cubctl bookmarks all --account src --profile 311483 --type book
+cubctl endpoints --category friends        # also: --public, --scope history, --search iptv
+cubctl describe history add                # params, errors, example response, premium flag
+cubctl history add --card-id tv_1399 --watched-at now --dry-run
+cubctl top fire --type movie --all-pages --format table
+cubctl shots card --card-id 550 --card-type movie --select "results[0]"
+cubctl api time now -p foo=bar             # untyped escape hatch
 ```
 
-## Install
+- `--dry-run` prints the request (token masked) without sending (generated commands). Destructive commands (`remove`, `clear`, `block`, `revoke`, …) ask for confirmation; `--yes` skips it, and is required with `--all-profiles`.
+- `--format json|ndjson|table`, `--select a.b[0].c`, `--retries N`. `file` params take a path (multipart), `array` params take JSON or `1,2,3`.
+- Secrets: `--token -`, and `-` for `--password`/`--pincode`/`--client-secret` values read stdin or prompt, so nothing lands in shell history.
+- API errors print a hint with the meaning of the code from the spec (`555 — Нет премиум доступа`); `429` is retried with `Retry-After`, network errors and 5xx on GET are retried too.
+- Shell completion: `source <(cubctl completion bash)` (zsh: `cubctl completion zsh`).
+- Update the bundled spec: `cubctl spec` (diff against the live docs), `cubctl spec --write`.
+- Not supported: OAuth sign-in flows (the `oauth` endpoints are callable, nothing stores/refreshes OAuth tokens). `--base-url`/`--timeout` go after the subcommand.
 
-```bash
-pip install cubctl
-pip install "cubctl[test]"   # optional: pytest for running tests
+Python:
+
+```python
+from cubctl import CubClient
+
+client = CubClient.from_config(account="home", profile="311483")
+client.bookmarks_all(type="book")                      # typed methods for the classic endpoints
+client.call("friends/list")                            # any endpoint from the spec
+client.call("shots/card/{card_id}/{card_type}", {"card_id": 550, "card_type": "movie"})
 ```
-
-From source:
-
-```bash
-pip install -e ".[dev]"
-cubctl --help
-```
-
-## Authentication (device/add)
-
-CUB uses **device-based login** — the same flow as Lampa:
-
-1. Open [cub.rip/add](https://cub.rip/add) while logged in to your CUB account
-2. Copy the **6-digit code** shown on the page
-3. Exchange it for a token via `POST device/add`
-
-```bash
-cubctl device add 123456 --save   # saves to src account slot in config
-cubctl auth 123456 --save         # alias; prefer accounts setup for src + target
-```
-
-For **src + target** account slots:
-
-```bash
-cubctl accounts setup   # reads accounts.env in repo root
-cubctl accounts show
-```
-
-Credentials live in **`~/.cub/config.json`** — account tokens, default slot, and saved profile names. Manage with `cubctl config`:
-
-```bash
-cubctl config show                              # accounts + profiles (no tokens)
-cubctl config path
-cubctl config set default-account src
-cubctl config profile sync --account src        # fetch profile names from API → config
-cubctl config profile list --account src
-cubctl config profile set --account src --name Pavel --id 311483
-cubctl config profile default --account src --name Pavel
-cubctl bookmarks all --account src --profile Pavel   # name resolved from config
-```
-
-Example `~/.cub/config.json`:
-
-```json
-{
-  "default_account": "src",
-  "account_src": {
-    "token": "...",
-    "profile": "311483",
-    "email": "user@example.com",
-    "profiles": {
-      "Pavel": "311483",
-      "Kids": "311484"
-    }
-  },
-  "account_target": {
-    "token": "...",
-    "profile": "796529",
-    "profiles": { "Main": "796529" }
-  }
-}
-```
-
-The client sends these headers on every authenticated request:
-
-| Header    | Purpose                          |
-|-----------|----------------------------------|
-| `token`   | API access token (required)      |
-| `profile` | Profile ID (required for some)   |
 
 ## Environment variables
 
-| Variable           | Description                              | Default                |
-|--------------------|------------------------------------------|------------------------|
-| `CUB_TOKEN`        | API token                                | —                      |
-| `CUB_PROFILE`      | CUB profile ID                           | —                      |
-| `CUB_ACCOUNT`      | Default account slot: `src` or `target`  | `src` when configured  |
-| `CUB_CODE_SRC`     | Device code for src slot (setup)         | —                      |
-| `CUB_CODE_TARGET`  | Device code for target slot (setup)      | —                      |
-| `CUB_FROM_TOKEN`   | Source token for migration               | —                      |
-| `CUB_TO_TOKEN`     | Target token for migration               | —                      |
-| `CUB_BASE_URL`     | API base URL                             | `https://cub.rip/api/` |
-| `CUB_CONFIG_DIR`   | Config directory                         | `~/.cub`               |
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `CUB_TOKEN` / `CUB_PROFILE` | token / numeric profile ID for a one-off run | — |
+| `CUB_ACCOUNT` | default account name | config default |
+| `CUB_CODE_<NAME>` | device code used by `accounts add NAME` / `accounts setup` (`CUB_CODE_SRC`, `CUB_CODE_TARGET`) | — |
+| `CUB_FROM_TOKEN` / `CUB_TO_TOKEN` | tokens for `migrate` without saved accounts | — |
+| `CUB_BASE_URL` | API base URL | `https://cub.best/api/` |
+| `CUB_CONFIG_DIR` | config directory | `~/.cub` |
 
-`accounts.env` is auto-loaded at startup when present (see `accounts.env.example`).
-
-## Public vs authenticated commands
-
-These work **without** a token:
-
-```bash
-cubctl collections top-collectors
-cubctl collections list --category new
-cubctl collections roll
-cubctl collections view 123
-cubctl reactions get movie_539972
-cubctl reactions add movie_539972 think
-cubctl users find --email user@example.com
-```
-
-All other subcommands require `--account src|target`, `--token`, or `accounts setup`.
-
-### Credential resolution
-
-Every authenticated subcommand accepts:
-
-| Flag | Env | Config |
-|------|-----|--------|
-| `--account src\|target` | `CUB_ACCOUNT` | `account_src` / `account_target` |
-| `--token` | `CUB_TOKEN` | — (explicit override only) |
-| `--profile` | `CUB_PROFILE` | slot `profile` or `profiles` map |
-
-Order: `--account` → explicit `--token` → `account_src` → error with setup hint.
-
-## Profiles
-
-List and resolve CUB profile IDs by name:
-
-```bash
-cubctl profiles all --account src
-cubctl profiles pick --account src --name Pavel
-cubctl profiles pick --account target --name DEVOPS
-```
-
-Use the returned `id` with `--profile` or `--from-profile` / `--to-profile`.
+`accounts.env` (see `accounts.env.example`) is loaded at startup when it sits next to a source checkout.
 
 ## Bookmarks
 
-The API has **documented filter types** (`book`, `history`, `like`, `wath`) and **internal types** returned with `--full 1` (`viewed`, `scheduled`, `look`, `thrown`, …).
+Documented filter types are `book`, `history`, `like`, `wath`; `--full 1` also returns internal types (`viewed`, `scheduled`, `look`, `thrown`, …).
 
 ```bash
-# Category counts (matches Lampa UI totals)
-cubctl bookmarks counts --account src --profile 311483
-
-# List by type
-cubctl bookmarks all --account src --profile 311483 --type history
-
-# All internal types (~400 items)
-cubctl bookmarks all --account src --profile 311483 --full 1
+cubctl bookmarks counts --account home --profile 311483
+cubctl bookmarks all --account home --profile 311483 --type history
+cubctl bookmarks all --account home --profile 311483 --full 1
 ```
 
-## Premium
+Timeline (`timeline/*`), `history/*` and several friends/ai endpoints need CUB Premium (`cubctl endpoints` marks them `[premium]`).
 
-Timeline endpoints require [CUB Premium](https://cub.rip/premium): `timeline/all`, `changelog`, `dump`, `update`.
+## Backup and migration
 
-## Backup (JSON v2)
-
-Full profile snapshot including all bookmark internal types, timeline, and optional notifications.
+JSON snapshot format **v3** (v1/v2 files still load): bookmarks (all internal types), timeline, and optional `notifications`, `history`, `collections` (saved), `person`, `plugins`, `iptv`.
 
 ```bash
-cubctl backup create --account src --profile 311483
-cubctl backup restore --account target --profile 796529 -i backup.json --dry-run
-cubctl backup restore --account target --profile 796529 -i backup.json
+cubctl backup create --account home --profile 311483 --include bookmarks,timeline,history
+cubctl backup restore --account office --profile 796529 -i backup.json --dry-run
+cubctl migrate run --from home --from-profile 311483 --to office --to-profile 796529 --dry-run
+cubctl migrate export --from home --from-profile 311483 -o pavel.json
+cubctl migrate import --to office --to-profile 796529 -i pavel.json --progress
 ```
 
-Equivalent: `migrate export` / `migrate import` (same JSON format).
-
-## Account slots (src / target)
-
-```bash
-cp accounts.env.example accounts.env
-# edit CUB_CODE_SRC, CUB_CODE_TARGET, optional CUB_ACCOUNT=src
-cubctl accounts setup
-```
-
-```bash
-cubctl bookmarks all --account src --type book
-cubctl migrate run \
-  --from src --from-profile 311483 \
-  --to target --to-profile 796529 \
-  --dry-run
-```
-
-## Migration
-
-Copy **all bookmark types** + timeline (+ optional notifications) between profiles or account slots.
-
-**Always specify profile IDs** — saved slots store the main profile from login, not named profiles like Pavel.
-
-```bash
-# Preview
-cubctl migrate run \
-  --from src --from-profile 311483 \
-  --to target --to-profile 796529 \
-  --dry-run
-
-# Run with progress
-cubctl migrate run \
-  --from src --from-profile 311483 \
-  --to target --to-profile 796529 \
-  --include bookmarks,timeline,notifications \
-  --progress
-
-# Export / import (offline)
-cubctl migrate export --from src --from-profile 311483 -o pavel.json
-cubctl migrate import --to target --to-profile 796529 -i pavel.json --progress
-```
+**Always pass profile IDs** — an account stores the login profile, not named ones. Same account, two profiles: `cubctl migrate run --from-profile 311484 --to-profile 311483`.
 
 | Flag | Description |
 |------|-------------|
-| `--from` / `--to` | Account slot: `src` or `target` |
-| `--from-profile` / `--to-profile` | CUB profile ID within each slot |
-| `--include bookmarks,timeline,notifications` | What to migrate |
-| `--merge skip` | Skip existing items (default) |
-| `--merge overwrite` | Overwrite timeline entries |
-| `--dry-run` | Counts only, no writes |
-| `--progress` | Print each import step to stderr |
-| `--quiet` | Compact JSON (export: summary only) |
-| `--delay SECS` | Pause between API writes (rate limiting) |
+| `--from` / `--to` | account names |
+| `--from-profile` / `--to-profile` | profile ID within each account |
+| `--include bookmarks,timeline,notifications,history,collections,person,plugins,iptv` | what to copy. `history` is per profile; `collections`, `person`, `plugins`, `iptv` are account-wide and only added when missing on the target. `history` replays `history/add` (Premium may mark timecodes at 98%) |
+| `--merge skip\|overwrite` | skip existing items (default) or overwrite timeline entries |
+| `--dry-run` / `--progress` / `--quiet` / `--delay SECS` | simulate / progress to stderr / compact JSON / pause between writes |
 
-Same account slot, two CUB profiles (one token):
+## Security
 
-```bash
-cubctl migrate run --from-profile 311484 --to-profile 311483 --dry-run
-```
+- `~/.cub/config.json` holds tokens in plain text: it is written atomically with mode `0600` (directory `0700`) and loosened files are tightened on load. Use full-disk encryption on shared machines.
+- Prefer `CUB_TOKEN`, saved accounts or `--token -` over `--token VALUE`; `ps` and shell history show command lines.
+- `--dry-run` masks `token`/`Authorization` headers.
 
-## Security notes
-
-- Tokens are stored in plain text in `~/.cub/config.json` (local CLI tool).
-- `users give --password` passes the password on the command line (visible in shell history). Prefer env vars in scripts.
-
-## Tests
+## Development
 
 ```bash
-pip install -e ".[test]"
-pytest tests/test_unit.py tests/test_migration.py tests/test_cli.py -m "not integration"
-pytest tests -m integration   # live API; needs CUB_TEST_DEVICE_CODE
+pip install -e ".[dev]"
+pytest -m "not integration" --cov=cubctl      # unit tests, no network
+pytest -m integration                         # live API; needs CUB_TEST_DEVICE_CODE
+ruff check src tests
+python scripts/gen_commands_doc.py            # refresh docs/commands.md after changing commands/spec
+CUBCTL_UPDATE_GOLDEN=1 pytest tests/test_golden_help.py   # accept intended --help changes
 ```
 
-## Project layout
-
 ```
-lampa-cub-cli/
-├── README.md
-├── pyproject.toml
-├── requirements.txt
-├── accounts.env.example
-├── tests/
-└── src/cubctl/
-    ├── cli.py           # command dispatch
-    ├── cli_helpers.py   # auth resolution, progress, public commands
-    ├── client.py
-    ├── migration.py
-    └── api_spec.json
+src/cubctl/
+├── api_spec.json   # endpoint table (source of truth for generated commands)
+├── spec.py         # load/lookup/diff/update of the spec, error hints
+├── client/         # CubClient: transport.py (HTTP, retry, dry-run), base.py (call()), methods/ (typed, per category)
+├── cli/            # __init__.py (parser + main), context.py, runner.py, output.py, spec_commands.py, docgen.py
+│   └── commands/   # one module per command group: register(sub, ...) + run(args)
+├── migration/      # models, tokens, bookmarks, timeline, notifications, extras, snapshot, engine
+└── auth.py config.py exceptions.py hash_utils.py
 ```
 
-```bash
-pip install -e ".[dev]" && cubctl --help
-```
+New command group: add `cli/commands/<name>.py` with `register()`/`run()` and list it in `cli/__init__.py`. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Publish to PyPI
 

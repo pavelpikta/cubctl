@@ -1,4 +1,4 @@
-"""Unit tests (no network)."""
+"""Auth, config, credentials and hash unit tests (no network)."""
 
 from __future__ import annotations
 
@@ -59,10 +59,11 @@ class TestConfigAccounts:
         from cubctl import config
 
         monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
-        assert config.normalize_account_key("src") == "account_src"
-        assert config.normalize_account_key("target") == "account_target"
-        with pytest.raises(ValueError, match="Unknown account"):
-            config.normalize_account_key("one")
+        assert config.normalize_account_key("src") == "src"
+        assert config.normalize_account_key("account_target") == "target"  # legacy key
+        assert config.normalize_account_key(" Work-2 ") == "work-2"
+        with pytest.raises(ValueError, match="Invalid account name"):
+            config.normalize_account_key("bad name!")
 
     def test_save_and_get_account(self, tmp_path, monkeypatch):
         from cubctl import config
@@ -120,7 +121,7 @@ class TestConfigAccounts:
 class TestResolveCredentials:
     def test_account_target(self, tmp_path, monkeypatch):
         from cubctl import config
-        from cubctl.cli_helpers import resolve_credentials
+        from cubctl.cli.context import resolve_credentials
         import argparse
 
         monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
@@ -134,7 +135,7 @@ class TestResolveCredentials:
 
     def test_profile_override(self, tmp_path, monkeypatch):
         from cubctl import config
-        from cubctl.cli_helpers import resolve_credentials
+        from cubctl.cli.context import resolve_credentials
         import argparse
 
         monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
@@ -147,7 +148,7 @@ class TestResolveCredentials:
 
     def test_env_account(self, tmp_path, monkeypatch):
         from cubctl import config
-        from cubctl.cli_helpers import resolve_credentials
+        from cubctl.cli.context import resolve_credentials
         import argparse
 
         monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
@@ -161,7 +162,7 @@ class TestResolveCredentials:
 
     def test_profile_override_by_name(self, tmp_path, monkeypatch):
         from cubctl import config
-        from cubctl.cli_helpers import resolve_credentials
+        from cubctl.cli.context import resolve_credentials
         import argparse
 
         monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")
@@ -175,7 +176,7 @@ class TestResolveCredentials:
 
     def test_fallback_to_account_src(self, tmp_path, monkeypatch):
         from cubctl import config
-        from cubctl.cli_helpers import resolve_credentials
+        from cubctl.cli.context import resolve_credentials
         import argparse
 
         monkeypatch.setattr(config, "CONFIG_FILE", tmp_path / "config.json")

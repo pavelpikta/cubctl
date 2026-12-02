@@ -5,12 +5,19 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from typing import Any
+from urllib.parse import urlparse
 
 from .client import CubClient
 from .config import save_account, update_config
 from .exceptions import CubApiError
 
-DEVICE_CODE_URL = "https://cub.rip/add"
+DEVICE_CODE_URL = "https://cub.best/add"
+
+
+def device_code_url(base_url: str) -> str:
+    """The /add page lives on the same host as the API (best guess, not fetched)."""
+    parts = urlparse(base_url)
+    return f"{parts.scheme}://{parts.netloc}/add" if parts.netloc else DEVICE_CODE_URL
 DEVICE_CODE_PATTERN = re.compile(r"^\d{6}$")
 
 
@@ -63,9 +70,10 @@ def login_device(
     code: str | int,
     *,
     save: bool = False,
+    save_as: str = "src",
 ) -> DeviceCredentials:
     """
-    Exchange a 6-digit code from https://cub.rip/add for API credentials.
+    Exchange a 6-digit code from the /add page of your CUB site for API credentials.
 
     Same flow as Lampa ``Device.add()`` → ``POST device/add``.
     """
@@ -74,10 +82,10 @@ def login_device(
     credentials = apply_account(client, result)
     if save:
         save_account(
-            "src",
+            save_as,
             token=credentials.token,
             profile=credentials.profile_id,
             email=credentials.email,
         )
-        update_config(base_url=client.base_url, default_account="src")
+        update_config(base_url=client.base_url, default_account=save_as)
     return credentials
