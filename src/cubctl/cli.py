@@ -451,10 +451,28 @@ def _run_backup(args: argparse.Namespace) -> int:
     raise ValueError(f"Unknown backup action: {args.action}")
 
 
+def _run_api(args: argparse.Namespace) -> int:
+    from .client import load_spec
+
+    ep = next((e for e in load_spec().values() if (e["category"], e["name"]) == (args.category, args.name)), None)
+    if ep is None:
+        raise ValueError(f"Unknown endpoint {args.category}/{args.name} (see `cubctl endpoints`)")
+    params: dict[str, Any] = _load_json_arg(args.json_body) if args.json_body else {}
+    for item in args.param:
+        key, sep, val = item.partition("=")
+        if not sep:
+            raise ValueError(f"--param expects K=V, got {item!r}")
+        try:
+            params[key] = json.loads(val)
+        except ValueError:
+            params[key] = val
+    return _run(lambda c: c.call(ep["url"], params), args, require_auth=bool(ep.get("token")))
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="cubctl",
-        description="CUB REST API CLI — https://cub.rip/developer/",
+        description="CUB REST API CLI — https://cub.best/developer/",
     )
     from . import __version__
 
@@ -851,8 +869,15 @@ def build_parser() -> argparse.ArgumentParser:
     us_give.add_argument("--days", type=int, required=True, help="Days (min 5)")
     us_give.add_argument("--password", required=True)
 
-    # list endpoints
-    sub.add_parser("endpoints", help="List all supported API endpoints")
+    # list endpoints / generic call
+    ep = sub.add_parser("endpoints", help="List all supported API endpoints")
+    ep.add_argument("--category", help="Only this category")
+
+    api = sub.add_parser("api", parents=[auth_parent], help="Call any spec endpoint: api <category> <name>")
+    api.add_argument("category")
+    api.add_argument("name")
+    api.add_argument("--param", "-p", action="append", default=[], metavar="K=V", help="Repeatable; V parsed as JSON if valid")
+    api.add_argument("--json-body", help="JSON object or @file merged into params")
 
     return parser
 
@@ -874,9 +899,14 @@ def main(argv: list[str] | None = None) -> int:
         with spec_path.open(encoding="utf-8") as fh:
             spec = json.load(fh)
         for item in spec:
+            if args.category and item["category"] != args.category:
+                continue
             auth = " [token]" if item.get("token") else ""
-            print(f"{item['method']:4} {item['url']:<35} # {item['category']}/{item['name']}{auth}")
+            print(f"{item['method']:4} {item['url']:<45} # {item['category']}/{item['name']}{auth}")
         return 0
+
+    if args.command == "api":
+        return run_with_errors(lambda: _run_api(args))
 
     if args.command in ("auth", "device"):
         if args.command == "device" and args.action != "add":

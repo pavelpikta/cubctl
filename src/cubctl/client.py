@@ -1,19 +1,31 @@
-"""CUB REST API client (v1.29 — https://cub.rip/developer/)."""
+"""CUB REST API client (v1.31 — https://cub.best/developer/)."""
 
 from __future__ import annotations
 
 import json
+import re
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import requests
 
 from .exceptions import CubApiError
 
-DEFAULT_BASE_URL = "https://cub.rip/api/"
+
+@lru_cache(maxsize=1)
+def load_spec() -> dict[str, dict[str, Any]]:
+    """Endpoint specs from api_spec.json keyed by url template."""
+    path = Path(__file__).with_name("api_spec.json")
+    return {e["url"]: e for e in json.loads(path.read_text(encoding="utf-8"))}
+
+
+DEFAULT_BASE_URL = "https://cub.best/api/"  # mirrors: cub.best, cub.black
 
 
 class CubClient:
-    """Client for the CUB REST API documented at https://cub.rip/developer/."""
+    """Client for the CUB REST API documented at https://cub.best/developer/."""
 
     def __init__(
         self,
@@ -78,12 +90,32 @@ class CubClient:
 
         if raise_on_error and (not response.ok or payload.get("error")):
             message = payload.get("text") or payload.get("message") or str(payload)
+            if response.status_code == 429:
+                message += f" (rate limited, retry after {response.headers.get('Retry-After', '?')}s)"
             raise CubApiError(
                 message,
                 status_code=response.status_code,
                 payload=payload if isinstance(payload, dict) else {"raw": payload},
             )
         return payload
+
+    def call(self, url: str, params: dict[str, Any] | None = None) -> Any:
+        """Call any endpoint described in api_spec.json; `{x}` in url is filled from params."""
+        ep = load_spec().get(url)
+        if ep is None:
+            raise CubApiError(f"Unknown endpoint: {url}")
+        params = dict(params or {})
+        missing = [n for n in re.findall(r"\{(\w+)\}", url) if n not in params]
+        if missing:
+            raise CubApiError(f"Missing path parameter(s) for {url}: {', '.join(missing)}")
+        path = re.sub(r"\{(\w+)\}", lambda m: quote(str(params.pop(m.group(1))), safe=""), url)
+        if ep["method"] == "GET":
+            query, body = params, None
+        else:  # POST: spec-declared query params stay in the query string
+            names = {q["name"] for q in ep.get("query", [])}
+            query = {k: v for k, v in params.items() if k in names}
+            body = {k: v for k, v in params.items() if k not in names}
+        return self._request(ep["method"], path, query=query, body=body, require_token=bool(ep.get("token")))
 
     @staticmethod
     def _card_data(data: dict[str, Any] | str) -> str:
@@ -298,9 +330,9 @@ class CubClient:
         return self._request("POST", "collections/remove", body={"id": id})
 
     # ------------------------------------------------------------------ notice
-    def notice_all(self) -> dict[str, Any]:
+    def notice_all(self, *, with_: str | None = None) -> dict[str, Any]:
         """Get user notices."""
-        return self._request("GET", "notice/all")
+        return self._request("GET", "notice/all", query={"with": with_})
 
     def notice_clear(self) -> dict[str, Any]:
         """Mark all notices as read."""
@@ -389,18 +421,18 @@ class CubClient:
         duration: int,
         percent: int,
         profile: int,
+        *,
+        card: int | None = None,
+        season: int | None = None,
+        episode: int | None = None,
     ) -> dict[str, Any]:
         """Save or update a playback timecode (Premium)."""
+        body = {"hash": hash, "time": time, "duration": duration, "percent": percent, "profile": profile}
+        body.update({k: v for k, v in (("card", card), ("season", season), ("episode", episode)) if v is not None})
         return self._request(
             "POST",
             "timeline/update",
-            body={
-                "hash": hash,
-                "time": time,
-                "duration": duration,
-                "percent": percent,
-                "profile": profile,
-            },
+            body=body,
         )
 
     # ------------------------------------------------------------------- users

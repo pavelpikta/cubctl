@@ -203,3 +203,38 @@ class TestTimecodeHash:
     def test_tv_hash_season_separator(self):
         # season > 10 inserts ":" in the hash input
         assert tv_timecode_hash(11, 1, "Show") != tv_timecode_hash(1, 1, "Show11")
+
+
+class TestSpecCall:
+    def _client(self):
+        from unittest.mock import MagicMock
+
+        from cubctl import CubClient
+
+        session = MagicMock()
+        session.request.return_value.json.return_value = {"ok": 1}
+        session.request.return_value.ok = True
+        return CubClient("t", 1, session=session), session
+
+    def test_spec_unique(self):
+        from cubctl.client import load_spec
+
+        spec = load_spec()
+        assert len(spec) >= 173
+        assert len({(e["category"], e["name"]) for e in spec.values()}) == len(spec)
+
+    def test_path_param_and_get(self):
+        c, s = self._client()
+        c.call("shots/card/{card_id}/{card_type}", {"card_id": 550, "card_type": "movie", "page": 2})
+        kw = s.request.call_args.kwargs
+        assert kw["url"].endswith("shots/card/550/movie") and kw["params"] == {"page": 2}
+
+    def test_missing_path_param(self):
+        c, _ = self._client()
+        with pytest.raises(CubApiError, match="card_id"):
+            c.call("shots/card/{card_id}/{card_type}", {"card_type": "movie"})
+
+    def test_unknown_endpoint(self):
+        c, _ = self._client()
+        with pytest.raises(CubApiError, match="Unknown"):
+            c.call("nope/x")

@@ -1,6 +1,6 @@
 # cubctl
 
-CLI and Python library for the [CUB REST API](https://cub.rip/developer/) (cub.rip).
+CLI and Python library for the [CUB REST API](https://cub.best/developer/) (v1.31; default host cub.best, mirrors cub.best / cub.black).
 
 ## Quick start
 
@@ -127,7 +127,7 @@ The client sends these headers on every authenticated request:
 | `CUB_CODE_TARGET`  | Device code for target slot (setup)      | —                      |
 | `CUB_FROM_TOKEN`   | Source token for migration               | —                      |
 | `CUB_TO_TOKEN`     | Target token for migration               | —                      |
-| `CUB_BASE_URL`     | API base URL                             | `https://cub.rip/api/` |
+| `CUB_BASE_URL`     | API base URL                             | `https://cub.best/api/` |
 | `CUB_CONFIG_DIR`   | Config directory                         | `~/.cub`               |
 
 `accounts.env` is auto-loaded at startup when present (see `accounts.env.example`).
@@ -360,3 +360,20 @@ twine check dist/*
 twine upload dist/*
 # Username: __token__  Password: pypi-Ag... (API token)
 ```
+
+## Generic API access (v1.31 spec)
+
+`src/cubctl/api_spec.json` holds all 173 documented endpoints. Anything without a dedicated command:
+
+```bash
+cubctl endpoints --category friends
+cubctl api time now
+cubctl api history list --param page=1
+cubctl api shots card -p card_id=550 -p card_type=movie
+```
+
+```python
+CubClient(token, profile).call("friends/list", {})
+```
+
+Refresh the spec: the docs page embeds it as `let data = [...]` in an inline script. Rate limit: 120/min anonymous, 300 with token (HTTP 429 + `Retry-After`).

@@ -80,6 +80,11 @@ class TestCliSmoke:
         assert proc.returncode == 0
         assert "device/add" in proc.stdout
 
+    def test_endpoints_category_and_api_unknown(self):
+        proc = _run_cub("endpoints", "--category", "friends")
+        assert proc.returncode == 0 and "friends/list" in proc.stdout and "device/add" not in proc.stdout
+        assert _run_cub("api", "nope", "x").returncode == 1
+
     def test_config_path(self):
         proc = _run_cub("config", "path")
         assert proc.returncode == 0
