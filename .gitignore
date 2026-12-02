@@ -4,6 +4,7 @@ scripts/accounts.env
 backups/
 *.json
 !src/cubctl/api_spec.json
+!tests/golden/help.json
 
 # Python
 __pycache__/

@@ -110,3 +110,12 @@ class TestSpecCommands:
         assert data == [{"url": "a"}] and ver == "9.9"
         with pytest.raises(CubApiError):
             parse_docs("<html>")
+
+
+def test_commands_reference_is_current():
+    from pathlib import Path
+
+    from cubctl.cli.docgen import render
+
+    doc = Path(__file__).resolve().parents[1] / "docs" / "commands.md"
+    assert doc.read_text(encoding="utf-8") == render(), "run: python scripts/gen_commands_doc.py"

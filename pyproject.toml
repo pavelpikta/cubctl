@@ -1,6 +1,6 @@
 [project]
 name = "cubctl"
-version = "1.2.0"
+version = "1.3.0"
 description = "CLI and Python client for the CUB REST API (cub.best)"
 readme = "README.md"
 requires-python = ">=3.10"
