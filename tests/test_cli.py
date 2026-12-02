@@ -43,10 +43,10 @@ class TestPublicCommands:
 
 
 class TestAuthRequired:
-    def test_bookmarks_requires_auth(self):
+    def test_bookmarks_without_token_is_rejected_by_api(self):
         proc = _run_cub("bookmarks", "all", "--type", "book")
         assert proc.returncode == 1
-        assert "Authentication required" in proc.stderr
+        assert "Hint: 700" in proc.stderr
 
 
 class TestCliValidation:

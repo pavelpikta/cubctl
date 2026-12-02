@@ -18,7 +18,6 @@ class CollectionsMixin:
             "GET",
             "collections/list",
             query={"page": page, "cid": cid, "category": category},
-            require_token=bool(cid),
         )
 
     def collections_roll(self, *, cid: int | None = None) -> dict[str, Any]:
@@ -27,12 +26,11 @@ class CollectionsMixin:
             "GET",
             "collections/roll",
             query={"cid": cid},
-            require_token=bool(cid),
         )
 
     def collections_top_collectors(self) -> dict[str, Any]:
         """Top 10 users by public collection count and likes."""
-        return self._request("GET", "collections/top-collectors", require_token=False)
+        return self._request("GET", "collections/top-collectors")
 
     def collections_view(self, id: int, *, page: int | None = None) -> dict[str, Any]:
         """View cards in a collection."""
@@ -40,7 +38,6 @@ class CollectionsMixin:
             "GET",
             f"collections/view/{id}",
             query={"page": page},
-            require_token=False,
         )
 
     def collections_add(self, id: int, card_id: int, card_type: str) -> dict[str, Any]:
@@ -77,7 +74,6 @@ class CollectionsMixin:
             "POST",
             "collections/liked",
             body={"id": id, "dir": dir},
-            require_token=False,
         )
 
     def collections_remove_card(self, id: int, card_id: int, card_type: str) -> dict[str, Any]:

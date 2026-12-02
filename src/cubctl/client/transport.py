@@ -44,11 +44,8 @@ class Transport:
         if profile is not None:
             self.profile = str(profile)
 
-    def _headers(self, *, require_token: bool) -> dict[str, str]:
+    def _headers(self) -> dict[str, str]:
         headers = {"Content-Type": "application/json"}
-        if require_token:
-            if not self.token:
-                raise CubApiError("Authentication required: set token or call device_add() first")
         if self.token:
             if self.bearer:
                 headers["Authorization"] = f"Bearer {self.token}"
@@ -65,13 +62,12 @@ class Transport:
         *,
         body: dict[str, Any] | None = None,
         query: dict[str, Any] | None = None,
-        require_token: bool = True,
         raise_on_error: bool = True,
         files: dict[str, str] | None = None,
     ) -> Any:
         url = self.base_url + path.lstrip("/")
         filtered_query = {k: v for k, v in (query or {}).items() if v is not None}
-        headers = self._headers(require_token=require_token)
+        headers = self._headers()
         kwargs: dict[str, Any] = {
             "method": method.upper(),
             "url": url,

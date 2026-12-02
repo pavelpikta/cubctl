@@ -5,7 +5,7 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Changed
-- Removed the hand-maintained list of public commands and the CLI-level auth pre-check. Commands no longer refuse to run without a token (so `collections liked` and `list`/`roll` work anonymously); the API decides and a rejection shows `Hint: 700 — …`. The client still raises a local error for methods that always need a token.
+- Removed the hand-maintained list of public commands and the CLI-level auth pre-check. Commands no longer refuse to run without a token (so `collections liked` and `list`/`roll` work anonymously); the API decides and a rejection shows `Hint: 700 — …`. The client no longer checks for a token either (`require_token` removed), so `--dry-run` works without one.
 
 ## [1.3.0]
 

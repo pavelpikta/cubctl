@@ -21,7 +21,6 @@ class DeviceMixin:
             "POST",
             "device/add",
             body={"code": normalized},
-            require_token=False,
         )
         if not result.get("error"):
             if result.get("token"):

@@ -11,9 +11,8 @@ class ReactionsMixin:
         return self._request(
             "GET",
             f"reactions/add/{card_id}/{type}",
-            require_token=False,
         )
 
     def reactions_get(self, card_id: str) -> dict[str, Any]:
         """Get reactions for a card. id format: movie_123 | tv_456."""
-        return self._request("GET", f"reactions/get/{card_id}", require_token=False)
+        return self._request("GET", f"reactions/get/{card_id}")

@@ -8,7 +8,7 @@ from typing import Any
 class UsersMixin:
     def users_find(self, email: str) -> dict[str, Any]:
         """Find a user by email."""
-        return self._request("GET", "users/find", query={"email": email}, require_token=False)
+        return self._request("GET", "users/find", query={"email": email})
 
     def users_get(self) -> dict[str, Any]:
         """Get authenticated user info."""

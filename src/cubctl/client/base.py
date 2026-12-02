@@ -44,7 +44,7 @@ class CubClient(
             query = {k: v for k, v in params.items() if k in names}
             body = {k: v for k, v in params.items() if k not in names}
         return self._request(
-            ep["method"], path, query=query, body=body, require_token=bool(ep.get("token")), files=files
+            ep["method"], path, query=query, body=body, files=files
         )
 
     @classmethod
