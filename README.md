@@ -167,13 +167,13 @@ Add a **GitHub** trusted publisher:
 | Field | Value |
 |-------|--------|
 | Owner | `pavelpikta` |
-| Repository | `lampa-cub-cli` |
+| Repository | `cubctl` |
 | Workflow name | `publish.yml` |
 | Environment | `pypi` *(optional but matches this repo’s workflow)* |
 
 For the **first upload**, you can add a [pending publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/) before the `cubctl` project exists on PyPI.
 
-**2. GitHub** — repo [Settings → Environments](https://github.com/pavelpikta/lampa-cub-cli/settings/environments)
+**2. GitHub** — repo [Settings → Environments](https://github.com/pavelpikta/cubctl/settings/environments)
 
 Create environment **`pypi`** (optional protections: required reviewers, branch rules).
 

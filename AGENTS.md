@@ -3,13 +3,14 @@
 Instructions for AI coding tools (Codex, Cursor, Copilot, Claude Code, …). This file is the single source of project rules; tool-specific files only point here. Task playbooks live in [`.agents/`](.agents/README.md).
 
 ## Project
-`cubctl`: Python 3.10+ CLI and client for the CUB REST API (spec v1.31, default host `https://cub.best/api/`). Only runtime dependency: `requests`. Multiple named accounts and profiles are a core feature.
+`cubctl`: Python 3.10+ CLI and client for the CUB REST API (spec v1.31, default host `https://cub.best/api/`). Only runtime dependency: `requests`. Multiple named accounts and profiles are a core feature. Humans: [CONTRIBUTING.md](CONTRIBUTING.md); vulnerabilities: [SECURITY.md](SECURITY.md).
 
 ## Commands
 ```bash
 pip install -e ".[dev]"
 pytest -m "not integration" --cov=cubctl          # unit tests, no network
 ruff check src tests
+pre-commit install                                # optional hooks: ruff, yaml/toml, docs freshness
 python scripts/gen_commands_doc.py [--check]      # regenerate / verify docs/commands.md
 CUBCTL_UPDATE_GOLDEN=1 pytest tests/test_golden_help.py   # accept intended --help changes
 ```

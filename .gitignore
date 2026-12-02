@@ -6,6 +6,7 @@ backups/
 !src/cubctl/api_spec.json
 !tests/golden/help.json
 !.claude/settings.json
+!.mcp.json
 
 # Python
 __pycache__/

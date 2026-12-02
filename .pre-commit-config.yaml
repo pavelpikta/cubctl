@@ -1,0 +1,24 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: end-of-file-fixer
+        exclude: ^(src/cubctl/api_spec\.json|tests/golden/help\.json)$
+      - id: trailing-whitespace
+        exclude: \.md$
+      - id: check-added-large-files
+      - id: detect-private-key
+  - repo: local
+    hooks:
+      - id: commands-doc
+        name: docs/commands.md is up to date
+        entry: python scripts/gen_commands_doc.py --check
+        language: system
+        pass_filenames: false
+        files: ^(src/cubctl/|scripts/gen_commands_doc\.py|docs/commands\.md)
