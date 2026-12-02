@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import getpass
 import json
 import os
 import re
@@ -62,6 +63,17 @@ def confirm_destructive(args: argparse.Namespace, what: str) -> None:
         raise ValueError("--all-profiles with a destructive command needs --yes")
     if not sys.stdin.isatty() or input(f"About to {what}. Continue? [y/N] ").strip().lower() != "y":
         raise ValueError("Aborted: destructive call needs confirmation (use --yes)")
+
+
+def read_secret(value: str, prompt: str = "Secret: ") -> str:
+    """`-` means: ask on a TTY, else read one line from stdin (keeps secrets out of argv/history)."""
+    if value != "-":
+        return value
+    return getpass.getpass(prompt) if sys.stdin.isatty() else sys.stdin.readline().rstrip("\n")
+
+
+def add_yes_flag(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--yes", "-y", action="store_true", help="Skip the confirmation prompt")
 
 
 def print_json(data: Any, *, compact: bool = False) -> None:
@@ -223,6 +235,8 @@ def run_with_errors(action: Callable[[], int]) -> int:
         return 1
     except CubApiError as exc:
         print(f"Error: {exc}", file=sys.stderr)
+        if exc.hint:
+            print(f"Hint: {exc.hint}", file=sys.stderr)
         if exc.payload:
             print_json(exc.payload)
         return 1

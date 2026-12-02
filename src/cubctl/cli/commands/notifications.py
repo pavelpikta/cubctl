@@ -7,6 +7,7 @@ from typing import Any, Callable
 
 from ...client import CubClient
 from ..context import (
+    add_yes_flag,
     load_json_arg,
 )
 from ..runner import make_run
@@ -37,6 +38,7 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
 
     ntf_rm = ntf.add_parser("remove", parents=[auth_parent], help="Remove subscription")
     ntf_rm.add_argument("--id", type=int, required=True)
+    add_yes_flag(ntf_rm)
 
     ntf_st = ntf.add_parser("status", parents=[auth_parent], help="Enable/disable subscription")
     ntf_st.add_argument("--id", type=int, required=True)

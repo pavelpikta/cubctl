@@ -6,7 +6,7 @@ import argparse
 from typing import Any, Callable
 
 from ..client import CubClient
-from .context import client_from_args, command_requires_auth, run_with_errors
+from .context import DESTRUCTIVE, client_from_args, command_requires_auth, confirm_destructive, run_with_errors
 from .output import render, select
 
 
@@ -46,13 +46,16 @@ def make_run(handlers: dict[str, Callable[[CubClient, argparse.Namespace], Any]]
         if not handler:
             print(f"Unknown command: {args.command} {getattr(args, 'action', None)}")
             return 1
-        return run_with_errors(
-            lambda: run_client_command(
+        def go() -> int:
+            if DESTRUCTIVE.search(args.action):
+                confirm_destructive(args, f"run `{args.command} {args.action}` (destructive)")
+            return run_client_command(
                 lambda client: handler(client, args),
                 args,
                 require_auth=command_requires_auth(args),
                 quiet=getattr(args, "quiet", False),
             )
-        )
+
+        return run_with_errors(go)
 
     return run

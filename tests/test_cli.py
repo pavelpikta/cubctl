@@ -51,7 +51,7 @@ class TestAuthRequired:
 
 class TestCliValidation:
     def test_bookmarks_remove_requires_id_or_list(self):
-        proc = _run_cub("bookmarks", "remove", "--token", "x", "--profile", "1")
+        proc = _run_cub("bookmarks", "remove", "--token", "x", "--profile", "1", "--yes")
         assert proc.returncode == 1
         assert "Provide --id or --list" in proc.stderr
 

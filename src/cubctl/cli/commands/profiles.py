@@ -7,6 +7,7 @@ from typing import Any, Callable
 
 from ...client import CubClient
 from ..context import (
+    add_yes_flag,
     pick_profile_by_name,
 )
 from ..runner import make_run
@@ -45,5 +46,6 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
 
     pr_rm = pr.add_parser("remove", parents=[auth_parent], help="Delete profile")
     pr_rm.add_argument("--id", type=int, required=True)
+    add_yes_flag(pr_rm)
 
     profiles.set_defaults(func=run)

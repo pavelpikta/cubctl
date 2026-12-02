@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 import requests
 
 from ..exceptions import CubApiError
+from ..spec import error_hint
 
 DEFAULT_BASE_URL = "https://cub.best/api/"  # alternative mirror: cub.black
 
@@ -112,7 +113,9 @@ class Transport:
             message = body_dict.get("text") or body_dict.get("message") or str(payload)
             if response.status_code == 429:
                 message += f" (rate limited, retry after {response.headers.get('Retry-After', '?')}s)"
-            raise CubApiError(message, status_code=response.status_code, payload=body_dict)
+            error = CubApiError(message, status_code=response.status_code, payload=body_dict)
+            error.hint = error_hint(path, body_dict.get("code"))
+            raise error
         return payload
 
     def _send(self, kwargs: dict[str, Any], handles: dict[str, Any], *, idempotent: bool) -> requests.Response:

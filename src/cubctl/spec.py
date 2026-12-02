@@ -22,6 +22,32 @@ def load_spec() -> dict[str, dict[str, Any]]:
     return {e["url"]: e for e in json.loads(SPEC_PATH.read_text(encoding="utf-8"))}
 
 
+@lru_cache(maxsize=1)
+def _templates() -> list[tuple[re.Pattern[str], dict[str, Any]]]:
+    return [(re.compile("^" + re.sub(r"\\\{\w+\\\}", "[^/]+", re.escape(u)) + "$"), e) for u, e in load_spec().items()]
+
+
+COMMON_ERRORS = {
+    "429": "429 — Rate limit exceeded; retry after the Retry-After delay",
+    "700": "700 — Not signed in: the token is invalid or revoked; log in again (cubctl accounts add NAME)",
+}
+
+
+def error_hint(path: str, code: Any) -> str | None:
+    """Spec description of API error `code` for the endpoint behind `path` (templated urls supported)."""
+    path = path.lstrip("/")
+    ep = load_spec().get(path) or next((e for rx, e in _templates() if rx.match(path)), None)
+    for err in (ep or {}).get("errors", []):
+        if str(err["name"]) == str(code):
+            return f"{err['name']} — {err['descr']}"
+    return COMMON_ERRORS.get(str(code))
+
+
+def is_premium(ep: dict[str, Any]) -> bool:
+    text = " ".join([ep["descr"], *(p["descr"] for p in ep.get("params", []) + ep.get("query", []))]).lower()
+    return "premium" in text or "премиум" in text or any(str(e["name"]) == "555" for e in ep.get("errors", []))
+
+
 def find_endpoint(category: str, name: str) -> dict[str, Any]:
     """Look up by CLI-style (category, name); hyphens and underscores are interchangeable."""
     category = category.replace("-", "_")

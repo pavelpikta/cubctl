@@ -9,10 +9,11 @@ from typing import Any
 
 from ..client import CubClient
 from ..spec import load_spec
-from .context import DESTRUCTIVE, confirm_destructive, run_with_errors
+from .context import DESTRUCTIVE, confirm_destructive, read_secret, run_with_errors
 from .runner import run_client_command
 
 # Flags already provided by the shared auth parent / this module.
+SECRET_PARAMS = {"password", "pincode", "client_secret", "refresh_token"}  # value `-` = read from stdin/TTY
 RESERVED = {"token", "profile", "account", "base-url", "timeout", "dry-run", "yes", "retries"}
 _PATH = re.compile(r"\{(\w+)\}")
 
@@ -102,6 +103,8 @@ def run_spec_command(client: CubClient, args: argparse.Namespace) -> Any:
         value = getattr(args, f"p_{prm['name']}", None)
         if value is None:
             continue
+        if prm["name"] in SECRET_PARAMS and isinstance(value, str):
+            value = read_secret(value, f"{prm['name']}: ")
         (files if prm["type"] == "file" else params)[prm["name"]] = value
     client.dry_run = getattr(args, "http_dry_run", False)
     if getattr(args, "all_pages", False) and not client.dry_run:

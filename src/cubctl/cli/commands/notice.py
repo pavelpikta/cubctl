@@ -6,6 +6,7 @@ import argparse
 from typing import Any, Callable
 
 from ...client import CubClient
+from ..context import add_yes_flag
 from ..runner import make_run
 
 
@@ -21,6 +22,6 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
     notice = sub.add_parser("notice", help="Notice operations")
     nt = notice.add_subparsers(dest="action", required=True)
     nt.add_parser("all", parents=[auth_parent], help="Get notices")
-    nt.add_parser("clear", parents=[auth_parent], help="Mark all notices read")
+    add_yes_flag(nt.add_parser("clear", parents=[auth_parent], help="Mark all notices read"))
 
     notice.set_defaults(func=run)

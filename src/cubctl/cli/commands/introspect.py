@@ -6,7 +6,7 @@ import argparse
 import json
 from typing import Any
 
-from ...spec import find_endpoint, load_spec
+from ...spec import find_endpoint, is_premium, load_spec
 from ..context import (
     load_json_arg,
     print_json,
@@ -26,14 +26,14 @@ def _endpoints(args: argparse.Namespace) -> int:
             continue
         if args.search and args.search.lower() not in f"{item['url']} {item['title']} {item['descr']}".lower():
             continue
-        auth = " [token]" if item.get("token") else ""
+        auth = (" [token]" if item.get("token") else "") + (" [premium]" if is_premium(item) else "")
         print(f"{item['method']:4} {item['url']:<45} # {item['category']}/{item['name']}{auth}")
     return 0
 
 
 def _describe(args: argparse.Namespace) -> int:
     ep = find_endpoint(args.category, args.name)
-    print_json({k: ep.get(k) for k in ("method", "url", "title", "descr", "scope", "token", "params", "query", "errors", "responce")})
+    print_json({k: ep.get(k) for k in ("method", "url", "title", "descr", "scope", "token", "params", "query", "errors", "responce")} | {"premium": is_premium(ep)})
     return 0
 
 

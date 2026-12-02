@@ -6,6 +6,7 @@ import argparse
 from typing import Any, Callable
 
 from ...client import CubClient
+from ..context import add_yes_flag
 from ..runner import make_run
 
 
@@ -72,8 +73,10 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
     col_rc.add_argument("--id", type=int, required=True)
     col_rc.add_argument("--card-id", type=int, required=True)
     col_rc.add_argument("--card-type", required=True, choices=["movie", "tv"])
+    add_yes_flag(col_rc)
 
     col_rm = col.add_parser("remove", parents=[auth_parent], help="Delete collection")
     col_rm.add_argument("--id", type=int, required=True)
+    add_yes_flag(col_rm)
 
     collections.set_defaults(func=run)

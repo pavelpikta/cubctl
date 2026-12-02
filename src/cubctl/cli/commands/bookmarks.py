@@ -8,6 +8,7 @@ from typing import Any, Callable
 
 from ...client import CubClient
 from ..context import (
+    add_yes_flag,
     BOOKMARK_TYPE_CHOICES,
     load_json_arg,
 )
@@ -59,5 +60,6 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
     bm_rm = bm.add_parser("remove", parents=[auth_parent], help="Remove bookmark(s)")
     bm_rm.add_argument("--id", type=int, help="Single bookmark record id")
     bm_rm.add_argument("--list", help="JSON array of ids, e.g. '[1,2,3]'")
+    add_yes_flag(bm_rm)
 
     bookmarks.set_defaults(func=run)

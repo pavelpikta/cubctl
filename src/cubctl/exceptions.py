@@ -8,3 +8,4 @@ class CubApiError(Exception):
         super().__init__(message)
         self.status_code = status_code
         self.payload = payload or {}
+        self.hint: str | None = None  # meaning of the API error code, from the bundled spec

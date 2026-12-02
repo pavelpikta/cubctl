@@ -6,6 +6,7 @@ import argparse
 from typing import Any, Callable
 
 from ...client import CubClient
+from ..context import add_yes_flag
 from ..runner import make_run
 
 
@@ -37,5 +38,6 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
 
     cd_unsub = cd.add_parser("unsubscribe", parents=[auth_parent], help="Unsubscribe from translations")
     cd_unsub.add_argument("--id", type=int, required=True)
+    add_yes_flag(cd_unsub)
 
     card.set_defaults(func=run)
