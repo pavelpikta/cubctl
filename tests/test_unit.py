@@ -217,7 +217,7 @@ class TestSpecCall:
         return CubClient("t", 1, session=session), session
 
     def test_spec_unique(self):
-        from cubctl.client import load_spec
+        from cubctl.spec import load_spec
 
         spec = load_spec()
         assert len(spec) >= 173
@@ -247,7 +247,7 @@ class TestSpecCommands:
         import re
 
         from cubctl.cli import build_parser, main
-        from cubctl.client import load_spec
+        from cubctl.spec import load_spec
         from cubctl.spec_cli import _category_actions
 
         top = _category_actions(build_parser())
@@ -299,7 +299,7 @@ class TestSpecCommands:
     def test_completion_and_spec_parse(self):
         from cubctl.cli import build_parser
         from cubctl.output import completion_script
-        from cubctl.spec_tools import parse_docs
+        from cubctl.spec import parse_docs
 
         assert '"friends ")' in completion_script(build_parser(), "bash")
         data, ver = parse_docs('x style.css?v=9.9 let data = [{"url": "a"}]; let guides = []')

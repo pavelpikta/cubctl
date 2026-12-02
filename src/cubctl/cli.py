@@ -9,7 +9,8 @@ import os
 import sys
 from typing import Any, Callable
 
-from .client import DEFAULT_BASE_URL, CubClient, load_spec
+from .client import DEFAULT_BASE_URL, CubClient
+from .spec import find_endpoint, load_spec
 from .migration import EXTRA_SECTIONS
 from .output import completion_script, render, select
 from .config import (
@@ -466,18 +467,9 @@ def _run_backup(args: argparse.Namespace) -> int:
     raise ValueError(f"Unknown backup action: {args.action}")
 
 
-def _find_endpoint(category: str, name: str) -> dict[str, Any]:
-    category = category.replace("-", "_")
-    for e in load_spec().values():
-        if (e["category"], e["name"]) == (category, name):
-            return e
-    raise ValueError(f"Unknown endpoint {category}/{name} (see `cubctl endpoints`)")
-
-
 def _run_api(args: argparse.Namespace) -> int:
-    from .client import load_spec
 
-    ep = _find_endpoint(args.category, args.name)
+    ep = find_endpoint(args.category, args.name)
     params: dict[str, Any] = _load_json_arg(args.json_body) if args.json_body else {}
     for item in args.param:
         key, sep, val = item.partition("=")
@@ -953,12 +945,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "describe":
-        ep = _find_endpoint(args.category, args.name)
+        ep = find_endpoint(args.category, args.name)
         print_json({k: ep.get(k) for k in ("method", "url", "title", "descr", "scope", "token", "params", "query", "errors", "responce")})
         return 0
 
     if args.command == "spec":
-        from .spec_tools import DOCS_URL, update_spec
+        from .spec import DOCS_URL, update_spec
 
         return run_with_errors(lambda: print_json(update_spec(args.url or DOCS_URL, write=args.write)) or 0)
 

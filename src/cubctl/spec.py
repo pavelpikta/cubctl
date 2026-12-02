@@ -1,19 +1,34 @@
-"""Fetch the live docs page, diff against the bundled spec, optionally rewrite it."""
+"""API spec: bundled endpoint table, lookups, and updating it from the live docs page."""
 
 from __future__ import annotations
 
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 import requests
 
-from .client import load_spec
 from .exceptions import CubApiError
 
 DOCS_URL = "https://cub.best/developer/"
 SPEC_PATH = Path(__file__).with_name("api_spec.json")
+
+
+@lru_cache(maxsize=1)
+def load_spec() -> dict[str, dict[str, Any]]:
+    """Endpoint specs from api_spec.json keyed by url template."""
+    return {e["url"]: e for e in json.loads(SPEC_PATH.read_text(encoding="utf-8"))}
+
+
+def find_endpoint(category: str, name: str) -> dict[str, Any]:
+    """Look up by CLI-style (category, name); hyphens and underscores are interchangeable."""
+    category = category.replace("-", "_")
+    for e in load_spec().values():
+        if (e["category"], e["name"]) == (category, name):
+            return e
+    raise ValueError(f"Unknown endpoint {category}/{name} (see `cubctl endpoints`)")
 
 
 def parse_docs(html: str) -> tuple[list[dict[str, Any]], str]:

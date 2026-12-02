@@ -5,21 +5,13 @@ from __future__ import annotations
 import json
 import re
 import time
-from functools import lru_cache
-from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
 import requests
 
 from .exceptions import CubApiError
-
-
-@lru_cache(maxsize=1)
-def load_spec() -> dict[str, dict[str, Any]]:
-    """Endpoint specs from api_spec.json keyed by url template."""
-    path = Path(__file__).with_name("api_spec.json")
-    return {e["url"]: e for e in json.loads(path.read_text(encoding="utf-8"))}
+from .spec import load_spec
 
 
 DEFAULT_BASE_URL = "https://cub.best/api/"  # mirrors: cub.best, cub.black

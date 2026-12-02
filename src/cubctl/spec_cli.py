@@ -8,7 +8,8 @@ import re
 import sys
 from typing import Any
 
-from .client import CubClient, load_spec
+from .client import CubClient
+from .spec import load_spec
 
 # Flags already provided by the shared auth parent / this module.
 RESERVED = {"token", "profile", "account", "base-url", "timeout", "dry-run", "yes", "retries"}
