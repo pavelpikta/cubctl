@@ -29,7 +29,7 @@ def _templates() -> list[tuple[re.Pattern[str], dict[str, Any]]]:
 
 COMMON_ERRORS = {
     "429": "429 — Rate limit exceeded; retry after the Retry-After delay",
-    "700": "700 — Not signed in: the token is invalid or revoked; log in again (cubctl accounts add NAME)",
+    "700": "700 — Not signed in: no token, or it is invalid or revoked; log in again (cubctl accounts add NAME)",
 }
 
 
