@@ -36,7 +36,7 @@ def render(data: Any, fmt: str = "json", *, compact: bool = False) -> None:
         cells = [[str(r.get(c, ""))[:40] for c in cols] for r in rows]
         widths = [max(len(c), *(len(x[i]) for x in cells)) for i, c in enumerate(cols)]
         for line in [cols, *cells]:
-            print("  ".join(v.ljust(w) for v, w in zip(line, widths)).rstrip())
+            print("  ".join(v.ljust(w) for v, w in zip(line, widths, strict=False)).rstrip())
     else:
         print(json.dumps(data, ensure_ascii=False, **({} if compact else {"indent": 2})))
 

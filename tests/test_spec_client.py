@@ -69,7 +69,7 @@ class TestSpecCommands:
                          self.DUMMY[p["type"]]]
             assert main(argv) == 0, argv
             out = json.loads(capsys.readouterr().out)
-            path = re.sub(r"\{(\w+)\}", lambda m: next(self.DUMMY[p["type"]] for p in req if p["name"] == m.group(1)), ep["url"])
+            path = re.sub(r"\{(\w+)\}", lambda m, req=req: next(self.DUMMY[p["type"]] for p in req if p["name"] == m.group(1)), ep["url"])
             assert out["method"] == ep["method"] and out["url"].endswith("/api/" + path), ep["url"]
 
     def test_destructive_needs_yes(self, capsys):

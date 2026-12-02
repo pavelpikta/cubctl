@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -24,17 +25,35 @@ ACCOUNT_ALIASES = {
 }
 
 
+def _tighten_permissions() -> None:
+    """Tokens live in this file: make it owner-only (POSIX) and say so if it was not."""
+    if os.name == "nt" or not CONFIG_FILE.exists():
+        return
+    if CONFIG_FILE.stat().st_mode & 0o077:
+        CONFIG_FILE.chmod(0o600)
+        print(f"Warning: {CONFIG_FILE} was readable by others; permissions set to 600", file=sys.stderr)
+
+
 def load_config() -> dict[str, Any]:
     if not CONFIG_FILE.exists():
         return {}
+    _tighten_permissions()
     with CONFIG_FILE.open(encoding="utf-8") as fh:
         return json.load(fh)
 
 
 def save_config(config: dict[str, Any]) -> None:
-    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-    with CONFIG_FILE.open("w", encoding="utf-8") as fh:
+    """Atomic, owner-only write (file 0600, new directory 0700)."""
+    folder = CONFIG_FILE.parent
+    existed = folder.exists()
+    folder.mkdir(parents=True, exist_ok=True)
+    if not existed and os.name != "nt":
+        folder.chmod(0o700)
+    tmp = CONFIG_FILE.with_name(CONFIG_FILE.name + ".tmp")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
         json.dump(config, fh, indent=2, ensure_ascii=False)
+    os.replace(tmp, CONFIG_FILE)
 
 
 def update_config(**kwargs: Any) -> dict[str, Any]:

@@ -5,12 +5,13 @@ from __future__ import annotations
 import json
 import time
 from typing import Any
+from urllib.parse import urlparse
 
 import requests
 
 from ..exceptions import CubApiError
 
-DEFAULT_BASE_URL = "https://cub.best/api/"  # mirrors: cub.best, cub.black
+DEFAULT_BASE_URL = "https://cub.best/api/"  # alternative mirror: cub.black
 
 
 class Transport:
@@ -90,13 +91,7 @@ class Transport:
         try:
             if handles:
                 kwargs["files"] = handles
-            for attempt in range(self.retries + 1):
-                response = self.session.request(**kwargs)
-                if response.status_code != 429 or attempt == self.retries:
-                    break
-                for fh in handles.values():
-                    fh.seek(0)
-                time.sleep(min(float(response.headers.get("Retry-After", 1)), 30))
+            response = self._send(kwargs, handles, idempotent=kwargs["method"] == "GET")
         finally:
             for fh in handles.values():
                 fh.close()
@@ -105,21 +100,49 @@ class Transport:
         try:
             payload = response.json()
         except ValueError as exc:
+            snippet = " ".join(str(getattr(response, "text", "") or "").split())[:120]
             raise CubApiError(
-                f"Non-JSON response ({response.status_code})",
+                f"Non-JSON response ({response.status_code}) from /{path.lstrip('/')}: {snippet}",
                 status_code=response.status_code,
             ) from exc
 
-        if raise_on_error and (not response.ok or payload.get("error")):
-            message = payload.get("text") or payload.get("message") or str(payload)
+        failed = not response.ok or (isinstance(payload, dict) and payload.get("error"))
+        if raise_on_error and failed:
+            body_dict = payload if isinstance(payload, dict) else {"raw": payload}
+            message = body_dict.get("text") or body_dict.get("message") or str(payload)
             if response.status_code == 429:
                 message += f" (rate limited, retry after {response.headers.get('Retry-After', '?')}s)"
-            raise CubApiError(
-                message,
-                status_code=response.status_code,
-                payload=payload if isinstance(payload, dict) else {"raw": payload},
-            )
+            raise CubApiError(message, status_code=response.status_code, payload=body_dict)
         return payload
+
+    def _send(self, kwargs: dict[str, Any], handles: dict[str, Any], *, idempotent: bool) -> requests.Response:
+        """Send with retries: HTTP 429 always; GET also on connection errors and 502/503/504."""
+        for attempt in range(self.retries + 1):
+            last = attempt == self.retries
+            try:
+                response = self.session.request(**kwargs)
+            except requests.RequestException as exc:
+                if idempotent and not last:
+                    self._pause(attempt)
+                    continue
+                reason = "timed out" if isinstance(exc, requests.Timeout) else "connection failed"
+                raise CubApiError(f"Network error: {reason} ({urlparse(kwargs['url']).netloc})") from exc
+            retryable = response.status_code == 429 or (idempotent and response.status_code in (502, 503, 504))
+            if last or not retryable:
+                return response
+            retry_after = response.headers.get("Retry-After") if response.status_code == 429 else None
+            self._pause(attempt, retry_after)
+            for fh in handles.values():
+                fh.seek(0)
+        raise AssertionError("unreachable")  # loop always returns or raises on the last attempt
+
+    @staticmethod
+    def _pause(attempt: int, retry_after: Any = None) -> None:
+        try:
+            delay = float(retry_after) if retry_after is not None else 0.5 * 2**attempt
+        except (TypeError, ValueError):
+            delay = 1.0
+        time.sleep(min(delay, 30))
 
     @staticmethod
     def _card_data(data: dict[str, Any] | str) -> str:

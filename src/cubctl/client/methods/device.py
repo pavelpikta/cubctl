@@ -9,7 +9,7 @@ class DeviceMixin:
     # ---------------------------------------------------------------- device
     def device_add(self, code: str | int) -> dict[str, Any]:
         """
-        Exchange a 6-digit access code from https://cub.rip/add for an API token.
+        Exchange a 6-digit access code from the /add page of your CUB site for an API token.
 
         On success the full account object is returned (token, profile, email, …)
         and credentials are applied to this client instance.

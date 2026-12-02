@@ -1,6 +1,6 @@
 # cubctl
 
-CLI and Python library for the [CUB REST API](https://cub.best/developer/) (v1.31; default host cub.best, mirrors cub.best / cub.black).
+CLI and Python library for the [CUB REST API](https://cub.best/developer/) (v1.31; default host cub.best, alternative mirror cub.black).
 
 ## Quick start
 
@@ -58,7 +58,7 @@ cubctl --help
 
 CUB uses **device-based login** — the same flow as Lampa:
 
-1. Open [cub.rip/add](https://cub.rip/add) while logged in to your CUB account
+1. Open the `/add` page of your CUB site (`https://cub.best/add`) while logged in to your CUB account
 2. Copy the **6-digit code** shown on the page
 3. Exchange it for a token via `POST device/add`
 
@@ -189,7 +189,7 @@ cubctl bookmarks all --account src --profile 311483 --full 1
 
 ## Premium
 
-Timeline endpoints require [CUB Premium](https://cub.rip/premium): `timeline/all`, `changelog`, `dump`, `update`.
+Timeline endpoints require CUB Premium: `timeline/all`, `changelog`, `dump`, `update`.
 
 ## Backup (JSON v2)
 

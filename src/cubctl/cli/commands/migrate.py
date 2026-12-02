@@ -40,7 +40,6 @@ def _resolve_migration_endpoints(args: argparse.Namespace) -> tuple[str, str, st
         to_token, to_profile = credentials_from_saved_account(to_account, args.to_profile)
         return from_token, from_profile, to_token, to_profile, from_token != to_token
 
-    config = load_config()
     from_token, to_token, cross_account = resolve_migration_tokens(
         from_token=args.from_token or os.environ.get("CUB_FROM_TOKEN"),
         to_token=args.to_token or os.environ.get("CUB_TO_TOKEN"),

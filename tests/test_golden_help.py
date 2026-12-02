@@ -8,7 +8,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
+
+import pytest
 
 import cubctl
 from cubctl.cli import build_parser
@@ -37,9 +40,13 @@ def _snapshot() -> dict[str, str]:
 
 def test_help_matches_golden():
     snap = _snapshot()
+    py = f"{sys.version_info.major}.{sys.version_info.minor}"
     if os.environ.get("CUBCTL_UPDATE_GOLDEN"):
-        GOLDEN.write_text(json.dumps(snap, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-    golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
+        GOLDEN.write_text(json.dumps({"python": py, "help": snap}, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+    stored = json.loads(GOLDEN.read_text(encoding="utf-8"))
+    if stored["python"] != py:  # argparse help wording differs between Python versions
+        pytest.skip(f"golden recorded on Python {stored['python']}")
+    golden = stored["help"]
     assert sorted(snap) == sorted(golden)
     for key in golden:
         assert snap[key] == golden[key], f"help drifted for: {key}"

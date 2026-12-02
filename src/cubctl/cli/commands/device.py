@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from ...auth import DEVICE_CODE_URL, login_device
+from ...auth import device_code_url, login_device
 from ...config import (
     CONFIG_FILE,
 )
@@ -18,16 +18,16 @@ from ..context import (
 
 
 def _device_login(args: argparse.Namespace) -> int:
+    client = client_from_args(args)
     code = args.code
     if not code:
-        print(f"Open {DEVICE_CODE_URL} while logged in to get a 6-digit code.", file=sys.stderr)
+        print(f"Open {device_code_url(client.base_url)} while logged in to get a 6-digit code.", file=sys.stderr)
         try:
             code = input("Enter device code: ").strip()
         except (EOFError, KeyboardInterrupt):
             print(file=sys.stderr)
             return 1
 
-    client = client_from_args(args)
     credentials = login_device(client, code, save=args.save)
     print_json(
         {
@@ -56,12 +56,12 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
     dev_add = dev.add_parser(
         "add",
         parents=[common_parent],
-        help="Exchange 6-digit code from cub.rip/add for token",
+        help="Exchange 6-digit code from the /add page of your CUB site for token",
     )
     dev_add.add_argument(
         "code",
         nargs="?",
-        help="6-digit code from https://cub.rip/add (prompted if omitted)",
+        help="6-digit code from the /add page of your CUB site (prompted if omitted)",
     )
     dev_add.add_argument("--save", action="store_true", help="Save token/profile to src account slot in config")
 
@@ -69,7 +69,7 @@ def register(sub: argparse._SubParsersAction, auth_parent: argparse.ArgumentPars
     auth.add_argument(
         "code",
         nargs="?",
-        help="6-digit code from https://cub.rip/add (prompted if omitted)",
+        help="6-digit code from the /add page of your CUB site (prompted if omitted)",
     )
     auth.add_argument("--save", action="store_true", help="Save token/profile to src account slot in config")
 
