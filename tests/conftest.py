@@ -8,7 +8,6 @@ import pytest
 
 from cubctl import CubClient
 from cubctl.auth import login_device
-from cubctl.exceptions import CubApiError
 
 
 def _has_auth_env() -> bool:

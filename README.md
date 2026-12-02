@@ -271,30 +271,26 @@ cubctl migrate run --from-profile 311484 --to-profile 311483 --dry-run
 
 ```bash
 pip install -e ".[test]"
-pytest tests/test_unit.py tests/test_migration.py tests/test_cli.py -m "not integration"
+pytest -m "not integration"
 pytest tests -m integration   # live API; needs CUB_TEST_DEVICE_CODE
 ```
 
 ## Project layout
 
 ```
-lampa-cub-cli/
-├── README.md
-├── pyproject.toml
-├── requirements.txt
-├── accounts.env.example
-├── tests/
-└── src/cubctl/
-    ├── cli.py           # command dispatch
-    ├── cli_helpers.py   # auth resolution, progress, public commands
-    ├── client.py
-    ├── migration.py
-    └── api_spec.json
+src/cubctl/
+├── api_spec.json   # endpoint table (source of truth for generated commands)
+├── spec.py         # load/lookup/update of the spec
+├── client/         # CubClient: transport.py (HTTP, retry, dry-run), base.py (call()), methods/ (typed per category)
+├── cli/            # __init__.py (parser + main), context.py (credentials), runner.py, output.py,
+│   │               # spec_commands.py (generated commands)
+│   └── commands/   # one module per command group: register(sub, ...) + run(args)
+├── migration/      # models, tokens, bookmarks, timeline, notifications, extras, snapshot, engine
+└── auth.py config.py exceptions.py hash_utils.py
+tests/              # golden --help snapshot: CUBCTL_UPDATE_GOLDEN=1 pytest tests/test_golden_help.py
 ```
 
-```bash
-pip install -e ".[dev]" && cubctl --help
-```
+New command group: add `cli/commands/<name>.py` with `register()`/`run()` and list it in `cli/__init__.py`.
 
 ## Publish to PyPI
 
