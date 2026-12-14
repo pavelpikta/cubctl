@@ -295,6 +295,17 @@ Remove bookmark(s)
 | `--dry-run` |  | Print the request, do not send |
 | `--yes`, `-y` |  | Skip the confirmation prompt |
 
+### `cubctl bookmarks import`
+
+Импорт из файла экспорта [scope: bookmarks:write]
+
+**spec** `POST bookmarks/import` · token · scope `bookmarks:write` · premium
+
+| Flag | Required | Description |
+|---|---|---|
+| `--file` | yes | JSON файл экспорта (required) |
+| `--dry-run` |  | Print the request, do not send |
+
 ### `cubctl bookmarks sync`
 
 Импорт [scope: bookmarks:write]
@@ -600,6 +611,18 @@ Delete profile
 | `--age` | yes | Возраст, `0` без ограничений (required) |
 | `--dry-run` |  | Print the request, do not send |
 
+### `cubctl profiles avatar`
+
+Своя аватарка
+
+**spec** `POST profiles/avatar` · token · premium
+
+| Flag | Required | Description |
+|---|---|---|
+| `--id` | yes | ID профиля (required) |
+| `--avatar` | yes | Изображение PNG, JPG или GIF, не меньше 16 px по меньшей стороне (required) |
+| `--dry-run` |  | Print the request, do not send |
+
 ### `cubctl profiles child`
 
 Детский профиль
@@ -621,7 +644,7 @@ Delete profile
 | Flag | Required | Description |
 |---|---|---|
 | `--id` | yes | ID профиля (required) |
-| `--icon` | yes | Название или ссылка на иконку профиля (required) |
+| `--icon` | yes | Название иконки из набора, например l_1 (required) |
 | `--dry-run` |  | Print the request, do not send |
 
 ### `cubctl profiles pincode`
@@ -788,6 +811,36 @@ Call any spec endpoint: api <category> <name>
 | `name` | yes |  |
 | `--param`, `-p` |  | Repeatable; V parsed as JSON if valid |
 | `--json-body` |  | JSON object or @file merged into params |
+
+## achievements
+
+achievements endpoints
+
+### `cubctl achievements list`
+
+Достижения профиля [scope: history:read]
+
+**spec** `GET achievements/list` · token · scope `history:read`
+
+| Flag | Required | Description |
+|---|---|---|
+| `--lang` |  | Язык текстов: `ru` (по умолчанию), `en`, `uk` |
+| `--tz` |  | Смещение часового пояса в минутах, от `-840` до `840` |
+| `--dry-run` |  | Print the request, do not send |
+
+### `cubctl achievements event`
+
+Событие плеера
+
+**spec** `POST achievements/event` · token
+
+| Flag | Required | Description |
+|---|---|---|
+| `--type` | yes | Тип события (required) |
+| `--count` |  | Сколько раз, по умолчанию 1 |
+| `--events` |  | Пачка событий JSON-строкой — вместо `type` и `count` |
+| `--tz` |  | Смещение часового пояса в минутах, как в `achievements/list` |
+| `--dry-run` |  | Print the request, do not send |
 
 ## ai
 
@@ -1086,6 +1139,18 @@ extensions endpoints
 
 friends endpoints
 
+### `cubctl friends achievements`
+
+Достижения друга
+
+**spec** `GET friends/achievements` · token
+
+| Flag | Required | Description |
+|---|---|---|
+| `--friend-id` | yes | ID друга (required) |
+| `--lang` |  | Язык текстов: `ru` (по умолчанию), `en`, `uk` |
+| `--dry-run` |  | Print the request, do not send |
+
 ### `cubctl friends blocked`
 
 Заблокированные
@@ -1132,6 +1197,8 @@ friends endpoints
 |---|---|---|
 | `--before` |  | Значение `next` предыдущей страницы |
 | `--friend-id` |  | Только события этого друга (профиль друга), те же правила доступа; не друг или лента закрыта — пустая `feed` |
+| `--achievements` |  | `1` — клиент умеет показывать события `achievement`, без него их нет |
+| `--lang` |  | Язык названий достижений: `ru` (по умолчанию), `en`, `uk` |
 | `--dry-run` |  | Print the request, do not send |
 
 ### `cubctl friends history`
@@ -1504,6 +1571,7 @@ history endpoints
 | `--watched-at` | yes | Когда смотрели: время в мс, `now` — сейчас или `release` — дата выхода фильма/серии (required) |
 | `--season` |  | Номер сезона (сериал) |
 | `--episode` |  | Номер серии (сериал), без него — весь сезон |
+| `--client` |  | Откуда перенесён просмотр: `trakt`, `simkl` или `letterboxd` |
 | `--dry-run` |  | Print the request, do not send |
 
 ### `cubctl history clear`
@@ -1517,16 +1585,54 @@ history endpoints
 | `--dry-run` |  | Print the request, do not send |
 | `--yes`, `-y` |  | Skip the confirmation prompt |
 
+### `cubctl history confirm`
+
+Засчитать старую историю
+
+**spec** `POST history/confirm` · token
+
+| Flag | Required | Description |
+|---|---|---|
+| `--id` |  | ID записи |
+| `--list` |  | Или список id записей [7,8] |
+| `--all` |  | Или 1 — все записи из старой истории профиля |
+| `--dry-run` |  | Print the request, do not send |
+
 ### `cubctl history edit`
 
-Изменить дату [scope: history:write]
+Изменить запись [scope: history:write]
 
 **spec** `POST history/edit` · token · scope `history:write`
 
 | Flag | Required | Description |
 |---|---|---|
 | `--id` | yes | ID записи (required) |
-| `--watched-at` | yes | Новая дата в мс, не в будущем (required) |
+| `--watched-at` |  | Новая дата в мс, не в будущем |
+| `--client` |  | Откуда перенесён просмотр: `trakt`, `simkl` или `letterboxd` |
+| `--dry-run` |  | Print the request, do not send |
+
+### `cubctl history finish`
+
+Досмотр
+
+**spec** `POST history/finish` · token · premium
+
+| Flag | Required | Description |
+|---|---|---|
+| `--card-id` | yes | Ключ карточки `movie_603` или `tv_1399` (required) |
+| `--season` |  | Номер сезона (сериал) |
+| `--episode` |  | Номер серии (сериал) |
+| `--tz` |  | Смещение часового пояса в минутах, как `Date.getTimezoneOffset()` (для достижений по времени суток) |
+| `--dry-run` |  | Print the request, do not send |
+
+### `cubctl history import`
+
+Перенести старую историю [scope: history:write]
+
+**spec** `POST history/import` · token · scope `history:write` · premium
+
+| Flag | Required | Description |
+|---|---|---|
 | `--dry-run` |  | Print the request, do not send |
 
 ### `cubctl history remove`
