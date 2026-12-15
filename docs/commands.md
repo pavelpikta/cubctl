@@ -2476,3 +2476,28 @@ trailers endpoints
 | `--source` | yes | Источник, например `trailers` (required) |
 | `--type` | yes | Подборка `trending` `anticipated` `popular` `added` (required) |
 | `--dry-run` |  | Print the request, do not send |
+
+## trakt
+
+trakt endpoints
+
+### `cubctl trakt status`
+
+Ход импорта из Trakt
+
+**spec** `GET trakt/status` · token
+
+| Flag | Required | Description |
+|---|---|---|
+| `--dry-run` |  | Print the request, do not send |
+
+### `cubctl trakt import`
+
+Импорт из Trakt
+
+**spec** `POST trakt/import` · token
+
+| Flag | Required | Description |
+|---|---|---|
+| `--file` | yes | JSON с просмотрами и Watchlist (required) |
+| `--dry-run` |  | Print the request, do not send |

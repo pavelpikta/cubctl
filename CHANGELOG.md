@@ -5,10 +5,10 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
-- API spec refreshed from the developer docs (v1.31, 181 endpoints). New: `achievements/event`, `achievements/list`, `friends/achievements`, `bookmarks/import`, `history/import` (move old timecodes and bookmarks into the history as `import` rows), `history/confirm` (`import` rows become `manual` and count for achievements), `history/finish` (server-time "finished" record), `profiles/avatar`.
+- API spec refreshed from the developer docs (183 endpoints). New: `trakt/import` (move a Trakt export, history and watchlist, into the profile as `manual` rows with `client: trakt`), `trakt/status` (progress of that import), `achievements/event`, `achievements/list`, `friends/achievements`, `bookmarks/import`, `history/import` (move old timecodes and bookmarks into the history as `import` rows), `history/confirm` (`import` rows become `manual` and count for achievements), `history/finish` (server-time "finished" record), `profiles/avatar`.
 
 ### Changed
-- Changed endpoints: `history/add` (`client`: `trakt`, `simkl`, `letterboxd`), `history/edit` (`client` for `manual` rows), `history/list` (`client` field), `history/stats` (`imported`), `friends/feed`, `profiles/icon`. `docs/commands.md` and the golden help snapshot are regenerated.
+- Changed endpoints: `history/card` (`source` and `client` fields), `history/import` and `timeline/import` (the imported `updated` is kept as the watch date), `history/add` (`client`: `trakt`, `simkl`, `letterboxd`), `history/edit` (`client` for `manual` rows), `history/list` (`client` field), `history/stats` (`imported`), `friends/feed`, `profiles/icon`. `docs/commands.md` and the golden help snapshot are regenerated.
 
 ## [2.0.3] - 2026-12-02
 
